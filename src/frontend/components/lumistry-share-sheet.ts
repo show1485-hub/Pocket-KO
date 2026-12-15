@@ -16,22 +16,22 @@ export function lumistryShareSheet(options: {
   const content = el('div', 'lp-stack')
   content.append(el('p', 'lp-copy', 'Choose what to show your friend. Photos share their saved descriptions. Preview contains exactly the captured excerpt, up to six items.'))
   const mode = el('select', 'lp-select')
-  for (const [value, label] of [['screenshot', 'Conversation screenshot'], ['message_photos', 'Chat photos'], ['profile_photos', 'Profile photos']]) {
+  for (const [value, label] of [['screenshot', '대화 스크린샷'], ['message_photos', '채팅 사진'], ['profile_photos', '프로필 사진']]) {
     const option = el('option', '', label); option.value = value; mode.append(option)
   }
   const source = el('select', 'lp-select'), target = el('select', 'lp-select')
   const targets = state.conversations.filter(c => ordinaryCaptureTarget(state, c) && !(c.participantActorIds || c.participantContactIds).some(id => hiddenDatingContact(state, id)))
-  const blank = el('option', '', 'Choose a friend’s conversation'); blank.value = ''; target.append(blank)
+  const blank = el('option', '', '친구와의 대화 선택'); blank.value = ''; target.append(blank)
   for (const c of targets) { const option = el('option', '', c.title); option.value = c.id; target.append(option) }
   target.value = options.targetConversationId || ''
   const choices = el('div', 'lp-reference-message-list'), preview = el('div', 'lp-stack')
-  const caption = el('textarea', 'lp-textarea'); caption.rows = 2; caption.maxLength = 500; caption.placeholder = 'Look what they sent me…'
+  const caption = el('textarea', 'lp-textarea'); caption.rows = 2; caption.maxLength = 500; caption.placeholder = '이것 봐, 이거 보냈어…'
   const error = el('p', 'lp-copy'); error.setAttribute('role', 'status')
-  const send = button('Send to friend', 'lp-button lp-button-primary')
+  const send = button('친구에게 보내기', 'lp-button lp-button-primary')
   let selected = new Set<string>(), request: LumistryCaptureRequest | undefined, previewText = ''
   const update = () => {
     request = undefined; previewText = ''; preview.replaceChildren(); error.textContent = ''
-    if (!targets.length) error.textContent = 'Open a normal conversation with a friend first.'
+    if (!targets.length) error.textContent = '먼저 친구와 일반 대화를 여세요.'
     try {
       if (!selected.size) { send.disabled = true; return }
       const kind = mode.value as LumistryCaptureRequest['kind']
@@ -39,7 +39,7 @@ export function lumistryShareSheet(options: {
       const capture = createLumistryCapture(state, draft)
       preview.append(renderLumistryCapture(capture))
       request = draft; previewText = lumistryCaptureText(capture)
-    } catch (e) { error.textContent = e instanceof Error ? e.message : 'Unable to preview.' }
+    } catch (e) { error.textContent = e instanceof Error ? e.message : '미리보기를 할 수 없어요.' }
     send.disabled = !request || !target.value
   }
   const renderChoices = () => {
@@ -48,7 +48,7 @@ export function lumistryShareSheet(options: {
       const row = el('label', 'lp-reference-message-choice'), check = el('input'); check.type = 'checkbox'
       const copy = el('span', 'lp-copy', label)
       check.addEventListener('change', () => {
-        if (check.checked && selected.size >= 6) { check.checked = false; error.textContent = 'Choose up to six items.'; return }
+        if (check.checked && selected.size >= 6) { check.checked = false; error.textContent = '최대 6개까지 선택하세요.'; return }
         if (check.checked) selected.add(id); else selected.delete(id)
         update()
       })
@@ -66,7 +66,7 @@ export function lumistryShareSheet(options: {
         add(m.id, `${row.speaker}: ${row.text}${row.photoDescription ? ` · Photo: ${row.photoDescription}` : ''}`)
       }
     }
-    if (!choices.childElementCount) choices.append(el('p', 'lp-copy', 'No saved items available here.'))
+    if (!choices.childElementCount) choices.append(el('p', 'lp-copy', '여기 저장된 항목이 없어요.'))
     update()
   }
   const sources = () => {
@@ -92,7 +92,7 @@ export function lumistryShareSheet(options: {
     options.send({ action: 'message', payload: { conversationId: target.value, sender: 'persona', text: previewText, lumistryCapture: { ...request, previewText } } })
     options.dismiss()
   })
-  content.append(fieldBlock('Share', mode), fieldBlock('From Lumistry', source), choices, fieldBlock('Send to', target), fieldBlock('Your comment (optional)', caption), preview, error, send)
+  content.append(fieldBlock('공유', mode), fieldBlock('Lumistry에서', source), choices, fieldBlock('보낼 대상', target), fieldBlock('코멘트 (선택)', caption), preview, error, send)
   sources()
   return content
 }

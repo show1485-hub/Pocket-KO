@@ -44,8 +44,8 @@ export function renderDatingNextSteps(h:NextStepsHost):HTMLElement {
  if(!m||!h.valid()){h.ui.toolsOpen=false;return root;}
  const scope=JSON.stringify([h.state.chatId,h.state.characterId,h.owner,h.conversationId]);
  if(h.ui.scope!==scope){h.ui.scope=scope;h.ui.toolsOpen=false;h.ui.planner=undefined;h.ui.pending=undefined;h.ui.note=undefined;}
- const toggle=action(h.ui.toolsOpen?'Close connection tools':'Connection tools',()=>{if(!h.valid()||h.ui.scope!==scope)return;h.ui.toolsOpen=!h.ui.toolsOpen;h.render();});toggle.classList.add('lumistry-chat-tools-toggle');toggle.setAttribute('aria-expanded',String(!!h.ui.toolsOpen));root.append(toggle);
- if(h.ui.toolsOpen){const panel=el('section','lumistry-chat-tools-panel');panel.setAttribute('aria-label','Connection tools');panel.append(renderLoveMeter(h.state,m.p.id,h.action,false,h.visible!==false),renderDatingToolsContent(h));root.append(panel);}
+ const toggle=action(h.ui.toolsOpen?'연결 도구 닫기':'연결 도구',()=>{if(!h.valid()||h.ui.scope!==scope)return;h.ui.toolsOpen=!h.ui.toolsOpen;h.render();});toggle.classList.add('lumistry-chat-tools-toggle');toggle.setAttribute('aria-expanded',String(!!h.ui.toolsOpen));root.append(toggle);
+ if(h.ui.toolsOpen){const panel=el('section','lumistry-chat-tools-panel');panel.setAttribute('aria-label','연결 도구');panel.append(renderLoveMeter(h.state,m.p.id,h.action,false,h.visible!==false),renderDatingToolsContent(h));root.append(panel);}
  return root;
 }
 function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
@@ -82,16 +82,16 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
     if (h.ui.pending) {
         const pending = h.ui.pending;
         const review = el('section', 'lumistry-stage-review');
-        review.setAttribute('aria-label', 'Review draft change');
-        review.append(el('p', '', 'Your composer already contains text.'), el('p', '', h.ui.pending));
-        for (const label of ['Add to draft', 'Replace draft', 'Cancel'])
+        review.setAttribute('aria-label', '초안 변경 검토');
+        review.append(el('p', '', '입력창에 이미 텍스트가 있어요.'), el('p', '', h.ui.pending));
+        for (const label of ['초안에 추가', '초안 교체', '취소'])
             review.append(action(label, () => {
                 if (!h.valid() || h.ui.pending !== pending)
                     return;
-                if (label !== 'Cancel')
-                    h.stage(label === 'Add to draft' ? h.draft() + '\n\n' + pending : pending);
+                if (label !== '취소')
+                    h.stage(label === '초안에 추가' ? h.draft() + '\n\n' + pending : pending);
                 h.ui.pending = undefined;
-                if (label !== 'Cancel')
+                if (label !== '취소')
                     h.ui.planner = undefined;
                 h.render();
             }));
@@ -101,14 +101,14 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
     if (h.ui.planner) {
         const v = h.ui.planner;
         const editor = el('section', 'lumistry-date-editor');
-        editor.setAttribute('aria-label', 'Plan a date');
-        editor.append(el('strong', '', 'Plan a date'), el('p', '', 'Prepare an invitation. A date is agreed only after both of you agree in chat.'));
-        const use = action('Use invitation', () => {
+        editor.setAttribute('aria-label', '데이트 계획');
+        editor.append(el('strong', '', '데이트 계획'), el('p', '', '초대를 준비해요. 데이트는 둘 다 채팅에서 동의해야 성립해요.'));
+        const use = action('초대 사용', () => {
             if (h.ui.planner === v && v.activity.trim())
                 stage(invitationText(v));
         });
         use.disabled = !v.activity.trim();
-        for (const [key, label] of [['activity', 'Activity'], ['place', 'Place (optional)'], ['when', 'When (story time)']] as const) {
+        for (const [key, label] of [['activity', '활동'], ['place', '장소 (선택)'], ['when', '언제 (이야기 시간)']] as const) {
             const wrap = el('label', 'lp-field'), input = el('input');
             input.value = v[key];
             input.type = 'text';
@@ -134,8 +134,8 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
             }));
         editor.append(choices);
         const clock = snapshotActivityClock(h.state);
-        editor.append(el('p', 'lp-copy', clock.storyAt ? `Story clock: ${clock.storyAt}` : clock.storyTimeLabel ? `Story time: ${clock.storyTimeLabel}` : 'Story calendar unknown. Describe the timing in your own words.'));
-        editor.append(use, action('Cancel', () => {
+        editor.append(el('p', 'lp-copy', clock.storyAt ? `Story clock: ${clock.storyAt}` : clock.storyTimeLabel ? `Story time: ${clock.storyTimeLabel}` : '이야기 달력을 알 수 없어요. 타이밍을 직접 설명하세요.'));
+        editor.append(use, action('취소', () => {
             if (!h.valid() || h.ui.planner !== v)
                 return;
             h.ui.planner = undefined;
@@ -145,26 +145,26 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
         return box;
     }
     const more = el('details', 'lumistry-chat-next');
-    more.append(el('summary', '', 'Conversation ideas'));
+    more.append(el('summary', '', '대화 아이디어'));
     if (needsStarter(h.state, h.owner, h.conversationId)) {
-        more.append(el('p', '', 'Start with something public from their profile.'));
+        more.append(el('p', '', '상대 프로필의 공개 정보부터 시작하세요.'));
         for (const text of openingStarters(m.p, m.d.populationWorld))
             more.append(action(text, () => stage(text)));
     }
     const recent = m.c.messages.filter(m=>settledMessage(m,h.state)).slice(-4);
     if (recent.length) {
         const recap = el('details');
-        recap.append(el('summary', '', 'Where you left off'));
+        recap.append(el('summary', '', '이어서 할 곳'));
         for (const message of recent)
-            recap.append(el('p', '', (message.sender === 'persona' ? 'You: ' : m.p.alias + ': ') + (message.text || message.datingPhoto?.description || 'Photo attachment')));
+            recap.append(el('p', '', (message.sender === 'persona' ? '나: ' : m.p.alias + ': ') + (message.text || message.datingPhoto?.description || '사진 첨부')));
         more.append(recap);
     }
     const connection = connectionHistory(h.state, h.owner, h.conversationId);
     if (connection) {
         const history = el('details');
-        history.append(el('summary', '', 'This conversation'), el('p', '', connection.rhythm));
+        history.append(el('summary', '', '이 대화'), el('p', '', connection.rhythm));
         if (connection.pause)
-            history.append(el('p', '', 'Pocket records this conversation as paused. Silence alone does not mean rejection.'));
+            history.append(el('p', '', 'Pocket은 이 대화를 일시정지로 기록해요. 침묵만으로 거절을 뜻하지 않아요.'));
         if (connection.matchedStoryAt || connection.matchedStoryLabel)
             history.append(el('p', '', `Recorded story time at matching: ${connection.matchedStoryAt || connection.matchedStoryLabel}`));
         if (connection.daysSinceMatch !== undefined)
@@ -172,22 +172,22 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
         for (const e of connection.completed)
             history.append(el('p', '', `Established completed event: ${e.title}${e.whenText ? ' — ' + e.whenText : ''}`));
         if (connection.canReflect)
-            history.append(action('Reflect on an established date', () => stage('I have been thinking about our time together. What did you think of it?')));
+            history.append(action('성사된 데이트 돌아보기', () => stage('I have been thinking about our time together. What did you think of it?')));
         more.append(history);
     }
     const relationship = el('details');
-    relationship.append(el('summary', '', 'Talk about the connection'));
-    for (const [label, text] of [['Talk about taking it slowly', 'Would you be interested in taking this slowly and getting to know each other first?'], ['Talk about casual dating', 'Would casual dating be something you would want, or are you looking for something different?'], ['Talk about longer-term intentions', 'What would you want from a longer-term connection, if we get there?'], ['Ask about exclusivity', 'How do you feel about exclusivity and seeing other people? You can keep anything private that you do not want to share.'], ['Draft a closure message', 'I do not want to continue this dating connection. I wanted to say that clearly rather than leave you guessing.']] as const)
+    relationship.append(el('summary', '', '이 관계 이야기하기'));
+    for (const [label, text] of [['천천히 가는 것 이야기하기', '천천히 서로 먼저 알아가는 거 어때?'], ['가벼운 연애 이야기하기', '가벼운 연애를 원해, 아니면 다른 걸 찾고 있어?'], ['장기적 의향 이야기하기', '혹시 그렇게 된다면, 장기적인 관계에서 뭘 원해?'], ['독점 관계 묻기', 'How do you feel about exclusivity and seeing other people? You can keep anything private that you do not want to share.'], ['마무리 메시지 작성', 'I do not want to continue this dating connection. I wanted to say that clearly rather than leave you guessing.']] as const)
         relationship.append(action(label, () => stage(text)));
     relationship.append(el('p', '', 'These are editable questions or your own proposed message. They do not assign a relationship, reveal rivals, send themselves or end the match automatically.'));
     if (h.action) {
         if (nearbyEncounterPossible(m.p, m.d))
-            relationship.append(action('Make available for a possible encounter', () => {
+            relationship.append(action('만남 가능하도록 설정', () => {
                 if (h.valid())
                     h.action!('encounter', { profileId: m.p.id });
             }));
         const end = el('details');
-        end.append(el('summary', '', 'End this match'), el('p', '', 'Archives this dating thread and stops its replies. History remains. Review any changed agreements in Timeline explicitly.'), action('Confirm end match', () => {
+        end.append(el('summary', '', '이 매치 종료'), el('p', '', 'Archives this dating thread and stops its replies. History remains. Review any changed agreements in Timeline explicitly.'), action('매치 종료 확인', () => {
             if (h.valid())
                 h.action!('unmatch', { profileId: m.p.id });
         }));
@@ -195,18 +195,18 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
     }
     more.append(relationship);
     const photos = el('details');
-    photos.append(el('summary', '', 'Photos and shared moments'));
-    for (const [label, text] of [['Ask what they are up to', 'Would you like to share a photo of what you are up to? Only if you feel like it.'], ['Ask for an occasion photo', 'Would you like to send a photo from an occasion you choose? No pressure.'], ['Ask about a received photo', "What's the story behind the photo you sent?"]] as const) {
-        if (label === 'Ask about a received photo' && !m.c.messages.some(x => settledMessage(x,h.state) && x.sender !== 'persona' && x.datingPhoto))
+    photos.append(el('summary', '', '사진과 공유한 순간'));
+    for (const [label, text] of [['뭐 하는지 묻기', '지금 뭐 하는지 사진 공유해줄래? 내키면.'], ['특별한 순간 사진 요청', '원하는 순간의 사진을 보내볼래? 부담 갖지 말고.'], ['받은 사진에 대해 묻기', "What's the story behind the photo you sent?"]] as const) {
+        if (label === '받은 사진에 대해 묻기' && !m.c.messages.some(x => settledMessage(x,h.state) && x.sender !== 'persona' && x.datingPhoto))
             continue;
         photos.append(action(label, () => stage(text)));
     }
     more.append(photos);
     if (h.action) {
         const shared = el('details');
-        shared.append(el('summary', '', 'Remember something they shared'), el('p', '', 'Save an exact statement as a thread note. It remains a claim they made, not proof of a new job, location, meeting or relationship.'));
+        shared.append(el('summary', '', '상대가 공유한 것 기억하기'), el('p', '', 'Save an exact statement as a thread note. It remains a claim they made, not proof of a new job, location, meeting or relationship.'));
         const select = el('select', 'lp-select');
-        select.setAttribute('aria-label', 'Their statement');
+        select.setAttribute('aria-label', '상대의 발언');
         const messages = m.c.messages.filter(x => settledMessage(x,h.state) && (x.senderActorId || x.senderContactId) === m.p.contactId && x.text).slice(-8);
         const note = h.ui.note ||= { messageId: messages[0]?.id || '', quote: messages[0] && messages[0].text.length <= 800 ? messages[0].text : '', kind: 'life', field: 'work', value: '', baseline: '', dirty: false };
         shared.open = note.open ?? note.dirty;
@@ -219,19 +219,19 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
             select.append(option);
         }
         if (note.messageId && !messages.some(x => x.id === note.messageId)) {
-            const missing = el('option', '', 'The selected statement is no longer available');
+            const missing = el('option', '', '선택한 발언을 더 이상 쓸 수 없어요');
             missing.value = note.messageId;
             select.append(missing);
         }
         select.value = note.messageId;
         const quote = el('textarea', 'lp-textarea');
-        quote.setAttribute('aria-label', 'Exact quote');
+        quote.setAttribute('aria-label', '정확한 인용');
         quote.maxLength = 800;
         quote.value = note.quote;
         quote.addEventListener('input', () => { note.quote = quote.value; note.dirty = true; updateNoteControls(); });
         select.addEventListener('change', () => { const msg = messages.find(x => x.id === select.value); note.messageId = select.value; quote.value = note.quote = msg && msg.text.length <= 800 ? msg.text : ''; note.dirty = true; note.value = ''; value.value = ''; note.baseline = ''; updateNoteControls(); });
         const kind = el('select', 'lp-select');
-        kind.setAttribute('aria-label', 'Note category');
+        kind.setAttribute('aria-label', '노트 카테고리');
         for (const value of ['life', 'place', 'routine', 'companion', 'style']) {
             const option = el('option', '', value);
             option.value = value;
@@ -239,7 +239,7 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
         }
         kind.value = note.kind;
         kind.addEventListener('change', () => { note.kind = kind.value; note.dirty = true; });
-        const save = action('Remember this statement', () => {
+        const save = action('이 발언 기억하기', () => {
             if (h.valid())
                 h.action!('tools_note', { conversationId: h.conversationId, messageId: select.value, kind: kind.value, quote: quote.value });
         });
@@ -248,9 +248,9 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
         for (const n of rememberedClaims(h.state, h.owner, h.conversationId))
             shared.append(el('p', '', n.kind + ': ' + n.quote));
         const life = el('details');
-        life.append(el('summary', '', 'Review a current-life change'), el('p', '', 'For a Lumistry-created person, explicitly accept a current work, home, routine or pressure value they have already stated. Creation provenance, identity, public profile and relationship stay intact. Established Bank characters use their native editor.'));
+        life.append(el('summary', '', '현재-생활 변경 검토'), el('p', '', 'For a Lumistry-created person, explicitly accept a current work, home, routine or pressure value they have already stated. Creation provenance, identity, public profile and relationship stay intact. Established Bank characters use their native editor.'));
         const field = el('select', 'lp-select');
-        field.setAttribute('aria-label', 'Current-life field');
+        field.setAttribute('aria-label', '현재-생활 필드');
         for (const key of ['work', 'residence', 'routine', 'pressure']) {
             const o = el('option', '', key);
             o.value = key;
@@ -259,13 +259,13 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
         field.value = note.field;
         field.addEventListener('change', () => { note.field = field.value; note.dirty = true; });
         const value = el('input', 'lp-input');
-        value.setAttribute('aria-label', 'Exact new value from the quote');
+        value.setAttribute('aria-label', '인용에서 가져온 정확한 새 값');
         value.maxLength = 800;
         value.value = note.value;
         value.addEventListener('input', () => { note.value = value.value; note.dirty = true; note.baseline ||= JSON.stringify([m.p.privateFields, m.p.development?.revision]); updateNoteControls(); });
         life.open = note.lifeOpen ?? !!note.value;
         life.querySelector('summary')!.addEventListener('click', () => { note.lifeOpen = !life.open; });
-        const accept = action('Accept this stated current-life value', () => {
+        const accept = action('언급된 이 현재-생활 값 수락', () => {
             if (h.valid())
                 h.action!('tools_life_update', { profileId: m.p.id, conversationId: h.conversationId, messageId: select.value, quote: quote.value, field: field.value, value: value.value, baseline: note.baseline, confirm: true });
         });
@@ -274,7 +274,7 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
         const updateNoteControls = () => { const source = messages.find(x => x.id === note.messageId); const valid = !!source && !!note.quote.trim() && source.text.includes(note.quote); save.disabled = !valid; const changed = !!note.baseline && note.baseline !== JSON.stringify([m.p.privateFields, m.p.development?.revision]); stale.hidden = !changed; accept.disabled = !valid || !m.p.id.startsWith('dating_npc_') || !m.p.development || !note.value.trim() || !note.quote.includes(note.value) || changed || !note.baseline; };
         life.append(field, value, stale, accept);
         updateNoteControls();
-        shared.append(life, action('Clear this unsaved form', () => {
+        shared.append(life, action('저장 안 된 이 양식 지우기', () => {
             if (!h.valid())
                 return;
             h.ui.note = undefined;
@@ -282,17 +282,17 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
         }));
         more.append(shared);
         const voice = el('details');
-        voice.append(el('summary', '', 'Voice and rehearsal'), el('pre', '', JSON.stringify(voiceObservations(h.state, h.owner, h.conversationId), null, 2)));
+        voice.append(el('summary', '', '목소리와 리허설'), el('pre', '', JSON.stringify(voiceObservations(h.state, h.owner, h.conversationId), null, 2)));
         if (m.d.generationSettings.experience?.voiceLab && m.p.development)
-            voice.append(action('Practice talking · one model request, not canon', () => {
+            voice.append(action('대화 연습 · 모델 요청 1회, 정식 설정 아님', () => {
                 if (h.valid())
                     h.action!('voice_lab', { profileId: m.p.id });
             }));
         if (m.p.development?.voiceLab)
-            voice.append(el('p', '', 'Private rehearsal only — these lines were not sent and establish no events.'), el('pre', '', m.p.development.voiceLab.text));
+            voice.append(el('p', '', '비공개 리허설 전용 — 이 대사들은 전송되지 않았고 어떤 이벤트도 만들지 않아요.'), el('pre', '', m.p.development.voiceLab.text));
         more.append(voice);
     }
-    more.append(action('Plan a date', () => {
+    more.append(action('데이트 계획', () => {
         if (!h.valid())
             return;
         h.ui.planner = { activity: '', place: '', when: '' };
@@ -311,7 +311,7 @@ export function renderAgreedDateSummaries(state: PhoneState, owner: string, id: 
         const summary = el('div', 'lumistry-agreed-plan');
         summary.append(el('p', '', `Agreed plan: ${row.event.title}${row.event.whenText ? ' — ' + row.event.whenText : ''}. Attendance is not established.`));
         if (row.timeline)
-            summary.append(action('Open event', () => {
+            summary.append(action('이벤트 열기', () => {
                 const current = agreedDates(state, owner, id).find(x => x.event.id === row.event.id);
                 if (current?.timeline)
                     open(current.timeline.id);

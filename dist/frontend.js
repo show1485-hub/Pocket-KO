@@ -213,20 +213,20 @@ function personaPhotoSheet(options) {
   const description = el("textarea", "lp-textarea");
   description.rows = 4;
   description.maxLength = 1500;
-  description.placeholder = "What does the photo show?";
-  description.setAttribute("aria-label", "Photo description");
+  description.placeholder = "사진에 무엇이 보이나요?";
+  description.setAttribute("aria-label", "사진 설명");
   const comment = el("textarea", "lp-textarea");
   comment.rows = 2;
   comment.maxLength = 12000;
-  comment.placeholder = "Optional message";
-  comment.setAttribute("aria-label", "Photo message");
+  comment.placeholder = "선택 메시지";
+  comment.setAttribute("aria-label", "사진 메시지");
   const includesSelf = el("input");
   includesSelf.type = "checkbox";
   includesSelf.checked = true;
   const selfLabel = el("label", "lp-row");
-  selfLabel.append(includesSelf, el("span", "", "This photo shows me"));
+  selfLabel.append(includesSelf, el("span", "", "이 사진은 나를 보여줘요"));
   const aspect = el("select", "lp-select");
-  aspect.setAttribute("aria-label", "Photo aspect");
+  aspect.setAttribute("aria-label", "사진 비율");
   for (const value of ["portrait", "landscape", "square"]) {
     const o = el("option", "", value);
     o.value = value;
@@ -248,7 +248,7 @@ function personaPhotoSheet(options) {
     if (choice.url) {
       const image = el("img");
       image.src = choice.url;
-      image.alt = "Selected photo";
+      image.alt = "선택한 사진";
       image.style.cssText = "max-width:100%;max-height:240px;object-fit:contain;border-radius:12px";
       preview.append(image);
     }
@@ -256,7 +256,7 @@ function personaPhotoSheet(options) {
   if (options.selected)
     use(options.selected);
   const choices = el("div", "lp-stack");
-  const gallery = button("Choose from Gallery", "lp-button");
+  const gallery = button("갤러리에서 선택", "lp-button");
   gallery.disabled = options.galleryAvailable === false;
   gallery.addEventListener("click", () => {
     if (!pending)
@@ -276,7 +276,7 @@ function personaPhotoSheet(options) {
     });
     choices.append(b);
   });
-  const clear = button("Description only", "lp-button lp-button-quiet");
+  const clear = button("설명만", "lp-button lp-button-quiet");
   clear.addEventListener("click", () => {
     if (!pending) {
       imageId = undefined;
@@ -285,21 +285,21 @@ function personaPhotoSheet(options) {
     }
   });
   choices.append(clear);
-  const send = button("Send photo", "lp-button lp-button-primary");
+  const send = button("사진 보내기", "lp-button lp-button-primary");
   send.type = "button";
   send.addEventListener("click", () => {
     if (pending)
       return;
     const text = description.value.trim();
     if (!text) {
-      status.textContent = "Describe what is visible in the photo.";
+      status.textContent = "사진에 보이는 것을 설명하세요.";
       description.focus();
       return;
     }
     pending = true;
     send.disabled = true;
     description.disabled = comment.disabled = includesSelf.disabled = aspect.disabled = true;
-    status.textContent = "Sending…";
+    status.textContent = "보내는 중…";
     const finish = (error) => {
       if (error) {
         pending = false;
@@ -312,10 +312,10 @@ function personaPhotoSheet(options) {
     try {
       options.send({ description: text, includesSelf: includesSelf.checked, aspect: aspect.value, ...imageId ? { imageId } : {} }, comment.value.trim(), finish);
     } catch (error) {
-      finish(error instanceof Error ? error.message : "Unable to send photo.");
+      finish(error instanceof Error ? error.message : "사진을 보낼 수 없어요.");
     }
   });
-  box.append(choices, preview, fieldBlock("Visible photo description", description), selfLabel, fieldBlock("Framing", aspect), fieldBlock("Message (optional)", comment), status, send);
+  box.append(choices, preview, fieldBlock("보이는 사진 설명", description), selfLabel, fieldBlock("구도", aspect), fieldBlock("메시지 (선택)", comment), status, send);
   return box;
 }
 
@@ -22491,14 +22491,14 @@ function loveConnection(state, profileId, readOnly = false) {
 }
 
 // src/frontend/components/lumistry-love.ts
-var names = { affection: "Affection", trust: "Trust", chemistry: "Chemistry", closeness: "Closeness" };
+var names = { affection: "애정", trust: "신뢰", chemistry: "케미", closeness: "친밀도" };
 var seen = new Map;
 function lovePreferenceControls(value, change) {
   const box = el("section", "lp-stack lumistry-love-controls");
   box.append(el("strong", "", "Love-O-Meter"), el("p", "lp-copy", "Player insight into fictional feelings. Pace affects future assessments; it never rewrites history."));
-  const label = el("label", "lp-label", "Emotional pace"), pace = el("select", "lp-select");
-  pace.setAttribute("aria-label", "Emotional pace");
-  for (const [v, title] of [["slow", "Slow burn"], ["responsive", "Responsive"], ["dramatic", "Dramatic"]]) {
+  const label = el("label", "lp-label", "감정 속도"), pace = el("select", "lp-select");
+  pace.setAttribute("aria-label", "감정 속도");
+  for (const [v, title] of [["slow", "슬로우 번"], ["responsive", "반응적"], ["dramatic", "극적"]]) {
     const o = el("option", "", title);
     o.value = v;
     pace.append(o);
@@ -22510,13 +22510,13 @@ function lovePreferenceControls(value, change) {
   });
   label.append(pace);
   box.append(label);
-  for (const [key, title] of [["dating", "Dating chat"], ["direct", "Established ordinary DMs"], ["scene", "Verified in-person interactions"]]) {
+  for (const [key, title] of [["dating", "데이팅 채팅"], ["direct", "일반 DM 성립"], ["scene", "검증된 대면 상호작용"]]) {
     const l = el("label", "lp-label"), input = el("input");
     input.type = "checkbox";
     input.checked = key === "scene" ? false : value.sources[key];
     input.disabled = key === "scene";
     if (key === "scene")
-      input.setAttribute("aria-label", "Verified in-person interactions — unavailable until native participation is verified");
+      input.setAttribute("aria-label", "검증된 대면 상호작용 — 네이티브 참여가 검증될 때까지 사용 불가");
     input.addEventListener("change", () => {
       value.sources[key] = input.checked;
       change();
@@ -22529,7 +22529,7 @@ function lovePreferenceControls(value, change) {
 }
 function renderLoveMeter(state, profileId, action, busy = false, visible = true) {
   const box = el("section", "lumistry-love");
-  box.setAttribute("aria-label", "Love-O-Meter · Player insight");
+  box.setAttribute("aria-label", "Love-O-Meter · 플레이어 통찰");
   const pair = loveConnection(state, profileId, true);
   if (!pair)
     return box;
@@ -22541,7 +22541,7 @@ function renderLoveMeter(state, profileId, action, busy = false, visible = true)
     seen.delete(seen.keys().next().value);
   const rowChanged = !!i?.last && (i.last.baseline || JSON.stringify(i.last.before) !== JSON.stringify(i.last.after) || JSON.stringify(i.last.agreementBefore) !== JSON.stringify(i.last.agreementAfter));
   const fresh = visible && previous !== undefined && revision > previous && !i?.stale && rowChanged;
-  box.append(el("strong", "", "Love-O-Meter"), el("small", "lp-copy", "Player insight · fictional feelings, not Persona knowledge"));
+  box.append(el("strong", "", "Love-O-Meter"), el("small", "lp-copy", "플레이어 통찰 · 허구의 감정이며 Persona 지식이 아님"));
   const bar = (dim) => {
     const n = i?.scores[dim] ?? null, l = el("div", "lumistry-love-dimension"), label = el("span", "", names[dim] + (n === null ? " · Unknown" : ` · ${n}/100`)), track = el("div", "lumistry-love-track");
     track.setAttribute("role", "meter");
@@ -22551,7 +22551,7 @@ function renderLoveMeter(state, profileId, action, busy = false, visible = true)
     if (n !== null)
       track.setAttribute("aria-valuenow", String(n));
     else
-      track.setAttribute("aria-valuetext", "Unknown; not yet assessed");
+      track.setAttribute("aria-valuetext", "알 수 없음; 아직 평가 안 됨");
     const fill = el("span");
     fill.style.width = n === null ? "0%" : n + "%";
     if (n === null)
@@ -22562,10 +22562,10 @@ function renderLoveMeter(state, profileId, action, busy = false, visible = true)
   };
   box.append(bar("affection"));
   if (i?.stale)
-    box.append(el("p", "lp-copy", "Earlier evidence changed. Insight needs reassessment; dialogue is kept."));
+    box.append(el("p", "lp-copy", "이전 근거가 바뀌었어요. 통찰은 재평가가 필요해요; 대화는 유지돼요."));
   if (i?.last && !i.stale) {
     const row = i.last, changes = LOVE_DIMENSIONS.flatMap((k) => row.before[k] !== null && row.after[k] !== null && row.after[k] !== row.before[k] ? [names[k] + (row.after[k] > row.before[k] ? " ↑ " : " ↓ ") + Math.abs(row.after[k] - row.before[k])] : []);
-    const delta = el("p", "lumistry-love-change" + (fresh ? " is-new" : ""), (row.baseline ? "Baseline assessed. " : changes.length ? changes.join(" · ") + ". " : "") + row.reason);
+    const delta = el("p", "lumistry-love-change" + (fresh ? " is-new" : ""), (row.baseline ? "기준선 평가됨. " : changes.length ? changes.join(" · ") + ". " : "") + row.reason);
     if (fresh) {
       delta.setAttribute("role", "status");
       delta.setAttribute("aria-live", "polite");
@@ -22574,10 +22574,10 @@ function renderLoveMeter(state, profileId, action, busy = false, visible = true)
   }
   const more = el("details");
   more.dataset.lumistryDetail = "love:" + profileId;
-  more.append(el("summary", "", "Feelings, agreements & history"));
+  more.append(el("summary", "", "감정·합의·기록"));
   for (const k of LOVE_DIMENSIONS.slice(1))
     more.append(bar(k));
-  more.append(el("p", "lp-copy", "Game values, not scientific measurements. Independent dimensions. High feelings never establish consent, love, exclusivity, a date or physical access."), el("p", "", a.label ? (a.ended ? "Ended: " : "Agreed label: ") + a.label : "No agreed relationship label."), el("p", "", `Exclusivity: ${a.exclusivity === "exclusive" ? "mutually exclusive" : a.exclusivity === "nonexclusive" ? "mutually non-exclusive" : a.exclusivity === "withdrawn" ? "withdrawn" : "unspecified"}.`));
+  more.append(el("p", "lp-copy", "Game values, not scientific measurements. Independent dimensions. High feelings never establish consent, love, exclusivity, a date or physical access."), el("p", "", a.label ? (a.ended ? "종료됨: " : "합의된 라벨: ") + a.label : "합의된 관계 라벨이 없어요."), el("p", "", `Exclusivity: ${a.exclusivity === "exclusive" ? "mutually exclusive" : a.exclusivity === "nonexclusive" ? "mutually non-exclusive" : a.exclusivity === "withdrawn" ? "withdrawn" : "unspecified"}.`));
   if (a.proposal)
     more.append(el("p", "lp-copy", "A relationship proposal is awaiting agreement."));
   if (i?.journal.length) {
@@ -22585,9 +22585,9 @@ function renderLoveMeter(state, profileId, action, busy = false, visible = true)
     for (const row of [...i.journal].reverse()) {
       const item = el("li");
       const values = LOVE_DIMENSIONS.filter((k) => row.before[k] !== row.after[k]).map((k) => names[k] + ": " + (row.before[k] === null ? "unknown" : row.before[k]) + " → " + (row.after[k] === null ? "unknown" : row.after[k])).join(" · ");
-      item.append(el("strong", "", row.baseline ? "Baseline" : row.source === "dating" ? "Dating chat" : row.source === "direct" ? "Ordinary DM" : "Verified scene"), el("p", "", row.reason), el("p", "lp-copy", values), el("small", "lp-copy", row.witnesses.length + " supporting source" + (row.witnesses.length === 1 ? "" : "s")));
+      item.append(el("strong", "", row.baseline ? "기준선" : row.source === "dating" ? "데이팅 채팅" : row.source === "direct" ? "일반 DM" : "검증된 장면"), el("p", "", row.reason), el("p", "lp-copy", values), el("small", "lp-copy", row.witnesses.length + " supporting source" + (row.witnesses.length === 1 ? "" : "s")));
       if (action) {
-        const source = button("View supporting messages", "lp-button");
+        const source = button("근거 메시지 보기", "lp-button");
         source.disabled = busy;
         source.addEventListener("click", () => action("relationship_sources", { profileId, receipt: row.key, revision: i.revision }));
         item.append(source);
@@ -22596,11 +22596,11 @@ function renderLoveMeter(state, profileId, action, busy = false, visible = true)
     }
     more.append(journal);
   } else
-    more.append(el("p", "lp-copy", "Meaningful moments will appear here. Ordinary conversation does not earn points."));
+    more.append(el("p", "lp-copy", "의미 있는 순간이 여기 나타나요. 일반 대화는 점수를 얻지 않아요."));
   for (const event of r.events.filter((e) => !e.needsReview && e.profileId === profileId && (e.status === "confirmed" || e.status === "completed")).slice(-6))
-    more.append(el("p", "lp-copy", `${event.status === "completed" ? "Verified milestone" : "Agreed plan"}: ${event.title}. A plan does not establish attendance.`));
+    more.append(el("p", "lp-copy", `${event.status === "completed" ? "검증된 마일스톤" : "합의된 계획"}: ${event.title}. A plan does not establish attendance.`));
   if (loveConnection(state, profileId) && action) {
-    const assess = button("Assess this connection · one model request", "lp-button");
+    const assess = button("이 관계 평가 · 모델 요청 1회", "lp-button");
     assess.disabled = busy;
     assess.addEventListener("click", () => action("relationship_assess", { profileId }));
     more.append(assess);
@@ -22608,12 +22608,12 @@ function renderLoveMeter(state, profileId, action, busy = false, visible = true)
     more.append(lovePreferenceControls(prefs, () => {
       save.disabled = busy;
     }));
-    const save = button("Save emotional tracking", "lp-button");
+    const save = button("감정 추적 저장", "lp-button");
     save.disabled = busy;
     save.addEventListener("click", () => action("love_preferences", { value: prefs, baseline: JSON.stringify(lovePreferences(r.preferences)) }));
     more.append(save);
   } else
-    more.append(el("p", "lp-copy", "Read-only relationship history."));
+    more.append(el("p", "lp-copy", "읽기 전용 관계 기록."));
   box.append(more);
   return box;
 }
@@ -23914,7 +23914,7 @@ function renderAgreedDateSummaries(state, owner, id, open) {
     const summary = el("div", "lumistry-agreed-plan");
     summary.append(el("p", "", `Agreed plan: ${row.event.title}${row.event.whenText ? " — " + row.event.whenText : ""}. Attendance is not established.`));
     if (row.timeline)
-      summary.append(action("Open event", () => {
+      summary.append(action("이벤트 열기", () => {
         const current = agreedDates(state, owner, id).find((x) => x.event.id === row.event.id);
         if (current?.timeline)
           open(current.timeline.id);
@@ -31821,7 +31821,7 @@ function renderLumistryCapture(capture) {
   const card = el("div", "lp-shared-capture");
   const heading = el("div", "lp-shared-capture-heading"), mark = el("span", "lp-shared-capture-mark", "▧");
   mark.setAttribute("aria-hidden", "true");
-  heading.append(mark, el("strong", "", `${capture.kind === "screenshot" ? "Screenshot" : "Photos"} · ${capture.title}`));
+  heading.append(mark, el("strong", "", `${capture.kind === "screenshot" ? "스크린샷" : "사진"} · ${capture.title}`));
   card.append(heading);
   for (const entry of capture.entries) {
     const row = el("div", "lp-shared-capture-row");
