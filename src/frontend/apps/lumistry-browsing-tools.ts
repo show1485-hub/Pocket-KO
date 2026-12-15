@@ -60,7 +60,7 @@ export function profileEvidenceTools(h: DatingHost, d: DatingState, p: DatingPro
     if (added)
         box.append(el('p', '', `Added to your discovery pool: ${added}. This is app publication time, not an in-world signup date.`));
     const images = el('details');
-    images.append(el('summary', '', '렌더 이미지 일관성 검토'), el('p', '', 'Inspect sends the selected image and relevant appearance guidance to your configured authoring model in one request. It must support vision. Cost depends on your provider. The report is advisory; it never rerenders or changes identity.'));
+    images.append(el('summary', '', '렌더 이미지 일관성 검토'), el('p', '', 'Inspect는 선택한 이미지와 관련 외형 지침을 설정된 작성 모델에 한 번의 요청으로 보내요. 비전을 지원해야 해요. 비용은 제공자에 따라 달라요. 리포트는 참고용이며, 재렌더링하거나 정체성을 바꾸지 않아요.'));
     p.photos.forEach((photo, index) => {
         if (photo.source.kind !== 'gallery')
             return;
@@ -75,7 +75,7 @@ export function profileEvidenceTools(h: DatingHost, d: DatingState, p: DatingPro
     if (p.photos.length)
         box.append(images);
     const provenance = el('details');
-    provenance.append(el('summary', '', '여기서 공개되는 것은?'), el('p', '', 'Only the public profile and messages actually sent to you appear here. An interest match is not consent or access to private information.'));
+    provenance.append(el('summary', '', '여기서 공개되는 것은?'), el('p', '', '여기엔 공개 프로필과 실제로 당신에게 보낸 메시지만 나와요. 관심사 매치는 동의나 비공개 정보 접근이 아니에요.'));
     for (const fact of publicEvidence(p).slice(0, 8))
         provenance.append(el('strong', '', fact.source), el('p', '', fact.text));
     const shared = sharedConversationEvidence(h.state, h.owner, p.id);
@@ -85,7 +85,7 @@ export function profileEvidenceTools(h: DatingHost, d: DatingState, p: DatingPro
             provenance.append(el('p', '', m.text));
     }
     const known = el('details');
-    known.append(el('summary', '', '네 프로필이 상대에게 공유하는 것'), el('pre', '', JSON.stringify(d.self ? publicDatingProfile(d.self) : {}, null, 2)), el('p', '', 'Your sent messages in this thread and explicitly authorized continuity can add knowledge. This does not expose their hidden thoughts or other conversations.'));
+    known.append(el('summary', '', '네 프로필이 상대에게 공유하는 것'), el('pre', '', JSON.stringify(d.self ? publicDatingProfile(d.self) : {}, null, 2)), el('p', '', '이 스레드에서 보낸 메시지와 명시적으로 승인된 연속성이 지식을 더할 수 있어요. 상대의 숨은 생각이나 다른 대화를 드러내지 않아요.'));
     provenance.append(known);
     box.append(provenance);
     if (p.id === 'self') {
@@ -93,16 +93,16 @@ export function profileEvidenceTools(h: DatingHost, d: DatingState, p: DatingPro
         box.append(el('p', '', `Dating alias: ${p.alias}. Pocket Persona: ${h.state.pocketPersona.displayName || 'not supplied'}. These can intentionally differ; there is no automatic identity sync.`), el('strong', '', '선택 프로필 아이디어'), el('p', '', tips.join(' ') || '소개·질문·사진 설명이 있어요. 프로필 점수는 없어요.'), act('페르소나를 검토 초안으로 읽기 · 모델 요청', () => {
             if (h.generation && !h.ui.profileBusy)
                 h.action('self_generate');
-        }), el('p', '', 'Persona refresh creates a review draft. Your dating alias and disclosure choices may intentionally differ.'));
+        }), el('p', '', 'Persona 새로고침은 검토 초안을 만들어요. 데이팅 별칭과 공개 선택은 일부러 다를 수 있어요.'));
     }
     else {
         const saved = !!d.tools?.shortlist.includes(p.id);
         box.append(act(saved ? '관심목록에서 제거' : '나중에 저장', () => h.action('tools_shortlist', { profileId: p.id, selected: !saved })));
         const block = el('details');
-        block.append(el('summary', '', '데이팅 연결 차단'), el('p', '', 'Stops this dating connection and archives its chat. It does not delete history, change ordinary Pocket access or erase established events.'), act('차단 확인', () => h.action('tools_block', { profileId: p.id, confirm: true })));
+        block.append(el('summary', '', '데이팅 연결 차단'), el('p', '', '이 데이팅 연결을 멈추고 채팅을 보관해요. 기록을 삭제하거나 일반 Pocket 접근을 바꾸거나 확립된 이벤트를 지우지 않아요.'), act('차단 확인', () => h.action('tools_block', { profileId: p.id, confirm: true })));
         box.append(block);
     }
     return box;
 }
 export function qualityTools(d: DatingState): HTMLElement { const box = el('details'); box.append(el('summary', '', '로컬 인구 관찰'), el('pre', '', JSON.stringify(localQualityReport(d), null, 2))); return box; }
-export function sampleProfile(): HTMLElement { const box = el('details', 'lumistry-sample'); box.append(el('summary', '', '먼저 가상 예시 보기'), el('h3', '', '예시 전용 — Rowan, 성인'), el('p', '', 'Usually found with a book, a small repair project, or a question I forgot to finish asking. Looking for someone who enjoys a little quiet company.'), el('p', '', 'Q: A good afternoon? A shared story and no rush.'), el('p', '', 'Photo description: An adult seated in a simple room, sleeves rolled up, looking toward the camera. This is an illustrative sample, not a saved person, match, world fact or image request.')); return box; }
+export function sampleProfile(): HTMLElement { const box = el('details', 'lumistry-sample'); box.append(el('summary', '', '먼저 가상 예시 보기'), el('h3', '', '예시 전용 — Rowan, 성인'), el('p', '', '보통 책 한 권, 소소한 수리 작업, 아니면 끝맺지 못한 질문과 함께 있어요. 조용한 동행을 즐기는 사람을 찾고 있어요.'), el('p', '', 'Q: A good afternoon? A shared story and no rush.'), el('p', '', '사진 설명: 단순한 방에 앉아 소매를 걷고 카메라를 바라보는 성인. 이건 예시이며, 저장된 사람·매치·세계 사실·이미지 요청이 아니에요.')); return box; }

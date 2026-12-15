@@ -4371,7 +4371,7 @@ class PocketController {
         }
         activeRequest='';stop.hidden=true;meter.hidden=true;busy(false)
         if(response.type==='lumiphone:chat_photo_ready' && response.imageId){readyImage=response.imageId;showPreview(response.imageUrl,true);confirm.hidden=false;generate.textContent=generated?'사진 재시도':'미리보기 생성';generate.hidden=false;feedback('보낼 준비됐어요. 사진을 검토하고 캡션을 편집할 수 있어요.');confirm.focus()}
-        else {generate.hidden=false;generate.textContent='Try again';image.hidden=true;placeholder.hidden=false;feedback(response.error||'생성이 중지됐어요. 아무것도 전송되지 않았어요.')}
+        else {generate.hidden=false;generate.textContent='다시 시도';image.hidden=true;placeholder.hidden=false;feedback(response.error||'생성이 중지됐어요. 아무것도 전송되지 않았어요.')}
       })
       this.send('lumiphone:prepare_chat_photo',{...context,requestId:id,conversationId,...payload})
     }
@@ -4409,7 +4409,7 @@ class PocketController {
     const content=el('div','lp-settings-section lp-chat-theme-controls')
     content.append(el('p','lp-copy','배경화면 변경은 이 대화에만 적용돼요. 말풍선 크기는 여기 또는 모든 채팅에 적용할 수 있어요.'))
     for(const [mode,label] of [['gallery','채팅 배경화면 선택'],['upload','채팅 배경화면 업로드'],['url','배경화면 URL 사용']] as const){const action=button(label,'lp-button');action.onclick=()=>{modal.dismiss();if(this.activeContext().chatId===context.chatId && this.activeContext().characterId===context.characterId)void this.chooseImage('conversation-chat',mode)};content.append(action)}
-    const scope=el('select','lp-select');scope.append(new Option('This conversation','conversation'),new Option('모든 채팅 · 기본값','all'));content.append(fieldBlock('말풍선 크기 적용 대상',scope))
+    const scope=el('select','lp-select');scope.append(new Option('이 대화','conversation'),new Option('모든 채팅 · 기본값','all'));content.append(fieldBlock('말풍선 크기 적용 대상',scope))
     const radius=el('input'),padding=el('input')
     radius.type=padding.type='range';radius.min='0';radius.max='32';padding.min='4';padding.max='20';radius.value=String(conversation.appearance?.radius ?? this.preferences.bubbleRadius);padding.value=String(conversation.appearance?.padding ?? this.preferences.bubblePadding)
     content.append(fieldBlock('말풍선 모서리 반경',radius),fieldBlock('말풍선 세로 여백',padding))

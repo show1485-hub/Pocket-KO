@@ -10,7 +10,7 @@ const STATE_NAME=(id:string,name:string)=>id==='private_not_shared'?'캐릭터 �
 /** One screen for the private adult-interest and species-attraction libraries. Simple search-first surface over the same draft; advanced bulk tools remain optional. */
 export function renderMyInterests(d:PreferenceDraft,world:PopulationWorld,guide:WorldGuide|undefined,save:()=>void,discard:()=>void,busy=false,advanced?:(kind:PreferenceKind)=>void):HTMLElement {
  const root=el('section','lp-stack lumistry-wl lumistry-interests');root.dataset.preferenceLibrary='interests';
- root.append(el('h2','lp-title','내 관심사'),el('p','lp-copy','Your Persona’s private tastes and boundaries, not requirements for every match. Leave anything unspecified. These selections do not become public card text or Discover filters. Interest is not consent.'));
+ root.append(el('h2','lp-title','내 관심사'),el('p','lp-copy','당신 Persona의 비공개 취향과 경계이며, 모든 매치의 요구사항이 아니에요. 무엇이든 미지정으로 둬도 돼요. 이 선택은 공개 카드 텍스트나 Discover 필터가 되지 않아요. 관심은 동의가 아니에요.'));
  const privacy=el('details','lumistry-wl-item');privacy.append(el('summary','','저장하면 무엇이 바뀌나요?'),el('p','lp-copy','Saving changes only this Persona’s private interests in this chat, not filters, world facts, other people or history. Relevant items may enter model/provider context. “Private in character” means do not disclose it in character; it is still sent to the provider.'));root.append(privacy);
  const bar=el('div','lumistry-save-bar'),status=el('span','lp-copy'),saveButton=button('저장','lp-button lp-button-primary'),discardButton=button('변경 버리기','lp-button');
  status.setAttribute('role','status');saveButton.type='button';discardButton.type='button';saveButton.addEventListener('click',()=>save());discardButton.addEventListener('click',()=>discard());const undo=button('마지막 변경 실행취소','lp-button');undo.type='button';undo.addEventListener('click',()=>{const previous=d.undo.pop();if(previous){d.value=previous;refreshers.forEach(fn=>fn());onChange();}});const refreshers:Array<()=>void>=[];bar.append(status,saveButton,discardButton,undo);
@@ -47,7 +47,7 @@ export function renderMyInterests(d:PreferenceDraft,world:PopulationWorld,guide:
   const paint=()=>{drawPicks();drawResults();drawBrowse();};
   refreshers.push(paint);search.addEventListener('input',()=>{view.search=search.value;view.picked=STEP;drawPicks();drawResults();});paint();box.append(el('h3','',title),el('p','lp-copy',hint),picks,search,results,browseBox);if(advanced){const tools=el('details');tools.append(el('summary','','더 많은 도구'),chip('전체 라이브러리 & 일괄 도구 열기',()=>advanced(kind)));box.append(tools);}return box;
  };
- root.append(section('terms','성인 관심사','Add only what matters. Each entry can be an interest, a boundary or a private fact; you do not need to complete this list.'),section('species','종족','네 캐릭터가 끌리는 종족. Discover가 보여주는 대상과는 별개예요.'),bar);
+ root.append(section('terms','성인 관심사','중요한 것만 추가하세요. 각 항목은 관심사·경계·비공개 사실일 수 있어요; 이 목록을 다 채울 필요는 없어요.'),section('species','종족','네 캐릭터가 끌리는 종족. Discover가 보여주는 대상과는 별개예요.'),bar);
  onChange();
  if(busy)for(const control of root.querySelectorAll<HTMLInputElement>('input,select,button'))control.disabled=true;
  return root;

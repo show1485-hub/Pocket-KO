@@ -23,10 +23,10 @@ export function trackerDisplayValue(tracker: PhoneTracker): string {
 
 export function trackerUpdateDescription(mode: PhoneTracker['updateMode']): string {
   return {
-    manual: 'Only changes when you adjust it by hand.',
+    manual: '직접 조정할 때만 바뀌어요.',
     model: 'The story model can update it through Pocket tools or tags when something happens. No elapsed-time drift.',
-    automatic: 'Changes at a fixed rate as the selected clock advances. No model judgment is involved.',
-    jev: 'Tracker judge estimates it from recent story messages; uncertain answers keep the current value.',
+    automatic: '선택한 시계가 진행됨에 따라 고정 속도로 바뀌어요. 모델 판단은 없어요.',
+    jev: '트래커 판정이 최근 이야기 메시지에서 추정해요; 불확실한 답은 현재 값을 유지해요.',
   }[mode]
 }
 
@@ -113,13 +113,13 @@ function renderTrackerDisplay(current: PhoneTracker, state: PhoneState): HTMLDiv
   const heading = el('div', 'lp-tracker-heading')
   heading.append(el('span', 'lp-eyebrow', current.target.label || current.target.type), el('h3', 'lp-title', current.label))
   const top = el('div', 'lp-tracker-top')
-  const mode = el('span', 'lp-tracker-update', { manual: 'Manual', model: 'Story', automatic: 'Clock', jev: 'Tracker judge' }[current.updateMode])
+  const mode = el('span', 'lp-tracker-update', { manual: '수동', model: '이야기', automatic: '시계', jev: '트래커 판정' }[current.updateMode])
   mode.title = trackerUpdateDescription(current.updateMode)
   const mark = el('span', 'lp-tracker-header-icon'); mark.append(trackerIcon(current))
   top.append(mark, heading, mode); card.append(top)
 
   const value = el('strong', 'lp-tracker-readout', trackerDisplayValue(current))
-  const status = current.clockPaused ? 'Paused' : current.pausedReason || (current.kind === 'timer' ? current.direction === 'down' && current.value <= current.min ? 'Finished' : current.updateMode === 'automatic' ? current.direction === 'down' ? 'Counting down' : 'Counting up' : 'Ready' : band?.label || '')
+  const status = current.clockPaused ? '일시정지' : current.pausedReason || (current.kind === 'timer' ? current.direction === 'down' && current.value <= current.min ? '완료됨' : current.updateMode === 'automatic' ? current.direction === 'down' ? '카운트다운 중' : '카운트업 중' : '준비됨' : band?.label || '')
   const stage = () => el('span', 'lp-tracker-stage', status)
   const rail = () => {
     const meter = el('div', 'lp-tracker-rail')
@@ -145,13 +145,13 @@ function renderTrackerDisplay(current: PhoneTracker, state: PhoneState): HTMLDiv
   const latest = current.history.at(-1)
   if (latest && current.presentation !== 'compact') {
     const delta = typeof latest.next === 'number' && typeof latest.previous === 'number' ? latest.next - latest.previous : null
-    const source = { jev: 'Tracker judge', model: 'Story', tag: 'Story', automatic: 'Time', migration: 'Imported', user: 'You' }[latest.source]
+    const source = { jev: '트래커 판정', model: '이야기', tag: '이야기', automatic: '시간', migration: '가져옴', user: '나' }[latest.source]
     const change = delta === null ? `${latest.previous} → ${latest.next}` : `${delta > 0 ? '+' : ''}${Number(delta.toFixed(2))}${current.unit}`
     const history = el('div', 'lp-tracker-last-change', `${change} · ${source}`)
     if (latest.reason) history.title = latest.reason
     card.append(history)
   }
-  if(Object.values(state.nativeApps||{}).some(data=>data.wallet.trackerId===current.id))card.append(el('small','lp-tracker-bank-sync','Synced with Pocket Bank'))
+  if(Object.values(state.nativeApps||{}).some(data=>data.wallet.trackerId===current.id))card.append(el('small','lp-tracker-bank-sync','Pocket Bank와 동기화됨'))
   return card
 }
 

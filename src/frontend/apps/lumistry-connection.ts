@@ -14,7 +14,7 @@ export function connectionOverrideControls(h:DatingHost):HTMLElement {
  input.addEventListener('change',()=>{persist(h,{overrideConnection:input.checked});});
  label.append(input,el('span','','앱의 연결 설정 재정의'));
  const open=button('연결 설정','lp-button');open.addEventListener('click',()=>{h.ui.settingsPage='connection';h.ui.tab='settings';h.render();});
- box.append(label,el('p','lp-copy','Applies to Lumistry text generation and chats. Off follows Pocket’s connection and model; your app override stays saved. Image generation uses Pocket’s image settings. Changes save immediately.'),open);
+ box.append(label,el('p','lp-copy','Lumistry 텍스트 생성과 채팅에 적용돼요. Off면 Pocket의 연결과 모델을 따라요; 앱 재정의는 저장된 채 남아요. 이미지 생성은 Pocket 이미지 설정을 써요. 변경은 즉시 저장돼요.'),open);
  return box;
 }
 
@@ -34,11 +34,11 @@ export function renderLumistryConnection(h:DatingHost):HTMLElement {
  const modelLabel=el('label','lp-label','모델 재정의');modelLabel.append(model);
  connection.addEventListener('change',()=>{model.value='';save({connectionId:connection.value,model:''});});
  model.addEventListener('change',()=>save({model:model.value.trim()}));
- fields.append(connectionLabel,modelLabel,el('p','lp-copy','Leave the model blank to use the selected connection’s model. An unavailable connection reports an error instead of switching providers.'));
+ fields.append(connectionLabel,modelLabel,el('p','lp-copy','선택한 연결의 모델을 쓰려면 모델을 비워두세요. 사용 불가 연결은 제공자를 바꾸지 않고 오류를 알려요.'));
  const toggle=controls.querySelector('input')!;
  toggle.addEventListener('change',()=>{settings.overrideConnection=toggle.checked;fields.disabled=!toggle.checked||!h.saveConnectionSettings;});
  box.append(fields);
- const authoring=el('section','lp-card lp-stack');authoring.append(el('h2','lp-title','프로필 작성'),el('p','lp-copy','These controls apply to profile writing and image inspection, independently of the connection toggle. Chats keep Pocket’s reasoning and output settings.'));
+ const authoring=el('section','lp-card lp-stack');authoring.append(el('h2','lp-title','프로필 작성'),el('p','lp-copy','이 제어는 연결 토글과 무관하게 프로필 작성과 이미지 점검에 적용돼요. 채팅은 Pocket의 추론·출력 설정을 유지해요.'));
  for(const [key,title,options] of [
   ['reasoning','추론 강도',[['inherit','연결 따름'],['off','끔'],['low','낮음']]],
   ['transport','응답 모드',[['response','완전한 응답'],['stream','스트리밍 응답']]],

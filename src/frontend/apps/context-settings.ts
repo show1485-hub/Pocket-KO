@@ -30,14 +30,14 @@ export function roleplayDelivery(host: SettingsViewHost) {
   }
   delivery.value = draft.delivery
   const section = el('section', 'lp-card lp-settings-section')
-  section.append(el('h3', 'lp-eyebrow', 'Pocket 메모리'), fieldBlock('Pocket 메모리 전송 방식', delivery, 'Includes phone guidance, authorship rules, the current snapshot, and phone recall. Tracker delivery is configured separately.'))
+  section.append(el('h3', 'lp-eyebrow', 'Pocket 메모리'), fieldBlock('Pocket 메모리 전송 방식', delivery, '전화 지침, 작성 규칙, 현재 스냅샷, 전화 회상을 포함해요. 트래커 전달은 별도로 설정해요.'))
   const save = button(host.promptPending ? '저장 중…' : '전달 설정 저장')
   save.disabled = delivery.disabled = Boolean(host.promptPending)
   const changed = () => { host.updatePromptDraft?.(draft); save.textContent = '전달 설정 저장' }
   const placement = promptPlacementControls(draft.placement, next => { draft = { ...draft, placement: next }; changed() })
   for (const control of placement.querySelectorAll('input,select')) (control as HTMLInputElement).disabled = Boolean(host.promptPending)
   const macro = el('div', 'lp-settings-section')
-  macro.append(el('code', '', '{{pocket_memory}}'), el('p', 'lp-copy', 'Paste this into your RP preset to place Pocket memory yourself. It resolves only in memory macro mode. Include it once to avoid duplication; the preset chooses its role and position.'))
+  macro.append(el('code', '', '{{pocket_memory}}'), el('p', 'lp-copy', 'Pocket 메모리를 직접 배치하려면 이걸 RP 프리셋에 붙여넣으세요. 메모리 매크로 모드에서만 작동해요. 중복을 피하려면 한 번만 넣으세요; 역할과 위치는 프리셋이 정해요.'))
   const sync = () => { placement.hidden = draft.delivery === 'macros'; macro.hidden = draft.delivery !== 'macros' }
   delivery.onchange = () => { draft = { ...draft, delivery: delivery.value === 'macros' ? 'macros' : 'injection' }; changed(); sync() }
   save.onclick = () => host.savePromptDraft?.(draft)
@@ -46,7 +46,7 @@ export function roleplayDelivery(host: SettingsViewHost) {
   const trackerSection = el('section', 'lp-card lp-settings-section')
   const open = button('트래커 전달 설정', 'lp-button lp-button-quiet'); open.onclick = () => host.openTrackerSettings?.()
   trackerSection.append(el('h3', 'lp-eyebrow', '라이브 트래커'), el('p', 'lp-copy', trackers.delivery === 'macros' ? '트래커 매크로 모드가 활성화됐어요.' : `Automatic injection · ${placementLabel(normalizePromptDelivery({ placement: trackers.placement }).placement)}`), open)
-  content.append(trackerSection, el('p', 'lp-copy', 'Continuity relays and one-shot references keep their automatic delivery and receipt tracking. Changing memory delivery does not disable phone tools.'))
+  content.append(trackerSection, el('p', 'lp-copy', '연속성 릴레이와 일회성 참조는 자동 전달과 수신 추적을 유지해요. 메모리 전달을 바꿔도 전화 도구가 꺼지지 않아요.'))
   return page
 }
 
@@ -69,14 +69,14 @@ export function promptReview(host: SettingsViewHost) {
       details.append(exact); content.append(details)
     }
   }
-  content.append(el('p', 'lp-copy', 'Continuity relays are selected for a matching generation; armed references are attached only to an eligible user-led turn. Reviewing this page does not consume either attachment. Hidden trackers are excluded.'))
+  content.append(el('p', 'lp-copy', '연속성 릴레이는 일치하는 생성에 선택돼요; 준비된 참조는 적격한 사용자 주도 턴에만 첨부돼요. 이 페이지를 검토해도 어느 첨부도 소모되지 않아요. 숨긴 트래커는 제외돼요.'))
   return page
 }
 
 export function trackerMacros(host: SettingsViewHost) {
   const { page, content } = host.page('트래커 매크로', 'RP 프리셋의 라이브 값')
   const active = normalizeTrackerContextSettings(host.state.trackerSettings).delivery === 'macros'
-  content.append(el('p', active ? 'lp-copy' : 'lp-warning', active ? '이 Pocket에서 트래커 매크로 모드가 활성화됐어요.' : 'Automatic tracker injection is active. Switch tracker delivery to macro mode before using these in a preset.'))
+  content.append(el('p', active ? 'lp-copy' : 'lp-warning', active ? '이 Pocket에서 트래커 매크로 모드가 활성화됐어요.' : '자동 트래커 주입이 켜져 있어요. 프리셋에서 이걸 쓰기 전에 트래커 전달을 매크로 모드로 전환하세요.'))
   const open = button('트래커 전달 설정', 'lp-button'); open.onclick = () => host.openTrackerSettings?.()
   content.append(open, trackerMacroLibrary(host.state))
   return page

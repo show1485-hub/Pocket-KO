@@ -55,15 +55,15 @@ export function ttsSettings(getSettings: () => DevicePreferences, commit: (mutat
     }
     void Promise.all([load('models', models), load('voices', voices)]).then(results => {
       if (disposed || request !== pending || getSettings().ttsConnectionId !== id) return
-      status.textContent = results.every(Boolean) ? 'Your choices apply only to Pocket. On Play, the transcript is sent to this TTS provider.' : 'Some choices could not be loaded. Connection defaults and saved choices remain available; check the connection in Lumiverse.'
+      status.textContent = results.every(Boolean) ? '당신의 선택은 Pocket에만 적용돼요. Play하면 스크립트가 이 TTS 제공자에 전달돼요.' : '일부 선택지를 불러올 수 없었어요. 연결 기본값과 저장된 선택은 계속 쓸 수 있어요; Lumiverse에서 연결을 확인하세요.'
     })
   }
   populateConnections(); populateProvider()
   void listTtsConnections(abort.signal).then(items => {
     if (disposed) return
     connections = items; populateConnections(); populateProvider()
-    if (!getSettings().ttsConnectionId) status.textContent = items.length ? 'Choose a TTS connection, then its model and voice. On Play, the transcript is sent to that provider.' : 'Lumiverse 연결에서 TTS 연결을 추가하거나, 설치된 브라우저 음성을 사용하세요.'
-  }).catch(() => { if (!disposed) status.textContent = 'Lumiverse TTS connections are unavailable on this host. Browser voices are still available.' })
+    if (!getSettings().ttsConnectionId) status.textContent = items.length ? 'TTS 연결을 고른 뒤 모델과 음성을 고르세요. Play하면 스크립트가 그 제공자에 전달돼요.' : 'Lumiverse 연결에서 TTS 연결을 추가하거나, 설치된 브라우저 음성을 사용하세요.'
+  }).catch(() => { if (!disposed) status.textContent = '이 호스트에서는 Lumiverse TTS 연결을 쓸 수 없어요. 브라우저 음성은 계속 쓸 수 있어요.' })
   connection.addEventListener('change', () => {
     commit(next => { next.ttsConnectionId = connection.value }); populateProvider()
     if (!connection.value) status.textContent = '브라우저 음성은 이 기기에 설치된 언어를 사용해요.'
@@ -81,7 +81,7 @@ export function ttsSettings(getSettings: () => DevicePreferences, commit: (mutat
   if (synthesis && onCleanup) { synthesis.addEventListener('voiceschanged', populateBrowser); onCleanup(() => synthesis.removeEventListener('voiceschanged', populateBrowser)) }
   browserVoices.addEventListener('change', () => commit(next => { next.ttsVoiceURI = browserVoices.value }))
   provider.append(fieldBlock('TTS model', models), fieldBlock('TTS voice', voices))
-  browser.append(fieldBlock('브라우저 음성', browserVoices), el('p', 'lp-copy', 'Automatic selection follows the app language and keeps a stable voice per character. Languages depend on installed voices; use a TTS connection if the needed language is unavailable.'))
+  browser.append(fieldBlock('브라우저 음성', browserVoices), el('p', 'lp-copy', '자동 선택은 앱 언어를 따르고 캐릭터별로 일관된 음성을 유지해요. 언어는 설치된 음성에 따라요; 필요한 언어가 없으면 TTS 연결을 쓰세요.'))
   panel.append(fieldBlock('재생 TTS', connection), provider, browser, status, el('p', 'lp-copy', '오디오는 자동 재생되지 않아요. 재생을 취소하려면 Pocket을 멈추거나 닫으세요.'))
   return panel
 }

@@ -177,9 +177,9 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
     }
     const relationship = el('details');
     relationship.append(el('summary', '', '이 관계 이야기하기'));
-    for (const [label, text] of [['천천히 가는 것 이야기하기', '천천히 서로 먼저 알아가는 거 어때?'], ['가벼운 연애 이야기하기', '가벼운 연애를 원해, 아니면 다른 걸 찾고 있어?'], ['장기적 의향 이야기하기', '혹시 그렇게 된다면, 장기적인 관계에서 뭘 원해?'], ['독점 관계 묻기', 'How do you feel about exclusivity and seeing other people? You can keep anything private that you do not want to share.'], ['마무리 메시지 작성', 'I do not want to continue this dating connection. I wanted to say that clearly rather than leave you guessing.']] as const)
+    for (const [label, text] of [['천천히 가는 것 이야기하기', '천천히 서로 먼저 알아가는 거 어때?'], ['가벼운 연애 이야기하기', '가벼운 연애를 원해, 아니면 다른 걸 찾고 있어?'], ['장기적 의향 이야기하기', '혹시 그렇게 된다면, 장기적인 관계에서 뭘 원해?'], ['독점 관계 묻기', '독점 관계와 다른 사람 만나는 것에 대해 어떻게 생각해? 공유하고 싶지 않은 건 뭐든 비공개로 둬도 돼.'], ['마무리 메시지 작성', 'I do not want to continue this dating connection. I wanted to say that clearly rather than leave you guessing.']] as const)
         relationship.append(action(label, () => stage(text)));
-    relationship.append(el('p', '', 'These are editable questions or your own proposed message. They do not assign a relationship, reveal rivals, send themselves or end the match automatically.'));
+    relationship.append(el('p', '', '이건 편집 가능한 질문이나 당신이 제안한 메시지예요. 관계를 부여하거나, 경쟁자를 드러내거나, 스스로 전송되거나, 매치를 자동으로 끝내지 않아요.'));
     if (h.action) {
         if (nearbyEncounterPossible(m.p, m.d))
             relationship.append(action('만남 가능하도록 설정', () => {
@@ -187,7 +187,7 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
                     h.action!('encounter', { profileId: m.p.id });
             }));
         const end = el('details');
-        end.append(el('summary', '', '이 매치 종료'), el('p', '', 'Archives this dating thread and stops its replies. History remains. Review any changed agreements in Timeline explicitly.'), action('매치 종료 확인', () => {
+        end.append(el('summary', '', '이 매치 종료'), el('p', '', '이 데이팅 스레드를 보관하고 답장을 멈춰요. 기록은 남아요. 바뀐 합의는 Timeline에서 직접 검토하세요.'), action('매치 종료 확인', () => {
             if (h.valid())
                 h.action!('unmatch', { profileId: m.p.id });
         }));
@@ -204,7 +204,7 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
     more.append(photos);
     if (h.action) {
         const shared = el('details');
-        shared.append(el('summary', '', '상대가 공유한 것 기억하기'), el('p', '', 'Save an exact statement as a thread note. It remains a claim they made, not proof of a new job, location, meeting or relationship.'));
+        shared.append(el('summary', '', '상대가 공유한 것 기억하기'), el('p', '', '정확한 발언을 스레드 노트로 저장해요. 그건 그들이 한 주장일 뿐, 새 직업·위치·만남·관계의 증거가 아니에요.'));
         const select = el('select', 'lp-select');
         select.setAttribute('aria-label', '상대의 발언');
         const messages = m.c.messages.filter(x => settledMessage(x,h.state) && (x.senderActorId || x.senderContactId) === m.p.contactId && x.text).slice(-8);
@@ -248,7 +248,7 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
         for (const n of rememberedClaims(h.state, h.owner, h.conversationId))
             shared.append(el('p', '', n.kind + ': ' + n.quote));
         const life = el('details');
-        life.append(el('summary', '', '현재-생활 변경 검토'), el('p', '', 'For a Lumistry-created person, explicitly accept a current work, home, routine or pressure value they have already stated. Creation provenance, identity, public profile and relationship stay intact. Established Bank characters use their native editor.'));
+        life.append(el('summary', '', '현재-생활 변경 검토'), el('p', '', 'Lumistry가 만든 사람에 대해, 그들이 이미 언급한 현재 일·집·루틴·압박 값을 명시적으로 수락해요. 생성 출처·정체성·공개 프로필·관계는 그대로 유지돼요. 확립된 Bank 캐릭터는 네이티브 편집기를 써요.'));
         const field = el('select', 'lp-select');
         field.setAttribute('aria-label', '현재-생활 필드');
         for (const key of ['work', 'residence', 'routine', 'pressure']) {
@@ -270,7 +270,7 @@ function renderDatingToolsContent(h: NextStepsHost): HTMLElement {
                 h.action!('tools_life_update', { profileId: m.p.id, conversationId: h.conversationId, messageId: select.value, quote: quote.value, field: field.value, value: value.value, baseline: note.baseline, confirm: true });
         });
         accept.disabled = !m.p.id.startsWith('dating_npc_') || !m.p.development || !messages.some(x => x.id === note.messageId) || !note.value.trim();
-        const stale = el('p', '', 'The saved character changed while this form was open. Your unsaved values are kept; clear the form and review the new baseline before accepting.');
+        const stale = el('p', '', '이 양식이 열려 있는 동안 저장된 캐릭터가 바뀌었어요. 저장 안 된 값은 유지돼요; 양식을 지우고 새 기준선을 검토한 뒤 수락하세요.');
         const updateNoteControls = () => { const source = messages.find(x => x.id === note.messageId); const valid = !!source && !!note.quote.trim() && source.text.includes(note.quote); save.disabled = !valid; const changed = !!note.baseline && note.baseline !== JSON.stringify([m.p.privateFields, m.p.development?.revision]); stale.hidden = !changed; accept.disabled = !valid || !m.p.id.startsWith('dating_npc_') || !m.p.development || !note.value.trim() || !note.quote.includes(note.value) || changed || !note.baseline; };
         life.append(field, value, stale, accept);
         updateNoteControls();

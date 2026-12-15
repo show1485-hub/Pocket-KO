@@ -19,14 +19,14 @@ export function promptPlacementControls(value: PromptPlacement, change: (next: P
   const update = () => { const next = normalizePromptPlacement({ role: role.value, position: position.value, depth: depth.value }); depth.value = String(next.depth); sync(); change(next) }
   role.onchange = position.onchange = depth.onchange = update
   depth.oninput = () => change(normalizePromptPlacement({ role: role.value, position: position.value, depth: depth.value }))
-  root.append(fieldBlock('메시지 역할', role), fieldBlock('주입 위치', position, 'History placement uses Lumiverse’s tagged chat turns. After prompt preserves Pocket’s original placement after all preset content.'), depthField)
+  root.append(fieldBlock('메시지 역할', role), fieldBlock('주입 위치', position, '기록 배치는 Lumiverse의 태그된 채팅 턴을 써요. ‘프롬프트 이후’는 모든 프리셋 내용 뒤에 Pocket의 원래 배치를 유지해요.'), depthField)
   sync()
   return root
 }
 
 export function trackerMacroLibrary(state: PhoneState) {
   const section = el('section', 'lp-card lp-tracker-macros')
-  section.append(el('h3', 'lp-eyebrow', 'RP preset macros'), el('p', 'lp-copy', 'Paste these into your RP preset. They resolve only in tracker macro mode, using the current chat. Hidden trackers are excluded.'))
+  section.append(el('h3', 'lp-eyebrow', 'RP preset macros'), el('p', 'lp-copy', '이걸 RP 프리셋에 붙여넣으세요. 현재 채팅을 써서 트래커 매크로 모드에서만 작동해요. 숨긴 트래커는 제외돼요.'))
   const add = (macro: string, help: string) => {
     const row = el('div', 'lp-settings-section'), copy = button('매크로 복사', 'lp-button lp-button-quiet')
     copy.setAttribute('aria-label', `Copy ${macro}`)
@@ -38,7 +38,7 @@ export function trackerMacroLibrary(state: PhoneState) {
     row.append(code, el('p', 'lp-copy', help), copy); section.append(row)
   }
   add('{{pocket_trackers}}', '컨텍스트 프롬프트, 권한, 보이는 모든 트래커 결과.')
-  add('{{pocket_tracker::stable_key}}', 'One current value, including its unit. Replace stable_key with a tracker key. Individual values do not include update instructions.')
+  add('{{pocket_tracker::stable_key}}', '단위를 포함한 현재 값 하나예요. stable_key를 트래커 키로 바꾸세요. 개별 값에는 업데이트 지침이 포함되지 않아요.')
   for (const tracker of state.trackers.filter(entry => entry.visibleToModel)) add(`{{pocket_tracker::${tracker.key}}}`, tracker.label)
   return section
 }

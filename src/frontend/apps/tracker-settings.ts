@@ -22,8 +22,8 @@ export function trackerSettings(host: TrackerViewHost): HTMLDivElement {
   const prompt = el('textarea', 'lp-textarea'); prompt.rows = 7; prompt.maxLength = TRACKER_PROMPT_LIMIT; prompt.value = settings.prompt
   prompt.dataset.trackerContextControl = 'prompt'
   content.append(
-    fieldBlock('트래커 맥락 전송 방식', delivery, 'Choose one delivery path. Automatic injection adds the tracker prompt and live state to each RP request. Macro mode lets your preset choose where they appear.'),
-    fieldBlock('실시간 상태 맥락 프롬프트', prompt, 'Live tracker data and write permissions are always appended. Leave this blank for data and built-in guidance only.'),
+    fieldBlock('트래커 맥락 전송 방식', delivery, '전달 경로를 하나 고르세요. 자동 주입은 각 RP 요청에 트래커 프롬프트와 라이브 상태를 추가해요. 매크로 모드는 프리셋이 표시 위치를 정하게 해요.'),
+    fieldBlock('실시간 상태 맥락 프롬프트', prompt, '라이브 트래커 데이터와 쓰기 권한은 항상 덧붙여져요. 데이터와 내장 지침만 쓰려면 비워두세요.'),
   )
   const reset = button('기본 프롬프트 복원', 'lp-button lp-button-quiet')
   delivery.disabled = prompt.disabled = reset.disabled = host.pending

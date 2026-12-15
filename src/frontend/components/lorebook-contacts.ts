@@ -96,7 +96,7 @@ export function showLorebookContactPicker(anchor: HTMLElement, request: Lorebook
       if (!badges.childElementCount) badges.append(el('span', '', '라이브러리'))
       choice.append(badges); choice.onclick = () => { void chooseBook(book) }; bookRows.append(choice)
     }
-    if (!filtered.length) bookRows.append(el('p', 'lp-lorebook-empty', scope === 'attached' ? 'No matching attached lorebooks. Browse all lorebooks, or check Chat and Character permissions.' : '검색에 맞는 로어북이 없어요.'))
+    if (!filtered.length) bookRows.append(el('p', 'lp-lorebook-empty', scope === 'attached' ? '일치하는 연결된 로어북이 없어요. 모든 로어북을 보거나 Chat·Character 권한을 확인하세요.' : '검색에 맞는 로어북이 없어요.'))
   }
   bookSearch.oninput = renderBooks
   attached.onclick = () => { scope = 'attached'; renderBooks() }; all.onclick = () => { scope = 'all'; renderBooks() }
@@ -124,7 +124,7 @@ export function showLorebookContactPicker(anchor: HTMLElement, request: Lorebook
       const avatar = el('span', 'lp-lorebook-monogram', draft.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('')); avatar.setAttribute('aria-hidden', 'true')
       label.append(avatar, addLabel, check); check.onchange = () => { if (check.checked) selected.add(index); else selected.delete(index); updateSave() }
       card.append(label)
-      if (draft.existingContactId) card.append(el('p', 'lp-copy', 'Already in Contacts. Selecting this profile reuses that contact and preserves its current details.'))
+      if (draft.existingContactId) card.append(el('p', 'lp-copy', '이미 Contacts에 있어요. 이 프로필을 선택하면 그 연락처를 재사용하고 현재 세부를 보존해요.'))
       if (draft.matchWarning) card.append(el('p', 'lp-copy', draft.matchWarning))
       const evidence = draft.evidenceEntryIds.map(id => selection.get(id)?.title || id)
       const evidenceBlock = el('details', 'lp-lorebook-evidence'); evidenceBlock.append(el('summary', '', `${evidence.length} source ${evidence.length === 1 ? 'entry' : 'entries'}`), el('p', '', evidence.join(' · '))); card.append(evidenceBlock)

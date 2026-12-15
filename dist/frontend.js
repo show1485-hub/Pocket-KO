@@ -18210,7 +18210,7 @@ var STATE_NAME = (id, name) => id === "private_not_shared" ? "캐릭터 내 비�
 function renderMyInterests(d, world, guide, save, discard, busy = false, advanced) {
   const root = el("section", "lp-stack lumistry-wl lumistry-interests");
   root.dataset.preferenceLibrary = "interests";
-  root.append(el("h2", "lp-title", "내 관심사"), el("p", "lp-copy", "Your Persona’s private tastes and boundaries, not requirements for every match. Leave anything unspecified. These selections do not become public card text or Discover filters. Interest is not consent."));
+  root.append(el("h2", "lp-title", "내 관심사"), el("p", "lp-copy", "당신 Persona의 비공개 취향과 경계이며, 모든 매치의 요구사항이 아니에요. 무엇이든 미지정으로 둬도 돼요. 이 선택은 공개 카드 텍스트나 Discover 필터가 되지 않아요. 관심은 동의가 아니에요."));
   const privacy = el("details", "lumistry-wl-item");
   privacy.append(el("summary", "", "저장하면 무엇이 바뀌나요?"), el("p", "lp-copy", "Saving changes only this Persona’s private interests in this chat, not filters, world facts, other people or history. Relevant items may enter model/provider context. “Private in character” means do not disclose it in character; it is still sent to the provider."));
   root.append(privacy);
@@ -18408,7 +18408,7 @@ function renderMyInterests(d, world, guide, save, discard, busy = false, advance
     }
     return box;
   };
-  root.append(section("terms", "성인 관심사", "Add only what matters. Each entry can be an interest, a boundary or a private fact; you do not need to complete this list."), section("species", "종족", "네 캐릭터가 끌리는 종족. Discover가 보여주는 대상과는 별개예요."), bar);
+  root.append(section("terms", "성인 관심사", "중요한 것만 추가하세요. 각 항목은 관심사·경계·비공개 사실일 수 있어요; 이 목록을 다 채울 필요는 없어요."), section("species", "종족", "네 캐릭터가 끌리는 종족. Discover가 보여주는 대상과는 별개예요."), bar);
   onChange();
   if (busy)
     for (const control of root.querySelectorAll("input,select,button"))
@@ -22792,7 +22792,7 @@ function renderSimpleFilters(h, d, controls) {
         session.core = "requirements";
         refresh();
       }));
-    story.append(el("small", "lp-copy", "Everything else is open unless specified. Preference agreement never guarantees attraction or consent."));
+    story.append(el("small", "lp-copy", "지정하지 않으면 나머지는 열려 있어요. 선호 합의가 끌림이나 동의를 보장하지 않아요."));
     return story;
   };
   let story = renderStory();
@@ -22814,7 +22814,7 @@ function renderSimpleFilters(h, d, controls) {
     }));
   const edit = el("section", "lumistry-wishlist-editor");
   if (session.review) {
-    edit.append(el("h3", "", "위시리스트 검토"), el("p", "", "Essential positive choices must be established publicly. Missing answers are unverified and stay out of those results. Essential exclusions hide known disclosed values; unknowns may remain. Soft preferences change ordering."), el("p", "lp-copy", "저장은 사람과 대화를 유지해요. 더 찾기는 새 생성을 명시적으로 시작해요."));
+    edit.append(el("h3", "", "위시리스트 검토"), el("p", "", "필수 긍정 선택은 공개적으로 확립돼야 해요. 빠진 답은 미검증이며 그 결과에서 빠져요. 필수 제외는 공개된 알려진 값을 숨겨요; 미확인은 남을 수 있어요. 소프트 선호는 정렬을 바꿔요."), el("p", "lp-copy", "저장은 사람과 대화를 유지해요. 더 찾기는 새 생성을 명시적으로 시작해요."));
   } else if (session.picker) {
     const picker = session.picker, key = picker.key === "genderDetails" ? "gender" : picker.key === "intentionsDetails" ? "intentions" : picker.key;
     edit.append(act("위시리스트로", () => {
@@ -22822,9 +22822,9 @@ function renderSimpleFilters(h, d, controls) {
       refresh();
     }), el("h3", "", wishlistLabel(key)));
     if (key === "skinTone")
-      edit.append(el("p", "lp-copy", "Human complexions. Other species keep their established skin, fur or scales; essential human complexion choices need compatible human anatomy."));
+      edit.append(el("p", "lp-copy", "인간 피부톤이에요. 다른 종족은 확립된 피부·털·비늘을 유지해요; 필수 인간 피부톤 선택에는 호환 인간 해부가 필요해요."));
     if (key === "kinks")
-      edit.append(el("p", "lp-copy", "Preferences about partners, not interests assigned to your Persona or every NPC. Privacy, boundaries and individual consent remain authoritative."));
+      edit.append(el("p", "lp-copy", "상대에 대한 선호이며, Persona나 모든 NPC에 부여된 관심사가 아니에요. 프라이버시·경계·개별 동의가 우선해요."));
     const catalog = key === "height" ? [] : wishlistCatalog(d, key), saved = wishlistChoices(f, key);
     if (key === "height") {
       const previous = wishlistChoices(f, key).find((c) => c.feeling === "prefer");
@@ -23000,7 +23000,7 @@ function renderSimpleFilters(h, d, controls) {
       const input = el("input", "lp-input");
       input.maxLength = 160;
       input.setAttribute("aria-label", "커스텀 선호 값");
-      edit.append(el("p", "lp-copy", "Saved custom fields remain editable. Essential values need reviewed world vocabulary before generation."), input, act("커스텀 선호 추가", () => {
+      edit.append(el("p", "lp-copy", "저장된 커스텀 필드는 계속 편집할 수 있어요. 필수 값은 생성 전에 검토된 세계 어휘가 필요해요."), input, act("커스텀 선호 추가", () => {
         const value = input.value.trim();
         if (value && !value.includes(",")) {
           choose(key, value, "prefer");
@@ -23126,7 +23126,7 @@ function renderSimpleFilters(h, d, controls) {
             delete f.connection.sugarRole;
           refresh();
         });
-        edit.append(select, el("p", "lp-copy", "This describes your intended arrangement, not the other person’s identity. No role guarantees willingness or a match."));
+        edit.append(select, el("p", "lp-copy", "이건 당신이 의도한 관계를 설명하며, 상대의 정체성이 아니에요. 어떤 역할도 의향이나 매치를 보장하지 않아요."));
       }
       if (key === "requirements") {
         edit.append(el("p", "lp-copy", "이전에 저장한 상대 요구사항은 유지돼요. 여기서 편집하거나 지우세요."));
@@ -23223,7 +23223,7 @@ function renderSimpleFilters(h, d, controls) {
     const preview = filterPreview(d, f);
     const reality = el("details", "lumistry-wishlist-reality");
     reality.append(el("summary", "", `Match reality check · ${preview.eligible} of ${preview.unseen} unseen saved profiles qualify`));
-    reality.append(el("p", "lp-copy", "These counts describe existing saved profiles, not the number of possible people in this world."));
+    reality.append(el("p", "lp-copy", "이 수치는 기존 저장 프로필을 나타내며, 이 세계의 가능한 사람 수가 아니에요."));
     const unseen = d.profiles.filter((p) => !d.decisions.some((x) => x.profileId === p.id) && !d.tools?.blocked.includes(p.id)), byKey = new Map;
     for (const p of unseen) {
       const blockers = inspectFilterFit(p, f, d).blockers;
@@ -23289,7 +23289,7 @@ function renderSimpleFilters(h, d, controls) {
     if ((h.ui.profileBusy || d.discoveryJob?.status === "filling") && !session.confirmRun && filterSignature(f, true) !== filterSignature(d.filters, true)) {
       const warning = el("section", "lp-stack");
       warning.setAttribute("role", "alert");
-      warning.append(el("p", "", "Saving changed preferences may stop the current creation run. Completed people and saved drafts remain."), act("변경된 필터 저장", () => {
+      warning.append(el("p", "", "바뀐 선호를 저장하면 현재 생성 실행이 멈출 수 있어요. 완료된 사람과 저장된 초안은 남아요."), act("변경된 필터 저장", () => {
         session.confirmRun = true;
         submit();
       }), act("계속 편집", () => warning.remove()));
@@ -23811,7 +23811,7 @@ function profileEvidenceTools(h, d, p) {
   if (added)
     box.append(el("p", "", `Added to your discovery pool: ${added}. This is app publication time, not an in-world signup date.`));
   const images = el("details");
-  images.append(el("summary", "", "렌더 이미지 일관성 검토"), el("p", "", "Inspect sends the selected image and relevant appearance guidance to your configured authoring model in one request. It must support vision. Cost depends on your provider. The report is advisory; it never rerenders or changes identity."));
+  images.append(el("summary", "", "렌더 이미지 일관성 검토"), el("p", "", "Inspect는 선택한 이미지와 관련 외형 지침을 설정된 작성 모델에 한 번의 요청으로 보내요. 비전을 지원해야 해요. 비용은 제공자에 따라 달라요. 리포트는 참고용이며, 재렌더링하거나 정체성을 바꾸지 않아요."));
   p.photos.forEach((photo, index) => {
     if (photo.source.kind !== "gallery")
       return;
@@ -23826,7 +23826,7 @@ function profileEvidenceTools(h, d, p) {
   if (p.photos.length)
     box.append(images);
   const provenance = el("details");
-  provenance.append(el("summary", "", "여기서 공개되는 것은?"), el("p", "", "Only the public profile and messages actually sent to you appear here. An interest match is not consent or access to private information."));
+  provenance.append(el("summary", "", "여기서 공개되는 것은?"), el("p", "", "여기엔 공개 프로필과 실제로 당신에게 보낸 메시지만 나와요. 관심사 매치는 동의나 비공개 정보 접근이 아니에요."));
   for (const fact of publicEvidence(p).slice(0, 8))
     provenance.append(el("strong", "", fact.source), el("p", "", fact.text));
   const shared = sharedConversationEvidence(h.state, h.owner, p.id);
@@ -23836,7 +23836,7 @@ function profileEvidenceTools(h, d, p) {
       provenance.append(el("p", "", m.text));
   }
   const known = el("details");
-  known.append(el("summary", "", "네 프로필이 상대에게 공유하는 것"), el("pre", "", JSON.stringify(d.self ? publicDatingProfile(d.self) : {}, null, 2)), el("p", "", "Your sent messages in this thread and explicitly authorized continuity can add knowledge. This does not expose their hidden thoughts or other conversations."));
+  known.append(el("summary", "", "네 프로필이 상대에게 공유하는 것"), el("pre", "", JSON.stringify(d.self ? publicDatingProfile(d.self) : {}, null, 2)), el("p", "", "이 스레드에서 보낸 메시지와 명시적으로 승인된 연속성이 지식을 더할 수 있어요. 상대의 숨은 생각이나 다른 대화를 드러내지 않아요."));
   provenance.append(known);
   box.append(provenance);
   if (p.id === "self") {
@@ -23844,12 +23844,12 @@ function profileEvidenceTools(h, d, p) {
     box.append(el("p", "", `Dating alias: ${p.alias}. Pocket Persona: ${h.state.pocketPersona.displayName || "not supplied"}. These can intentionally differ; there is no automatic identity sync.`), el("strong", "", "선택 프로필 아이디어"), el("p", "", tips.join(" ") || "소개·질문·사진 설명이 있어요. 프로필 점수는 없어요."), act("페르소나를 검토 초안으로 읽기 · 모델 요청", () => {
       if (h.generation && !h.ui.profileBusy)
         h.action("self_generate");
-    }), el("p", "", "Persona refresh creates a review draft. Your dating alias and disclosure choices may intentionally differ."));
+    }), el("p", "", "Persona 새로고침은 검토 초안을 만들어요. 데이팅 별칭과 공개 선택은 일부러 다를 수 있어요."));
   } else {
     const saved = !!d.tools?.shortlist.includes(p.id);
     box.append(act(saved ? "관심목록에서 제거" : "나중에 저장", () => h.action("tools_shortlist", { profileId: p.id, selected: !saved })));
     const block = el("details");
-    block.append(el("summary", "", "데이팅 연결 차단"), el("p", "", "Stops this dating connection and archives its chat. It does not delete history, change ordinary Pocket access or erase established events."), act("차단 확인", () => h.action("tools_block", { profileId: p.id, confirm: true })));
+    block.append(el("summary", "", "데이팅 연결 차단"), el("p", "", "이 데이팅 연결을 멈추고 채팅을 보관해요. 기록을 삭제하거나 일반 Pocket 접근을 바꾸거나 확립된 이벤트를 지우지 않아요."), act("차단 확인", () => h.action("tools_block", { profileId: p.id, confirm: true })));
     box.append(block);
   }
   return box;
@@ -23861,7 +23861,7 @@ function qualityTools(d) {
 }
 function sampleProfile() {
   const box = el("details", "lumistry-sample");
-  box.append(el("summary", "", "먼저 가상 예시 보기"), el("h3", "", "예시 전용 — Rowan, 성인"), el("p", "", "Usually found with a book, a small repair project, or a question I forgot to finish asking. Looking for someone who enjoys a little quiet company."), el("p", "", "Q: A good afternoon? A shared story and no rush."), el("p", "", "Photo description: An adult seated in a simple room, sleeves rolled up, looking toward the camera. This is an illustrative sample, not a saved person, match, world fact or image request."));
+  box.append(el("summary", "", "먼저 가상 예시 보기"), el("h3", "", "예시 전용 — Rowan, 성인"), el("p", "", "보통 책 한 권, 소소한 수리 작업, 아니면 끝맺지 못한 질문과 함께 있어요. 조용한 동행을 즐기는 사람을 찾고 있어요."), el("p", "", "Q: A good afternoon? A shared story and no rush."), el("p", "", "사진 설명: 단순한 방에 앉아 소매를 걷고 카메라를 바라보는 성인. 이건 예시이며, 저장된 사람·매치·세계 사실·이미지 요청이 아니에요."));
   return box;
 }
 
@@ -24146,9 +24146,9 @@ function select2(label, options, value, change) {
 function renderPreferenceLibrary(d, world, guide, save, cancel, busy = false, onViewChange = () => {}) {
   const started = performanceNow(), root = el("section", "lp-stack lumistry-library"), terms = d.kind === "terms", heading = terms ? "성인 선호" : "종족 끌림";
   root.dataset.preferenceLibrary = d.kind;
-  root.append(el("h2", "lp-title", heading), el("p", "lp-copy", terms ? "Your private interests and boundaries. Interest is not consent and never assigns an interest to another person." : "Who your character is interested in. These records are separate from discovery requirements, your own species and the world population."));
+  root.append(el("h2", "lp-title", heading), el("p", "lp-copy", terms ? "당신의 비공개 관심사와 경계예요. 관심은 동의가 아니며, 다른 사람에게 관심을 부여하지도 않아요." : "당신 캐릭터가 관심 있는 대상이에요. 이 기록은 탐색 요구사항·당신의 종족·세계 인구와는 별개예요."));
   const impact = el("div", "lp-card lp-stack");
-  impact.append(el("strong", "", "무엇이 바뀌나요?"), el("p", "lp-copy", "Saving changes only this Persona’s preference library in this chat. It does not change filters, world facts, other people or existing history. Relevant records may enter model/provider context. In-character secret means do not disclose in-character; it does not mean never transmitted to the provider."));
+  impact.append(el("strong", "", "무엇이 바뀌나요?"), el("p", "lp-copy", "저장은 이 채팅에서 이 Persona의 선호 라이브러리만 바꿔요. 필터·세계 사실·다른 사람·기존 기록은 바꾸지 않아요. 관련 기록은 모델/제공자 컨텍스트에 들어갈 수 있어요. 캐릭터 내 비밀은 캐릭터 내에서 공개하지 말라는 뜻이며, 제공자에 전혀 전달되지 않는다는 뜻은 아니에요."));
   root.append(impact);
   const known = new Set, rows = [], enabled = new Set(guide?.species.map((s) => s.id) || []);
   const add = (id, label, group, description, status) => {
@@ -24280,7 +24280,7 @@ function renderPreferenceLibrary(d, world, guide, save, cancel, busy = false, on
     list.replaceChildren();
     review.replaceChildren();
     if (d.review) {
-      review.append(el("h3", "lp-title", "저장 전 검토"), el("p", "lp-copy", "Only the changes below will be applied. Existing filters, images and world selections stay saved."), click("편집 계속", () => {
+      review.append(el("h3", "lp-title", "저장 전 검토"), el("p", "lp-copy", "아래 변경만 적용돼요. 기존 필터·이미지·세계 선택은 저장된 채 남아요."), click("편집 계속", () => {
         d.review = false;
         d.page = 0;
         paint();
@@ -24314,7 +24314,7 @@ function renderPreferenceLibrary(d, world, guide, save, cancel, busy = false, on
           }
         });
         const about = click("정보 " + row.label, () => {
-          info.replaceChildren(el("h3", "lp-title", row.label), el("p", "lp-copy", row.description), el("p", "lp-copy", row.status), el("p", "lp-copy", "World availability does not establish anyone’s anatomy, interest or permission. Relevant individual traits require independent confirmation."), click("상세 닫기", () => {
+          info.replaceChildren(el("h3", "lp-title", row.label), el("p", "lp-copy", row.description), el("p", "lp-copy", row.status), el("p", "lp-copy", "세계 제공 여부가 누군가의 해부·관심·허락을 확립하지 않아요. 관련 개별 특성은 독립적 확인이 필요해요."), click("상세 닫기", () => {
             info.hidden = true;
             about.focus({ preventScroll: true });
           }));
@@ -24372,7 +24372,7 @@ function connectionOverrideControls(h) {
     h.ui.tab = "settings";
     h.render();
   });
-  box.append(label, el("p", "lp-copy", "Applies to Lumistry text generation and chats. Off follows Pocket’s connection and model; your app override stays saved. Image generation uses Pocket’s image settings. Changes save immediately."), open);
+  box.append(label, el("p", "lp-copy", "Lumistry 텍스트 생성과 채팅에 적용돼요. Off면 Pocket의 연결과 모델을 따라요; 앱 재정의는 저장된 채 남아요. 이미지 생성은 Pocket 이미지 설정을 써요. 변경은 즉시 저장돼요."), open);
   return box;
 }
 function renderLumistryConnection(h) {
@@ -24408,7 +24408,7 @@ function renderLumistryConnection(h) {
     save({ connectionId: connection.value, model: "" });
   });
   model.addEventListener("change", () => save({ model: model.value.trim() }));
-  fields.append(connectionLabel, modelLabel, el("p", "lp-copy", "Leave the model blank to use the selected connection’s model. An unavailable connection reports an error instead of switching providers."));
+  fields.append(connectionLabel, modelLabel, el("p", "lp-copy", "선택한 연결의 모델을 쓰려면 모델을 비워두세요. 사용 불가 연결은 제공자를 바꾸지 않고 오류를 알려요."));
   const toggle = controls.querySelector("input");
   toggle.addEventListener("change", () => {
     settings.overrideConnection = toggle.checked;
@@ -24416,7 +24416,7 @@ function renderLumistryConnection(h) {
   });
   box.append(fields);
   const authoring = el("section", "lp-card lp-stack");
-  authoring.append(el("h2", "lp-title", "프로필 작성"), el("p", "lp-copy", "These controls apply to profile writing and image inspection, independently of the connection toggle. Chats keep Pocket’s reasoning and output settings."));
+  authoring.append(el("h2", "lp-title", "프로필 작성"), el("p", "lp-copy", "이 제어는 연결 토글과 무관하게 프로필 작성과 이미지 점검에 적용돼요. 채팅은 Pocket의 추론·출력 설정을 유지해요."));
   for (const [key, title, options] of [
     ["reasoning", "추론 강도", [["inherit", "연결 따름"], ["off", "끔"], ["low", "낮음"]]],
     ["transport", "응답 모드", [["response", "완전한 응답"], ["stream", "스트리밍 응답"]]]
@@ -24503,7 +24503,7 @@ var groups = (label, values, change) => {
 };
 function experiencePreferencesEditor(p, change) {
   const box = el("section", "lp-stack lumistry-experience-editor"), update = () => change(structuredClone(p));
-  box.append(el("h2", "lp-title", "만나고 싶은 테마"), el("p", "lp-copy", "Your experience choices. These do not record your Persona’s interests or make every character share them."), select3("서술", p.text, [["inherit", "현재 서술 동작 유지"], ["nonsexual", "비성적"], ["suggestive", "플러팅 / 암시적"], ["explicit", "적절할 때 노골적"]], (v) => {
+  box.append(el("h2", "lp-title", "만나고 싶은 테마"), el("p", "lp-copy", "당신의 경험 선택이에요. Persona의 관심사를 기록하거나 모든 캐릭터가 그걸 공유하게 하지 않아요."), select3("서술", p.text, [["inherit", "현재 서술 동작 유지"], ["nonsexual", "비성적"], ["suggestive", "플러팅 / 암시적"], ["explicit", "적절할 때 노골적"]], (v) => {
     p.text = v;
     update();
   }), select3("테마 다양성", p.themes, [["compatible", "호환 다양성"], ["selected", "내가 고른 그룹만"]], (v) => {
@@ -24676,7 +24676,7 @@ function differences(before, after) {
 }
 function review(h, d, draft) {
   const box = el("section", "lp-stack lumistry-setup-review");
-  box.append(el("h1", "lp-title", "경험 검토"), el("p", "lp-copy", "Choose which groups to apply. Unselected groups and skipped settings stay as they are. Existing people and history remain intact."));
+  box.append(el("h1", "lp-title", "경험 검토"), el("p", "lp-copy", "적용할 그룹을 고르세요. 선택 안 된 그룹과 건너뛴 설정은 그대로 남아요. 기존 사람과 기록은 그대로 유지돼요."));
   let result;
   try {
     result = recommendSetup(d, h.ui.setupQuick ? { ...draft, answers: quickSetupAnswers(draft.answers) } : draft);
@@ -24716,7 +24716,7 @@ function review(h, d, draft) {
     draft.step = 0;
     h.ui.setupGroups = undefined;
     h.render();
-  }), text6("이 재사용 설정 이름", h.ui.setupName || "", (v) => h.ui.setupName = v), act3("재사용 프리셋으로 저장", () => h.action("setup_preset_save", { name: h.ui.setupName, answers: h.ui.setupQuick ? quickSetupAnswers(draft.answers) : draft.answers })), el("p", "lp-copy", "Saved presets carry your experience choices, not Persona identity, conversations or accepted world facts. Review world choices each time."));
+  }), text6("이 재사용 설정 이름", h.ui.setupName || "", (v) => h.ui.setupName = v), act3("재사용 프리셋으로 저장", () => h.action("setup_preset_save", { name: h.ui.setupName, answers: h.ui.setupQuick ? quickSetupAnswers(draft.answers) : draft.answers })), el("p", "lp-copy", "저장된 프리셋은 당신의 경험 선택을 담아요. Persona 정체성·대화·수락된 세계 사실은 아니에요. 세계 선택은 매번 검토하세요."));
   return box;
 }
 function renderGuidedSetup(h, d) {
@@ -25001,7 +25001,7 @@ var termRows = () => cachedTermRows ||= ADULT_PREFERENCES.map((t) => ({ id: t.id
 function worldPreferenceVocabulary(world, ids, change, availability) {
   const box = el("details");
   box.dataset.lumistryDetail = "world-adult-vocabulary";
-  box.append(el("summary", "", "성인 선호 어휘"), el("p", "lp-copy", "Enabling vocabulary only makes it available in relevant private controls. It never assigns an interest, anatomy, consent or public disclosure. Universe/species examples are suggestions, not facts. Review trait-dependent or fictional-only themes individually."));
+  box.append(el("summary", "", "성인 선호 어휘"), el("p", "lp-copy", "어휘를 켜면 관련 비공개 제어에서 쓸 수 있을 뿐이에요. 관심·해부·동의·공개를 부여하지 않아요. 세계/종족 예시는 제안이며 사실이 아니에요. 특성 의존적이거나 허구 전용 테마는 개별적으로 검토하세요."));
   const enabled = new Set(ids);
   const picker = browser("preference terms", termRows(), (id) => enabled.has(id), (row, refresh) => {
     const term = ADULT_PREFERENCE_BY_ID.get(row.id), card = el("div", "lp-stack lumistry-catalog-record"), label = el("label", "lp-row"), check = el("input");
@@ -25045,7 +25045,7 @@ function worldPreferenceVocabulary(world, ids, change, availability) {
   });
   const label = el("label", "lp-label", "세계 어휘 제공");
   label.append(mode);
-  box.append(label, el("p", "lp-copy", "Automatic availability requires no individual selection and grants no personal interest. Custom choices are retained when switching modes."));
+  box.append(label, el("p", "lp-copy", "자동 제공은 개별 선택이 필요 없고 개인 관심을 부여하지 않아요. 커스텀 선택은 모드를 전환해도 유지돼요."));
   const packs = el("details");
   packs.append(el("summary", "", "넓은 그룹을 커스텀 선택에 추가"));
   for (const g of THEME_GROUPS) {
@@ -25067,7 +25067,7 @@ function worldPreferenceVocabulary(world, ids, change, availability) {
 }
 function adultPreferencesEditor(p, world) {
   const box = el("details");
-  box.append(el("summary", "", "성인 관심사 & 종족 끌림 · 비공개"), el("p", "lp-copy", "Record individual preferences here, separately from public profile fields and discovery filters. Interested / for now / not interested / unknown / private are personal states, not consent to a scene. No interests or species attractions are selected automatically. Keeping something as an in-character secret does not imply interest. Relevant records may be sent to your model/provider as private context; withheld entries must not be disclosed in-character."));
+  box.append(el("summary", "", "성인 관심사 & 종족 끌림 · 비공개"), el("p", "lp-copy", "개별 선호를 공개 프로필 필드·탐색 필터와 별도로 여기 기록하세요. 관심 있음 / 지금은 / 관심 없음 / 미확인 / 비공개는 개인 상태이며, 장면에 대한 동의가 아니에요. 어떤 관심이나 종족 끌림도 자동으로 선택되지 않아요. 무언가를 캐릭터 내 비밀로 두는 것이 관심을 뜻하지 않아요. 관련 기록은 비공개 컨텍스트로 모델/제공자에 전달될 수 있어요; 보류된 항목은 캐릭터 내에서 공개되면 안 돼요."));
   let prefs = p.adultPreferences ? structuredClone(p.adultPreferences) : { version: 1, terms: {}, species: {} };
   const build = (kind) => (row, refresh) => {
     const card = el("div", "lp-stack lumistry-catalog-record"), label = el("label", "lp-label", row.label), select = el("select", "lp-select"), none = el("option", "", "기록 안 됨");
@@ -25095,7 +25095,7 @@ function adultPreferencesEditor(p, world) {
     card.append(label, info);
     const term = kind === "terms" ? ADULT_PREFERENCE_BY_ID.get(row.id) : undefined;
     if (term && !preferenceEligible(term, world))
-      info.append(el("p", "lp-copy", "The current world does not establish all required capabilities. This saved preference does not create them."));
+      info.append(el("p", "lp-copy", "현재 세계가 필요한 모든 기능을 확립하지 않아요. 이 저장된 선호가 그것들을 만들지 않아요."));
     if (term?.traitConfirmation)
       info.append(el("p", "lp-muted", "관련 참가자의 실제 특성/설정 확인이 필요해요."));
     return card;
@@ -25107,7 +25107,7 @@ function adultPreferencesEditor(p, world) {
     built = true;
     box.append(browser("private interests", termRows(), (id) => !!prefs.terms[id], build("terms")));
     const species = el("details");
-    species.append(el("summary", "", "종족 끌림 · 290개 템플릿"), el("p", "lp-copy", "Attraction to a species is distinct from a kink, from their actual anatomy, and from that person’s attraction or willingness."));
+    species.append(el("summary", "", "종족 끌림 · 290개 템플릿"), el("p", "lp-copy", "종족에 대한 끌림은 킨크, 실제 해부, 그리고 그 사람의 끌림이나 의향과는 별개예요."));
     species.append(browser("species attraction", SPECIES_CATALOG.map((s) => ({ id: s.id, label: s.label, group: s.group || s.family, description: "개별 끌림 선택일 뿐; 이 종족 구성원에 대한 선호를 추론하지 않아요." })), (id) => !!prefs.species[id], build("species")));
     box.append(species);
     const known = new Set(ADULT_PREFERENCES.map((t) => t.id)), knownSpecies = new Set(SPECIES_CATALOG.map((s) => s.id));
@@ -25169,7 +25169,7 @@ function worldGuideEditor(h, world) {
     h.ui.worldGuideDraft = p.guide;
     h.ui.worldContextDraft ||= p.world.kind + " setting: " + WORLD_PRESETS.find((v) => v.id === select.value).label;
     h.render();
-  }), el("p", "lp-copy", "Presets are editable choices, not facts inferred from your story. They change this settings draft only. Save world & people to apply."));
+  }), el("p", "lp-copy", "프리셋은 편집 가능한 선택이며, 당신 이야기에서 추론한 사실이 아니에요. 이 설정 초안만 바꿔요. 적용하려면 ‘세계 & 사람 저장’을 하세요."));
   box.append(presets);
   const modes = el("select", "lp-select"), discovery = speciesDiscovery(guide);
   modes.setAttribute("aria-label", "종족 탐색 모드");
@@ -25185,7 +25185,7 @@ function worldGuideEditor(h, world) {
   });
   const species = el("details", "lumistry-species-palette");
   species.dataset.lumistryDetail = "species-palette";
-  species.append(el("summary", "", `Species palette · ${guide.species.length} selected`), el("p", "lp-copy", "Choose which adult sentient species live here. Anatomy and skin, fur or scales guide new characters and their photos. Saved people keep their identity."));
+  species.append(el("summary", "", `Species palette · ${guide.species.length} selected`), el("p", "lp-copy", "여기 사는 성인 지성 종족을 고르세요. 해부와 피부·털·비늘이 새 캐릭터와 그 사진을 안내해요. 저장된 사람은 정체성을 유지해요."));
   const generation = el("details");
   generation.dataset.lumistryDetail = "species-generation";
   generation.append(el("summary", "", "새 종족 선택 방식"), el("label", "lp-label", "종족 탐색"), modes, el("p", "lp-copy", "Lore-adaptive uses reviewed story evidence. Strict uses the selected palette only. Creative discovery can propose an original species for your approval. Nothing starts until Find more."));
@@ -25315,7 +25315,7 @@ function worldGuideEditor(h, world) {
   presentation.append(el("summary", "", "복장·주변·이미지 매체"));
   for (const key of WORLD_PRESENTATION_KEYS)
     presentation.append(input(key[0].toUpperCase() + key.slice(1), guide[key], (v) => guide[key] = v, true));
-  presentation.append(el("p", "lp-copy", "These accepted details guide new dossiers, photo descriptions and final rendering. Choose whether images are photos, portraits or magical likenesses; the app does not establish modern technology."));
+  presentation.append(el("p", "lp-copy", "이 수락된 세부가 새 프로필·사진 설명·최종 렌더링을 안내해요. 이미지를 사진·초상·마법적 모습 중 무엇으로 할지 고르세요; 앱이 현대 기술을 확립하지는 않아요."));
   box.append(presentation);
   const vocabulary = el("details");
   vocabulary.dataset.lumistryDetail = "world-vocabulary";
@@ -25348,7 +25348,7 @@ function worldGuideEditor(h, world) {
 }
 function worldReviewEditor(h, review) {
   const box = el("section", "lp-card lp-stack lumistry-world-review");
-  box.append(el("h2", "lp-title", "설정 제안 검토"), el("p", "lp-copy", "Supported suggestions start selected unless they conflict with accepted choices. Unsupported or uncertain suggestions require an explicit choice. Nothing applies until you accept."));
+  box.append(el("h2", "lp-title", "설정 제안 검토"), el("p", "lp-copy", "지원되는 제안은 수락된 선택과 충돌하지 않는 한 선택된 상태로 시작해요. 미지원이거나 불확실한 제안은 명시적 선택이 필요해요. 수락하기 전까지는 아무것도 적용되지 않아요."));
   for (const warning of review.warnings)
     box.append(el("p", "lp-copy", warning));
   const coverage = el("details");
@@ -32872,13 +32872,13 @@ function promptPlacementControls(value, change) {
   };
   role.onchange = position.onchange = depth.onchange = update;
   depth.oninput = () => change(normalizePromptPlacement({ role: role.value, position: position.value, depth: depth.value }));
-  root.append(fieldBlock("메시지 역할", role), fieldBlock("주입 위치", position, "History placement uses Lumiverse’s tagged chat turns. After prompt preserves Pocket’s original placement after all preset content."), depthField);
+  root.append(fieldBlock("메시지 역할", role), fieldBlock("주입 위치", position, "기록 배치는 Lumiverse의 태그된 채팅 턴을 써요. ‘프롬프트 이후’는 모든 프리셋 내용 뒤에 Pocket의 원래 배치를 유지해요."), depthField);
   sync();
   return root;
 }
 function trackerMacroLibrary(state) {
   const section = el("section", "lp-card lp-tracker-macros");
-  section.append(el("h3", "lp-eyebrow", "RP preset macros"), el("p", "lp-copy", "Paste these into your RP preset. They resolve only in tracker macro mode, using the current chat. Hidden trackers are excluded."));
+  section.append(el("h3", "lp-eyebrow", "RP preset macros"), el("p", "lp-copy", "이걸 RP 프리셋에 붙여넣으세요. 현재 채팅을 써서 트래커 매크로 모드에서만 작동해요. 숨긴 트래커는 제외돼요."));
   const add = (macro, help) => {
     const row = el("div", "lp-settings-section"), copy = button("매크로 복사", "lp-button lp-button-quiet");
     copy.setAttribute("aria-label", `Copy ${macro}`);
@@ -32897,7 +32897,7 @@ function trackerMacroLibrary(state) {
     section.append(row);
   };
   add("{{pocket_trackers}}", "컨텍스트 프롬프트, 권한, 보이는 모든 트래커 결과.");
-  add("{{pocket_tracker::stable_key}}", "One current value, including its unit. Replace stable_key with a tracker key. Individual values do not include update instructions.");
+  add("{{pocket_tracker::stable_key}}", "단위를 포함한 현재 값 하나예요. stable_key를 트래커 키로 바꾸세요. 개별 값에는 업데이트 지침이 포함되지 않아요.");
   for (const tracker of state.trackers.filter((entry) => entry.visibleToModel))
     add(`{{pocket_tracker::${tracker.key}}}`, tracker.label);
   return section;
@@ -32933,7 +32933,7 @@ function roleplayDelivery(host) {
   }
   delivery.value = draft.delivery;
   const section = el("section", "lp-card lp-settings-section");
-  section.append(el("h3", "lp-eyebrow", "Pocket 메모리"), fieldBlock("Pocket 메모리 전송 방식", delivery, "Includes phone guidance, authorship rules, the current snapshot, and phone recall. Tracker delivery is configured separately."));
+  section.append(el("h3", "lp-eyebrow", "Pocket 메모리"), fieldBlock("Pocket 메모리 전송 방식", delivery, "전화 지침, 작성 규칙, 현재 스냅샷, 전화 회상을 포함해요. 트래커 전달은 별도로 설정해요."));
   const save = button(host.promptPending ? "저장 중…" : "전달 설정 저장");
   save.disabled = delivery.disabled = Boolean(host.promptPending);
   const changed = () => {
@@ -32947,7 +32947,7 @@ function roleplayDelivery(host) {
   for (const control of placement.querySelectorAll("input,select"))
     control.disabled = Boolean(host.promptPending);
   const macro = el("div", "lp-settings-section");
-  macro.append(el("code", "", "{{pocket_memory}}"), el("p", "lp-copy", "Paste this into your RP preset to place Pocket memory yourself. It resolves only in memory macro mode. Include it once to avoid duplication; the preset chooses its role and position."));
+  macro.append(el("code", "", "{{pocket_memory}}"), el("p", "lp-copy", "Pocket 메모리를 직접 배치하려면 이걸 RP 프리셋에 붙여넣으세요. 메모리 매크로 모드에서만 작동해요. 중복을 피하려면 한 번만 넣으세요; 역할과 위치는 프리셋이 정해요."));
   const sync = () => {
     placement.hidden = draft.delivery === "macros";
     macro.hidden = draft.delivery !== "macros";
@@ -32966,7 +32966,7 @@ function roleplayDelivery(host) {
   const open = button("트래커 전달 설정", "lp-button lp-button-quiet");
   open.onclick = () => host.openTrackerSettings?.();
   trackerSection.append(el("h3", "lp-eyebrow", "라이브 트래커"), el("p", "lp-copy", trackers.delivery === "macros" ? "트래커 매크로 모드가 활성화됐어요." : `Automatic injection · ${placementLabel(normalizePromptDelivery({ placement: trackers.placement }).placement)}`), open);
-  content.append(trackerSection, el("p", "lp-copy", "Continuity relays and one-shot references keep their automatic delivery and receipt tracking. Changing memory delivery does not disable phone tools."));
+  content.append(trackerSection, el("p", "lp-copy", "연속성 릴레이와 일회성 참조는 자동 전달과 수신 추적을 유지해요. 메모리 전달을 바꿔도 전화 도구가 꺼지지 않아요."));
   return page;
 }
 function promptReview(host) {
@@ -33000,13 +33000,13 @@ function promptReview(host) {
       content.append(details);
     }
   }
-  content.append(el("p", "lp-copy", "Continuity relays are selected for a matching generation; armed references are attached only to an eligible user-led turn. Reviewing this page does not consume either attachment. Hidden trackers are excluded."));
+  content.append(el("p", "lp-copy", "연속성 릴레이는 일치하는 생성에 선택돼요; 준비된 참조는 적격한 사용자 주도 턴에만 첨부돼요. 이 페이지를 검토해도 어느 첨부도 소모되지 않아요. 숨긴 트래커는 제외돼요."));
   return page;
 }
 function trackerMacros(host) {
   const { page, content } = host.page("트래커 매크로", "RP 프리셋의 라이브 값");
   const active = normalizeTrackerContextSettings(host.state.trackerSettings).delivery === "macros";
-  content.append(el("p", active ? "lp-copy" : "lp-warning", active ? "이 Pocket에서 트래커 매크로 모드가 활성화됐어요." : "Automatic tracker injection is active. Switch tracker delivery to macro mode before using these in a preset."));
+  content.append(el("p", active ? "lp-copy" : "lp-warning", active ? "이 Pocket에서 트래커 매크로 모드가 활성화됐어요." : "자동 트래커 주입이 켜져 있어요. 프리셋에서 이걸 쓰기 전에 트래커 전달을 매크로 모드로 전환하세요."));
   const open = button("트래커 전달 설정", "lp-button");
   open.onclick = () => host.openTrackerSettings?.();
   content.append(open, trackerMacroLibrary(host.state));
@@ -33281,7 +33281,7 @@ function ttsSettings(getSettings, commit, onCleanup) {
     Promise.all([load("models", models), load("voices", voices)]).then((results) => {
       if (disposed || request !== pending || getSettings().ttsConnectionId !== id)
         return;
-      status.textContent = results.every(Boolean) ? "Your choices apply only to Pocket. On Play, the transcript is sent to this TTS provider." : "Some choices could not be loaded. Connection defaults and saved choices remain available; check the connection in Lumiverse.";
+      status.textContent = results.every(Boolean) ? "당신의 선택은 Pocket에만 적용돼요. Play하면 스크립트가 이 TTS 제공자에 전달돼요." : "일부 선택지를 불러올 수 없었어요. 연결 기본값과 저장된 선택은 계속 쓸 수 있어요; Lumiverse에서 연결을 확인하세요.";
     });
   };
   populateConnections();
@@ -33293,10 +33293,10 @@ function ttsSettings(getSettings, commit, onCleanup) {
     populateConnections();
     populateProvider();
     if (!getSettings().ttsConnectionId)
-      status.textContent = items.length ? "Choose a TTS connection, then its model and voice. On Play, the transcript is sent to that provider." : "Lumiverse 연결에서 TTS 연결을 추가하거나, 설치된 브라우저 음성을 사용하세요.";
+      status.textContent = items.length ? "TTS 연결을 고른 뒤 모델과 음성을 고르세요. Play하면 스크립트가 그 제공자에 전달돼요." : "Lumiverse 연결에서 TTS 연결을 추가하거나, 설치된 브라우저 음성을 사용하세요.";
   }).catch(() => {
     if (!disposed)
-      status.textContent = "Lumiverse TTS connections are unavailable on this host. Browser voices are still available.";
+      status.textContent = "이 호스트에서는 Lumiverse TTS 연결을 쓸 수 없어요. 브라우저 음성은 계속 쓸 수 있어요.";
   });
   connection.addEventListener("change", () => {
     commit((next) => {
@@ -33328,7 +33328,7 @@ function ttsSettings(getSettings, commit, onCleanup) {
     next.ttsVoiceURI = browserVoices.value;
   }));
   provider.append(fieldBlock("TTS model", models), fieldBlock("TTS voice", voices));
-  browser.append(fieldBlock("브라우저 음성", browserVoices), el("p", "lp-copy", "Automatic selection follows the app language and keeps a stable voice per character. Languages depend on installed voices; use a TTS connection if the needed language is unavailable."));
+  browser.append(fieldBlock("브라우저 음성", browserVoices), el("p", "lp-copy", "자동 선택은 앱 언어를 따르고 캐릭터별로 일관된 음성을 유지해요. 언어는 설치된 음성에 따라요; 필요한 언어가 없으면 TTS 연결을 쓰세요."));
   panel.append(fieldBlock("재생 TTS", connection), provider, browser, status, el("p", "lp-copy", "오디오는 자동 재생되지 않아요. 재생을 취소하려면 Pocket을 멈추거나 닫으세요."));
   return panel;
 }
@@ -34806,8 +34806,8 @@ function renderTrackerDesign(card, t, state, p) {
     });
     return list;
   };
-  const nextPhase = () => t.kind === "state" && phaseIndex >= 0 && phaseIndex + 1 < phaseCount ? `Next: ${t.states[phaseIndex + 1]}` : "Final milestone";
-  const clockSource = t.updateMode === "automatic" ? t.clock === "real" ? "Real time" : "Story time" : "Manual";
+  const nextPhase = () => t.kind === "state" && phaseIndex >= 0 && phaseIndex + 1 < phaseCount ? `Next: ${t.states[phaseIndex + 1]}` : "최종 마일스톤";
+  const clockSource = t.updateMode === "automatic" ? t.clock === "real" ? "실시간" : "이야기 시간" : "Manual";
   const rate = `${t.ratePerHour > 0 ? "+" : ""}${Number(t.ratePerHour.toFixed(2))}${t.unit} / hour`;
   const bandLabels = (className) => {
     const labels = el("div", className);
@@ -34825,8 +34825,8 @@ function renderTrackerDesign(card, t, state, p) {
     subjects.forEach((subject, index) => {
       if (index) {
         const bridge = el("div", "lp-bond-bridge"), badge = el("span", "lp-bond-link");
-        badge.append(trackerVector("0 0 24 24", '<path d="m10 14 4-4m-7 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m1-1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/>'), el("span", "", "Bond"));
-        bridge.append(badge, el("span", "lp-bond-filament"), el("small", "", "Affinity resonance"));
+        badge.append(trackerVector("0 0 24 24", '<path d="m10 14 4-4m-7 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m1-1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/>'), el("span", "", "유대"));
+        bridge.append(badge, el("span", "lp-bond-filament"), el("small", "", "친화 공명"));
         pair.append(bridge);
       }
       const person = el("div", "lp-dossier-person"), avatar = el("span", "lp-dossier-avatar", subject.name.slice(0, 2).toUpperCase());
@@ -34846,7 +34846,7 @@ function renderTrackerDesign(card, t, state, p) {
     body.append(ranges);
   } else if (design === "health") {
     const display = panel("lp-biomonitor");
-    display.append(meta("Lead II · ECG", "Health trace"), trackerVector("0 0 300 80", '<path d="M0 45h50l5-25 7 50 8-60 8 50 7-15h55l5-23 7 46 8-56 8 46 7-13h55l5-21 7 43 8-52 8 42 7-12h35"/>', "lp-ekg-wave"), limits());
+    display.append(meta("Lead II · ECG", "건강 추적"), trackerVector("0 0 300 80", '<path d="M0 45h50l5-25 7 50 8-60 8 50 7-15h55l5-23 7 46 8-56 8 46 7-13h55l5-21 7 43 8-52 8 42 7-12h35"/>', "lp-ekg-wave"), limits());
     const segments = p.rail();
     segments.classList.add("lp-biomonitor-segments");
     segments.replaceChildren(...designBars(12, Math.round(p.percent / 100 * 12), "lp-biomonitor-bars").childNodes);
@@ -34855,21 +34855,21 @@ function renderTrackerDesign(card, t, state, p) {
     const hearth = panel("lp-hearth-panel"), dial = el("div", "lp-hearth-dial"), mask = `hearth-${uuid()}`;
     dial.append(trackerVector("0 0 100 100", `<defs><mask id="${mask}"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="9" pathLength="100" stroke-dasharray="22 3" transform="rotate(-90 50 50)"/></mask></defs><circle cx="50" cy="50" r="40" stroke="#431407" stroke-width="8" mask="url(#${mask})"/><circle cx="50" cy="50" r="40" stroke="#ea580c" stroke-width="8" pathLength="100" stroke-dasharray="${p.percent} 100" transform="rotate(-90 50 50)" mask="url(#${mask})"/><path d="M11.3 1.046A1 1 0 0 1 12 2v5h4a1 1 0 0 1 .82 1.573l-7 10A1 1 0 0 1 8 18v-5H4a1 1 0 0 1-.82-1.573l7-10a1 1 0 0 1 1.12-.38Z" transform="translate(34 30) scale(1.7)" fill="#fb923c" stroke="none"/>`));
     const copy = el("div", "lp-hearth-copy");
-    copy.append(caption("Current level"), p.reading());
+    copy.append(caption("현재 레벨"), p.reading());
     if (t.updateMode === "automatic")
       copy.append(el("p", "lp-instrument-copy", `Changes at ${rate.toLowerCase()} on ${clockSource.toLowerCase()}.`));
     hearth.append(dial, copy);
-    body.append(hearth, meta(t.updateMode === "automatic" ? `Rate: ${rate}` : "Manual updates", clockSource), semanticMeter());
+    body.append(hearth, meta(t.updateMode === "automatic" ? `속도: ${rate}` : "수동 업데이트", clockSource), semanticMeter());
   } else if (design === "tension") {
     const graph = panel("lp-seismograph");
-    graph.append(meta("Seismic threat detector", p.status));
+    graph.append(meta("지진 위협 감지기", p.status));
     const trace = trackerVector("0 0 200 50", '<path d="M0 25h20l15-3 10 8 10-20 10 35 10-40 10 43 10-28 15 5h15l10-10 10 23 10-30 10 34 10-17h25"/>', "lp-threat-trace");
     trace.style.setProperty("--threat-amplitude", String(0.15 + p.percent / 100 * 0.85));
     graph.append(trace);
     body.append(graph, p.reading(), designBars(4, Math.ceil(p.percent / 25), "lp-threat-tiers"), semanticMeter());
   } else if (design === "sanity") {
     const glass = panel("lp-lucidity-glass"), readout = p.reading(), metric = el("div", "lp-lucidity-metric");
-    metric.append(p.value, caption("Lucidity"));
+    metric.append(p.value, caption("명료도"));
     readout.prepend(metric);
     const d = "M0 30h45l25-18 25 36 30-28 30 22 30-27 30 23 35-13 50 5";
     const fracture = trackerVector("0 0 300 60", `<path d="${d}" stroke="#ec4899" stroke-width="2.5" opacity=".65"/><path d="${d}" stroke="#22d3ee" stroke-width="2.5" opacity=".65" transform="translate(2 -2)"/><path d="${d}" stroke="#fff" stroke-width="1.8"/>`, "lp-lucidity-fracture");
@@ -34889,7 +34889,7 @@ function renderTrackerDesign(card, t, state, p) {
     const lean = el("div", "lp-faction-lean");
     if (t.value > 0)
       p.value.prepend("+");
-    lean.append(p.value, p.stage(), caption("Current lean"));
+    lean.append(p.value, p.stage(), caption("현재 성향"));
     poles.append(heraldry("low", t.alignment?.lowLabel || "Outlaw", t.min), lean, heraldry("high", t.alignment?.highLabel || "Paragon", t.max));
     const neutral = Math.max(0, Math.min(100, (0 - t.min) / Math.max(0.00001, t.max - t.min) * 100)), rail = p.rail();
     rail.classList.add("lp-alignment-rail");
@@ -34898,7 +34898,7 @@ function renderTrackerDesign(card, t, state, p) {
     rail.style.setProperty("--alignment-span", `${Math.abs(neutral - p.percent)}%`);
     rail.dataset.lean = t.value < 0 ? "low" : "high";
     const scaleLabels = el("div", "lp-faction-scale-labels");
-    scaleLabels.append(el("span", "", String(t.min)), el("span", "", "Equilibrium · 0"), el("span", "", String(t.max)));
+    scaleLabels.append(el("span", "", String(t.min)), el("span", "", "균형 · 0"), el("span", "", String(t.max)));
     arena.append(poles, rail, scaleLabels);
     body.append(arena);
   } else if (t.kind === "state" && !t.freeText) {
@@ -34922,13 +34922,13 @@ function renderTrackerDesign(card, t, state, p) {
     } else if (design === "orbit" || design === "waypoint") {
       const map = panel(`lp-${design}-map`);
       map.append(phases(design));
-      body.append(map, phaseSummary(design === "orbit" ? "Current milestone" : "Active stage"), meta(nextPhase(), `${phaseNumber} / ${phaseCount}`));
+      body.append(map, phaseSummary(design === "orbit" ? "현재 마일스톤" : "활성 단계"), meta(nextPhase(), `${phaseNumber} / ${phaseCount}`));
     } else if (design === "world") {
       const recon = panel("lp-world-recon"), radar = el("div", "lp-recon-radar");
       radar.setAttribute("aria-hidden", "true");
       radar.append(el("span", "lp-radar-quadrant"), el("i", "lp-recon-blip"));
       const posture = el("div", "lp-world-posture");
-      posture.append(caption("Planetary posture"), el("strong", "", t.state));
+      posture.append(caption("행성 자세"), el("strong", "", t.state));
       const latest = t.history.at(-1);
       if (latest?.reason)
         posture.append(el("p", "lp-instrument-copy", latest.reason));
@@ -34940,19 +34940,19 @@ function renderTrackerDesign(card, t, state, p) {
       const selected = el("div", "lp-rotary-selected"), list = el("ol", "lp-rotary-current"), item = el("li", "", t.state);
       item.setAttribute("aria-current", "step");
       list.append(item);
-      selected.append(caption("Active switch selection"), list);
+      selected.append(caption("활성 스위치 선택"), list);
       selector.append(dial, selected);
       body.append(selector, meta(`Index positions: ${phaseCount}`, nextPhase()));
     } else if (design === "gates")
-      body.append(phases("gates"), phaseSummary("Current phase"));
+      body.append(phases("gates"), phaseSummary("현재 단계"));
     else
-      body.append(phases("ribbons"), meta("Narrative cadence", `Phase ${phaseNumber}`));
+      body.append(phases("ribbons"), meta("서사 리듬", `Phase ${phaseNumber}`));
     if (p.status && (t.clockPaused || t.pausedReason))
       body.append(p.stage());
   } else if (t.kind === "state" && t.freeText && design === "plain") {
-    body.append(el("p", "lp-design-field", t.state || "No text yet"));
+    body.append(el("p", "lp-design-field", t.state || "아직 텍스트 없음"));
   } else if (t.kind === "state" && t.freeText) {
-    const screen = panel(`lp-field-screen lp-field-screen-${design}`), text = el("p", "lp-design-field", t.state || "No text yet");
+    const screen = panel(`lp-field-screen lp-field-screen-${design}`), text = el("p", "lp-design-field", t.state || "아직 텍스트 없음");
     if (design === "report") {
       const metadata = el("dl", "lp-field-metadata");
       metadata.append(el("dt", "", "Key"), el("dd", "", t.key), el("dt", "", "Target"), el("dd", "", t.target.label || t.target.type));
@@ -34960,7 +34960,7 @@ function renderTrackerDesign(card, t, state, p) {
     }
     screen.append(text);
     if (design === "terminal") {
-      const latest = t.history.at(-1), source = latest ? { model: "Story model", tag: "Story tag", user: "You", automatic: "Clock", jev: "Tracker judge", migration: "Import" }[latest.source] : "";
+      const latest = t.history.at(-1), source = latest ? { model: "Story 모델", tag: "Story 태그", user: "나", automatic: "시계", jev: "트래커 판정", migration: "Import" }[latest.source] : "";
       screen.append(meta(source ? `Source: ${source}` : `Key: ${t.key}`, `${t.state.length} characters`));
     } else
       body.append(meta(`${t.state.length} characters`, t.target.label || t.target.type));
@@ -34973,10 +34973,10 @@ function renderTrackerDesign(card, t, state, p) {
         p.value.replaceChildren(el("span", "", pieces.slice(0, -2).join(":") + ":"), el("span", "", pieces.slice(-2).join(":")));
       }
       const watch = el("div", "lp-watch-display"), face = el("div", "lp-watch-oled");
-      face.append(p.value, caption(t.kind === "timer" && t.direction === "down" ? "Countdown" : "Stopwatch"));
+      face.append(p.value, caption(t.kind === "timer" && t.direction === "down" ? "카운트다운" : "스톱워치"));
       watch.append(face);
       const facts = el("dl", "lp-watch-complications");
-      for (const [label, value] of [["Clock", clockSource], ["Status", p.status], ["Rate", t.updateMode === "automatic" ? rate : "Manual"]]) {
+      for (const [label, value] of [["시계", clockSource], ["상태", p.status], ["속도", t.updateMode === "automatic" ? rate : "수동"]]) {
         const row = el("div");
         row.append(el("dt", "", label), el("dd", "", value));
         facts.append(row);
@@ -34987,29 +34987,29 @@ function renderTrackerDesign(card, t, state, p) {
       radar.append(el("span", "lp-radar-quadrant"), el("strong", "lp-radar-center", `${Number(t.value.toFixed(1))}${t.unit}`));
       radar.setAttribute("aria-hidden", "true");
       const copy = el("div", "lp-clock-reading");
-      copy.append(p.value, caption(t.kind === "timer" && t.direction === "down" ? "Time remaining" : "Elapsed time"));
+      copy.append(p.value, caption(t.kind === "timer" && t.direction === "down" ? "남은 시간" : "경과 시간"));
       timer.append(radar, copy);
     } else if (design === "hourglass") {
       const chamber = el("div", "lp-hourglass-chamber"), id = `sand-${uuid()}`, top = p.percent / 100 * 35, bottom = 35 - top;
       chamber.append(trackerVector("0 0 60 90", `<defs><clipPath id="${id}-top"><rect x="0" y="${45 - top}" width="60" height="${top}"/></clipPath><clipPath id="${id}-bottom"><rect x="0" y="${80 - bottom}" width="60" height="${bottom}"/></clipPath></defs><path d="M10 10h40c0 20-15 35-20 35S10 30 10 10ZM30 45c5 0 20 15 20 35H10c0-20 15-35 20-35Z"/><path d="M10 10h40c0 20-15 35-20 35S10 30 10 10Z" fill="currentColor" opacity=".2" clip-path="url(#${id}-top)"/><path d="M30 45c5 0 20 15 20 35H10c0-20 15-35 20-35Z" fill="currentColor" opacity=".4" clip-path="url(#${id}-bottom)"/><path d="M6 10h48M6 80h48" stroke-width="4"/>`, "lp-hourglass-vector"), el("i", "lp-hourglass-particle"));
       const copy = el("div", "lp-clock-reading");
-      copy.append(caption(t.kind === "timer" && t.direction === "down" ? "Time remaining" : "Elapsed time"), p.value, p.stage());
+      copy.append(caption(t.kind === "timer" && t.direction === "down" ? "남은 시간" : "경과 시간"), p.value, p.stage());
       timer.append(chamber, copy);
     } else
-      timer.append(caption(t.kind === "timer" && t.direction === "down" ? "Time remaining" : "Elapsed time"), p.reading(), caption("Hours : minutes : seconds"));
+      timer.append(caption(t.kind === "timer" && t.direction === "down" ? "남은 시간" : "경과 시간"), p.reading(), caption("시 : 분 : 초"));
     body.dataset.animating = String(!t.clockPaused && !t.pausedReason && !(t.kind === "timer" && t.direction === "down" && t.value <= t.min));
     body.append(timer);
     if (design === "timer")
       body.append(p.rail());
     else
       body.append(semanticMeter());
-    body.append(meta(clockSource, design === "watch" ? t.kind === "timer" && t.direction === "down" ? "Countdown" : "Stopwatch" : p.status));
+    body.append(meta(clockSource, design === "watch" ? t.kind === "timer" && t.direction === "down" ? "카운트다운" : "스톱워치" : p.status));
   } else if (["ammo", "odometer", "led", "crates", "tally"].includes(design)) {
     body.classList.add("lp-counter-instrument");
     if (design === "ammo") {
       const housing = panel("lp-magazine-housing"), ammo = el("div", "lp-ammo-visual");
       ammo.setAttribute("aria-hidden", "true");
-      housing.append(meta("Magazine rack", "8 display slots"));
+      housing.append(meta("잡지 거치대", "8 display slots"));
       for (let i = 0;i < 8; i++) {
         const round = el("span");
         round.dataset.loaded = String(i < Math.max(0, Math.min(8, Math.floor(t.value))));
@@ -35092,10 +35092,10 @@ function trackerDisplayValue(tracker) {
 }
 function trackerUpdateDescription(mode) {
   return {
-    manual: "Only changes when you adjust it by hand.",
+    manual: "직접 조정할 때만 바뀌어요.",
     model: "The story model can update it through Pocket tools or tags when something happens. No elapsed-time drift.",
-    automatic: "Changes at a fixed rate as the selected clock advances. No model judgment is involved.",
-    jev: "Tracker judge estimates it from recent story messages; uncertain answers keep the current value."
+    automatic: "선택한 시계가 진행됨에 따라 고정 속도로 바뀌어요. 모델 판단은 없어요.",
+    jev: "트래커 판정이 최근 이야기 메시지에서 추정해요; 불확실한 답은 현재 값을 유지해요."
   }[mode];
 }
 function trackerFlavor(tracker) {
@@ -35192,14 +35192,14 @@ function renderTrackerDisplay(current, state) {
   const heading = el("div", "lp-tracker-heading");
   heading.append(el("span", "lp-eyebrow", current.target.label || current.target.type), el("h3", "lp-title", current.label));
   const top = el("div", "lp-tracker-top");
-  const mode = el("span", "lp-tracker-update", { manual: "Manual", model: "Story", automatic: "Clock", jev: "Tracker judge" }[current.updateMode]);
+  const mode = el("span", "lp-tracker-update", { manual: "수동", model: "이야기", automatic: "시계", jev: "트래커 판정" }[current.updateMode]);
   mode.title = trackerUpdateDescription(current.updateMode);
   const mark = el("span", "lp-tracker-header-icon");
   mark.append(trackerIcon(current));
   top.append(mark, heading, mode);
   card.append(top);
   const value = el("strong", "lp-tracker-readout", trackerDisplayValue(current));
-  const status = current.clockPaused ? "Paused" : current.pausedReason || (current.kind === "timer" ? current.direction === "down" && current.value <= current.min ? "Finished" : current.updateMode === "automatic" ? current.direction === "down" ? "Counting down" : "Counting up" : "Ready" : band?.label || "");
+  const status = current.clockPaused ? "일시정지" : current.pausedReason || (current.kind === "timer" ? current.direction === "down" && current.value <= current.min ? "완료됨" : current.updateMode === "automatic" ? current.direction === "down" ? "카운트다운 중" : "카운트업 중" : "준비됨" : band?.label || "");
   const stage = () => el("span", "lp-tracker-stage", status);
   const rail = () => {
     const meter = el("div", "lp-tracker-rail");
@@ -35239,7 +35239,7 @@ function renderTrackerDisplay(current, state) {
   const latest = current.history.at(-1);
   if (latest && current.presentation !== "compact") {
     const delta = typeof latest.next === "number" && typeof latest.previous === "number" ? latest.next - latest.previous : null;
-    const source = { jev: "Tracker judge", model: "Story", tag: "Story", automatic: "Time", migration: "Imported", user: "You" }[latest.source];
+    const source = { jev: "트래커 판정", model: "이야기", tag: "이야기", automatic: "시간", migration: "가져옴", user: "나" }[latest.source];
     const change = delta === null ? `${latest.previous} → ${latest.next}` : `${delta > 0 ? "+" : ""}${Number(delta.toFixed(2))}${current.unit}`;
     const history = el("div", "lp-tracker-last-change", `${change} · ${source}`);
     if (latest.reason)
@@ -35247,7 +35247,7 @@ function renderTrackerDisplay(current, state) {
     card.append(history);
   }
   if (Object.values(state.nativeApps || {}).some((data) => data.wallet.trackerId === current.id))
-    card.append(el("small", "lp-tracker-bank-sync", "Synced with Pocket Bank"));
+    card.append(el("small", "lp-tracker-bank-sync", "Pocket Bank와 동기화됨"));
   return card;
 }
 function refreshTrackerDisplay(card, tracker, state, clockTick = false) {
@@ -35626,7 +35626,7 @@ function trackerSettings(host) {
   prompt.maxLength = TRACKER_PROMPT_LIMIT;
   prompt.value = settings.prompt;
   prompt.dataset.trackerContextControl = "prompt";
-  content.append(fieldBlock("트래커 맥락 전송 방식", delivery, "Choose one delivery path. Automatic injection adds the tracker prompt and live state to each RP request. Macro mode lets your preset choose where they appear."), fieldBlock("실시간 상태 맥락 프롬프트", prompt, "Live tracker data and write permissions are always appended. Leave this blank for data and built-in guidance only."));
+  content.append(fieldBlock("트래커 맥락 전송 방식", delivery, "전달 경로를 하나 고르세요. 자동 주입은 각 RP 요청에 트래커 프롬프트와 라이브 상태를 추가해요. 매크로 모드는 프리셋이 표시 위치를 정하게 해요."), fieldBlock("실시간 상태 맥락 프롬프트", prompt, "라이브 트래커 데이터와 쓰기 권한은 항상 덧붙여져요. 데이터와 내장 지침만 쓰려면 비워두세요."));
   const reset = button("기본 프롬프트 복원", "lp-button lp-button-quiet");
   delivery.disabled = prompt.disabled = reset.disabled = host.pending;
   for (const control of placementControls.querySelectorAll("input,select"))
@@ -38280,7 +38280,7 @@ function showLorebookContactPicker(anchor, request) {
       bookRows.append(choice);
     }
     if (!filtered.length)
-      bookRows.append(el("p", "lp-lorebook-empty", scope === "attached" ? "No matching attached lorebooks. Browse all lorebooks, or check Chat and Character permissions." : "검색에 맞는 로어북이 없어요."));
+      bookRows.append(el("p", "lp-lorebook-empty", scope === "attached" ? "일치하는 연결된 로어북이 없어요. 모든 로어북을 보거나 Chat·Character 권한을 확인하세요." : "검색에 맞는 로어북이 없어요."));
   };
   bookSearch.oninput = renderBooks;
   attached.onclick = () => {
@@ -38344,7 +38344,7 @@ function showLorebookContactPicker(anchor, request) {
       };
       card.append(label);
       if (draft.existingContactId)
-        card.append(el("p", "lp-copy", "Already in Contacts. Selecting this profile reuses that contact and preserves its current details."));
+        card.append(el("p", "lp-copy", "이미 Contacts에 있어요. 이 프로필을 선택하면 그 연락처를 재사용하고 현재 세부를 보존해요."));
       if (draft.matchWarning)
         card.append(el("p", "lp-copy", draft.matchWarning));
       const evidence = draft.evidenceEntryIds.map((id) => selection.get(id)?.title || id);
@@ -52241,7 +52241,7 @@ ${body}`;
           confirm.focus();
         } else {
           generate.hidden = false;
-          generate.textContent = "Try again";
+          generate.textContent = "다시 시도";
           image.hidden = true;
           placeholder.hidden = false;
           feedback(response.error || "생성이 중지됐어요. 아무것도 전송되지 않았어요.");
@@ -52353,7 +52353,7 @@ ${body}`;
       content.append(action);
     }
     const scope = el("select", "lp-select");
-    scope.append(new Option("This conversation", "conversation"), new Option("모든 채팅 · 기본값", "all"));
+    scope.append(new Option("이 대화", "conversation"), new Option("모든 채팅 · 기본값", "all"));
     content.append(fieldBlock("말풍선 크기 적용 대상", scope));
     const radius = el("input"), padding = el("input");
     radius.type = padding.type = "range";

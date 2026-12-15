@@ -56,8 +56,8 @@ export function renderTrackerDesign(card: HTMLElement, t: PhoneTracker, state: P
     })
     return list
   }
-  const nextPhase = () => t.kind === 'state' && phaseIndex >= 0 && phaseIndex + 1 < phaseCount ? `Next: ${t.states[phaseIndex + 1]}` : 'Final milestone'
-  const clockSource = t.updateMode === 'automatic' ? t.clock === 'real' ? 'Real time' : 'Story time' : 'Manual'
+  const nextPhase = () => t.kind === 'state' && phaseIndex >= 0 && phaseIndex + 1 < phaseCount ? `Next: ${t.states[phaseIndex + 1]}` : '최종 마일스톤'
+  const clockSource = t.updateMode === 'automatic' ? t.clock === 'real' ? '실시간' : '이야기 시간' : 'Manual'
   const rate = `${t.ratePerHour > 0 ? '+' : ''}${Number(t.ratePerHour.toFixed(2))}${t.unit} / hour`
   const bandLabels = (className: string) => {
     const labels = el('div', className)
@@ -70,8 +70,8 @@ export function renderTrackerDesign(card: HTMLElement, t: PhoneTracker, state: P
     subjects.forEach((subject, index) => {
       if (index) {
         const bridge = el('div', 'lp-bond-bridge'), badge = el('span', 'lp-bond-link')
-        badge.append(trackerVector('0 0 24 24', '<path d="m10 14 4-4m-7 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m1-1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/>'), el('span', '', 'Bond'))
-        bridge.append(badge, el('span', 'lp-bond-filament'), el('small', '', 'Affinity resonance')); pair.append(bridge)
+        badge.append(trackerVector('0 0 24 24', '<path d="m10 14 4-4m-7 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m1-1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/>'), el('span', '', '유대'))
+        bridge.append(badge, el('span', 'lp-bond-filament'), el('small', '', '친화 공명')); pair.append(bridge)
       }
       const person = el('div', 'lp-dossier-person'), avatar = el('span', 'lp-dossier-avatar', subject.name.slice(0, 2).toUpperCase())
       if (subject.image) { const img = el('img'); img.src = subject.image; img.alt = ''; avatar.replaceChildren(img) }
@@ -81,22 +81,22 @@ export function renderTrackerDesign(card: HTMLElement, t: PhoneTracker, state: P
     const ranges = el('div', 'lp-bond-ranges'); ranges.append(...t.bands.map(band => el('span', '', `${band.label} ${band.min}–${band.max}`))); body.append(ranges)
   } else if (design === 'health') {
     const display = panel('lp-biomonitor')
-    display.append(meta('Lead II · ECG', 'Health trace'), trackerVector('0 0 300 80', '<path d="M0 45h50l5-25 7 50 8-60 8 50 7-15h55l5-23 7 46 8-56 8 46 7-13h55l5-21 7 43 8-52 8 42 7-12h35"/>', 'lp-ekg-wave'), limits())
+    display.append(meta('Lead II · ECG', '건강 추적'), trackerVector('0 0 300 80', '<path d="M0 45h50l5-25 7 50 8-60 8 50 7-15h55l5-23 7 46 8-56 8 46 7-13h55l5-21 7 43 8-52 8 42 7-12h35"/>', 'lp-ekg-wave'), limits())
     const segments = p.rail(); segments.classList.add('lp-biomonitor-segments'); segments.replaceChildren(...designBars(12, Math.round(p.percent / 100 * 12), 'lp-biomonitor-bars').childNodes)
     body.append(display, p.reading(), segments)
   } else if (design === 'hunger') {
     const hearth = panel('lp-hearth-panel'), dial = el('div', 'lp-hearth-dial'), mask = `hearth-${uuid()}`
     dial.append(trackerVector('0 0 100 100', `<defs><mask id="${mask}"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="9" pathLength="100" stroke-dasharray="22 3" transform="rotate(-90 50 50)"/></mask></defs><circle cx="50" cy="50" r="40" stroke="#431407" stroke-width="8" mask="url(#${mask})"/><circle cx="50" cy="50" r="40" stroke="#ea580c" stroke-width="8" pathLength="100" stroke-dasharray="${p.percent} 100" transform="rotate(-90 50 50)" mask="url(#${mask})"/><path d="M11.3 1.046A1 1 0 0 1 12 2v5h4a1 1 0 0 1 .82 1.573l-7 10A1 1 0 0 1 8 18v-5H4a1 1 0 0 1-.82-1.573l7-10a1 1 0 0 1 1.12-.38Z" transform="translate(34 30) scale(1.7)" fill="#fb923c" stroke="none"/>`))
-    const copy = el('div', 'lp-hearth-copy'); copy.append(caption('Current level'), p.reading())
+    const copy = el('div', 'lp-hearth-copy'); copy.append(caption('현재 레벨'), p.reading())
     if (t.updateMode === 'automatic') copy.append(el('p', 'lp-instrument-copy', `Changes at ${rate.toLowerCase()} on ${clockSource.toLowerCase()}.`))
-    hearth.append(dial, copy); body.append(hearth, meta(t.updateMode === 'automatic' ? `Rate: ${rate}` : 'Manual updates', clockSource), semanticMeter())
+    hearth.append(dial, copy); body.append(hearth, meta(t.updateMode === 'automatic' ? `속도: ${rate}` : '수동 업데이트', clockSource), semanticMeter())
   } else if (design === 'tension') {
-    const graph = panel('lp-seismograph'); graph.append(meta('Seismic threat detector', p.status))
+    const graph = panel('lp-seismograph'); graph.append(meta('지진 위협 감지기', p.status))
     const trace = trackerVector('0 0 200 50', '<path d="M0 25h20l15-3 10 8 10-20 10 35 10-40 10 43 10-28 15 5h15l10-10 10 23 10-30 10 34 10-17h25"/>', 'lp-threat-trace')
     trace.style.setProperty('--threat-amplitude', String(.15 + p.percent / 100 * .85)); graph.append(trace)
     body.append(graph, p.reading(), designBars(4, Math.ceil(p.percent / 25), 'lp-threat-tiers'), semanticMeter())
   } else if (design === 'sanity') {
-    const glass = panel('lp-lucidity-glass'), readout = p.reading(), metric = el('div', 'lp-lucidity-metric'); metric.append(p.value, caption('Lucidity')); readout.prepend(metric)
+    const glass = panel('lp-lucidity-glass'), readout = p.reading(), metric = el('div', 'lp-lucidity-metric'); metric.append(p.value, caption('명료도')); readout.prepend(metric)
     const d = 'M0 30h45l25-18 25 36 30-28 30 22 30-27 30 23 35-13 50 5'
     const fracture = trackerVector('0 0 300 60', `<path d="${d}" stroke="#ec4899" stroke-width="2.5" opacity=".65"/><path d="${d}" stroke="#22d3ee" stroke-width="2.5" opacity=".65" transform="translate(2 -2)"/><path d="${d}" stroke="#fff" stroke-width="1.8"/>`, 'lp-lucidity-fracture')
     fracture.setAttribute('preserveAspectRatio', 'none')
@@ -109,11 +109,11 @@ export function renderTrackerDesign(card: HTMLElement, t: PhoneTracker, state: P
       text.append(el('strong', '', name), el('small', '', `${bound > 0 ? '+' : ''}${bound}`)); pole.append(crest, text); return pole
     }
     poles.dataset.longNames = String(Math.max(t.alignment?.lowLabel.length || 0, t.alignment?.highLabel.length || 0) > 24)
-    const lean = el('div', 'lp-faction-lean'); if (t.value > 0) p.value.prepend('+'); lean.append(p.value, p.stage(), caption('Current lean'))
+    const lean = el('div', 'lp-faction-lean'); if (t.value > 0) p.value.prepend('+'); lean.append(p.value, p.stage(), caption('현재 성향'))
     poles.append(heraldry('low', t.alignment?.lowLabel || 'Outlaw', t.min), lean, heraldry('high', t.alignment?.highLabel || 'Paragon', t.max))
     const neutral = Math.max(0, Math.min(100, (0 - t.min) / Math.max(.00001, t.max - t.min) * 100)), rail = p.rail()
     rail.classList.add('lp-alignment-rail'); rail.style.setProperty('--alignment-origin', `${neutral}%`); rail.style.setProperty('--alignment-start', `${Math.min(neutral, p.percent)}%`); rail.style.setProperty('--alignment-span', `${Math.abs(neutral - p.percent)}%`); rail.dataset.lean = t.value < 0 ? 'low' : 'high'
-    const scaleLabels = el('div', 'lp-faction-scale-labels'); scaleLabels.append(el('span', '', String(t.min)), el('span', '', 'Equilibrium · 0'), el('span', '', String(t.max)))
+    const scaleLabels = el('div', 'lp-faction-scale-labels'); scaleLabels.append(el('span', '', String(t.min)), el('span', '', '균형 · 0'), el('span', '', String(t.max)))
     arena.append(poles, rail, scaleLabels); body.append(arena)
   } else if (t.kind === 'state' && !t.freeText) {
     if (design === 'condition') {
@@ -124,55 +124,55 @@ export function renderTrackerDesign(card: HTMLElement, t: PhoneTracker, state: P
       if (details.childElementCount) body.append(details)
       body.append(phases('condition'))
     } else if (design === 'orbit' || design === 'waypoint') {
-      const map = panel(`lp-${design}-map`); map.append(phases(design)); body.append(map, phaseSummary(design === 'orbit' ? 'Current milestone' : 'Active stage'), meta(nextPhase(), `${phaseNumber} / ${phaseCount}`))
+      const map = panel(`lp-${design}-map`); map.append(phases(design)); body.append(map, phaseSummary(design === 'orbit' ? '현재 마일스톤' : '활성 단계'), meta(nextPhase(), `${phaseNumber} / ${phaseCount}`))
     } else if (design === 'world') {
       const recon = panel('lp-world-recon'), radar = el('div', 'lp-recon-radar'); radar.setAttribute('aria-hidden', 'true'); radar.append(el('span', 'lp-radar-quadrant'), el('i', 'lp-recon-blip'))
-      const posture = el('div', 'lp-world-posture'); posture.append(caption('Planetary posture'), el('strong', '', t.state))
+      const posture = el('div', 'lp-world-posture'); posture.append(caption('행성 자세'), el('strong', '', t.state))
       const latest = t.history.at(-1); if (latest?.reason) posture.append(el('p', 'lp-instrument-copy', latest.reason))
       recon.append(radar, posture); body.append(recon, phases('world'), meta(t.target.label || 'World', `State ${phaseIndex + 1} of ${phaseCount}`))
     } else if (design === 'rotary') {
       const selector = panel('lp-rotary-selector'), dial = el('div', 'lp-rotary-index', phaseNumber); dial.setAttribute('aria-hidden', 'true')
       const selected = el('div', 'lp-rotary-selected'), list = el('ol', 'lp-rotary-current'), item = el('li', '', t.state)
-      item.setAttribute('aria-current', 'step'); list.append(item); selected.append(caption('Active switch selection'), list)
+      item.setAttribute('aria-current', 'step'); list.append(item); selected.append(caption('활성 스위치 선택'), list)
       selector.append(dial, selected); body.append(selector, meta(`Index positions: ${phaseCount}`, nextPhase()))
-    } else if (design === 'gates') body.append(phases('gates'), phaseSummary('Current phase'))
-    else body.append(phases('ribbons'), meta('Narrative cadence', `Phase ${phaseNumber}`))
+    } else if (design === 'gates') body.append(phases('gates'), phaseSummary('현재 단계'))
+    else body.append(phases('ribbons'), meta('서사 리듬', `Phase ${phaseNumber}`))
     if (p.status && (t.clockPaused || t.pausedReason)) body.append(p.stage())
   } else if (t.kind === 'state' && t.freeText && design === 'plain') {
-    body.append(el('p', 'lp-design-field', t.state || 'No text yet'))
+    body.append(el('p', 'lp-design-field', t.state || '아직 텍스트 없음'))
   } else if (t.kind === 'state' && t.freeText) {
-    const screen = panel(`lp-field-screen lp-field-screen-${design}`), text = el('p', 'lp-design-field', t.state || 'No text yet')
+    const screen = panel(`lp-field-screen lp-field-screen-${design}`), text = el('p', 'lp-design-field', t.state || '아직 텍스트 없음')
     if (design === 'report') { const metadata = el('dl', 'lp-field-metadata'); metadata.append(el('dt', '', 'Key'), el('dd', '', t.key), el('dt', '', 'Target'), el('dd', '', t.target.label || t.target.type)); screen.append(metadata) }
     screen.append(text)
-    if (design === 'terminal') { const latest = t.history.at(-1), source = latest ? ({ model:'Story model', tag:'Story tag', user:'You', automatic:'Clock', jev:'Tracker judge', migration:'Import' }[latest.source]) : ''; screen.append(meta(source ? `Source: ${source}` : `Key: ${t.key}`, `${t.state.length} characters`)) }
+    if (design === 'terminal') { const latest = t.history.at(-1), source = latest ? ({ model:'Story 모델', tag:'Story 태그', user:'나', automatic:'시계', jev:'트래커 판정', migration:'Import' }[latest.source]) : ''; screen.append(meta(source ? `Source: ${source}` : `Key: ${t.key}`, `${t.state.length} characters`)) }
     else body.append(meta(`${t.state.length} characters`, t.target.label || t.target.type))
     body.prepend(screen)
   } else if (['timer', 'watch', 'radar', 'hourglass'].includes(design)) {
     const timer = panel(`lp-clock-panel lp-clock-panel-${design}`)
     if (design === 'watch') {
       if ((p.value.textContent?.length || 0) > 10 && p.value.textContent?.includes(':')) { const pieces = p.value.textContent.split(':'); p.value.replaceChildren(el('span', '', pieces.slice(0, -2).join(':') + ':'), el('span', '', pieces.slice(-2).join(':'))) }
-      const watch = el('div', 'lp-watch-display'), face = el('div', 'lp-watch-oled'); face.append(p.value, caption(t.kind === 'timer' && t.direction === 'down' ? 'Countdown' : 'Stopwatch')); watch.append(face)
+      const watch = el('div', 'lp-watch-display'), face = el('div', 'lp-watch-oled'); face.append(p.value, caption(t.kind === 'timer' && t.direction === 'down' ? '카운트다운' : '스톱워치')); watch.append(face)
       const facts = el('dl', 'lp-watch-complications')
-      for (const [label, value] of [['Clock', clockSource], ['Status', p.status], ['Rate', t.updateMode === 'automatic' ? rate : 'Manual']]) { const row = el('div'); row.append(el('dt', '', label), el('dd', '', value)); facts.append(row) }
+      for (const [label, value] of [['시계', clockSource], ['상태', p.status], ['속도', t.updateMode === 'automatic' ? rate : '수동']]) { const row = el('div'); row.append(el('dt', '', label), el('dd', '', value)); facts.append(row) }
       timer.append(watch, facts)
     } else if (design === 'radar') {
       const radar = el('div', 'lp-timer-radar'); radar.append(el('span', 'lp-radar-quadrant'), el('strong', 'lp-radar-center', `${Number(t.value.toFixed(1))}${t.unit}`)); radar.setAttribute('aria-hidden', 'true')
-      const copy = el('div', 'lp-clock-reading'); copy.append(p.value, caption(t.kind === 'timer' && t.direction === 'down' ? 'Time remaining' : 'Elapsed time')); timer.append(radar, copy)
+      const copy = el('div', 'lp-clock-reading'); copy.append(p.value, caption(t.kind === 'timer' && t.direction === 'down' ? '남은 시간' : '경과 시간')); timer.append(radar, copy)
     } else if (design === 'hourglass') {
       const chamber = el('div', 'lp-hourglass-chamber'), id = `sand-${uuid()}`, top = p.percent / 100 * 35, bottom = 35 - top
       chamber.append(trackerVector('0 0 60 90', `<defs><clipPath id="${id}-top"><rect x="0" y="${45 - top}" width="60" height="${top}"/></clipPath><clipPath id="${id}-bottom"><rect x="0" y="${80 - bottom}" width="60" height="${bottom}"/></clipPath></defs><path d="M10 10h40c0 20-15 35-20 35S10 30 10 10ZM30 45c5 0 20 15 20 35H10c0-20 15-35 20-35Z"/><path d="M10 10h40c0 20-15 35-20 35S10 30 10 10Z" fill="currentColor" opacity=".2" clip-path="url(#${id}-top)"/><path d="M30 45c5 0 20 15 20 35H10c0-20 15-35 20-35Z" fill="currentColor" opacity=".4" clip-path="url(#${id}-bottom)"/><path d="M6 10h48M6 80h48" stroke-width="4"/>`, 'lp-hourglass-vector'), el('i', 'lp-hourglass-particle'))
-      const copy = el('div', 'lp-clock-reading'); copy.append(caption(t.kind === 'timer' && t.direction === 'down' ? 'Time remaining' : 'Elapsed time'), p.value, p.stage()); timer.append(chamber, copy)
-    } else timer.append(caption(t.kind === 'timer' && t.direction === 'down' ? 'Time remaining' : 'Elapsed time'), p.reading(), caption('Hours : minutes : seconds'))
+      const copy = el('div', 'lp-clock-reading'); copy.append(caption(t.kind === 'timer' && t.direction === 'down' ? '남은 시간' : '경과 시간'), p.value, p.stage()); timer.append(chamber, copy)
+    } else timer.append(caption(t.kind === 'timer' && t.direction === 'down' ? '남은 시간' : '경과 시간'), p.reading(), caption('시 : 분 : 초'))
     body.dataset.animating = String(!t.clockPaused && !t.pausedReason && !(t.kind === 'timer' && t.direction === 'down' && t.value <= t.min))
     body.append(timer)
     if (design === 'timer') body.append(p.rail())
     else body.append(semanticMeter())
-    body.append(meta(clockSource, design === 'watch' ? t.kind === 'timer' && t.direction === 'down' ? 'Countdown' : 'Stopwatch' : p.status))
+    body.append(meta(clockSource, design === 'watch' ? t.kind === 'timer' && t.direction === 'down' ? '카운트다운' : '스톱워치' : p.status))
   } else if (['ammo', 'odometer', 'led', 'crates', 'tally'].includes(design)) {
     body.classList.add('lp-counter-instrument')
     if (design === 'ammo') {
       const housing = panel('lp-magazine-housing'), ammo = el('div', 'lp-ammo-visual'); ammo.setAttribute('aria-hidden', 'true')
-      housing.append(meta('Magazine rack', '8 display slots'))
+      housing.append(meta('잡지 거치대', '8 display slots'))
       for (let i = 0; i < 8; i++) { const round = el('span'); round.dataset.loaded = String(i < Math.max(0, Math.min(8, Math.floor(t.value)))); ammo.append(round) }
       housing.append(ammo); body.append(housing, p.reading(), semanticMeter())
     } else if (design === 'odometer') {
