@@ -3019,7 +3019,7 @@ class PocketController {
         try{const files=await this.ctx.uploads.pickFile({accept:['image/png','image/jpeg','image/webp','image/gif'],multiple:false,maxSizeBytes:8*1024*1024}),file=files[0];if(!file||context!==JSON.stringify(this.activeContext()))return
           if(!/^image\/(png|jpeg|webp|gif)$/i.test(file.mimeType)||file.bytes.length>8*1024*1024)throw new Error('Choose a PNG, JPEG, WebP or GIF up to 8 MB.')
           const dataUrl=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(new Error('Could not read this sticker.'));reader.readAsDataURL(new Blob([file.bytes.slice().buffer],{type:file.mimeType}))})
-          if(context===JSON.stringify(this.activeContext()))this.nativeAction('stickers','upload',{dataUrl,filename:file.name,name:name?.trim()||file.name.replace(/\.[^.]+$/,'')||'New sticker',packId,description:description.trim()||file.name.replace(/\.[^.]+$/,'')||'Sticker',caption})
+          if(context===JSON.stringify(this.activeContext()))this.nativeAction('stickers','upload',{dataUrl,filename:file.name,name:name?.trim()||file.name.replace(/\.[^.]+$/,'')||'새 스티커',packId,description:description.trim()||file.name.replace(/\.[^.]+$/,'')||'Sticker',caption})
         }catch(error){this.nativeErrors.stickers=error instanceof Error?error.message:'Could not upload this sticker.';this.render(false)}
       })()},
     })
@@ -3621,9 +3621,9 @@ class PocketController {
   }
 
   private renderGallery(): HTMLDivElement {
-    const { page, content } = this.page('Gallery', `${this.gallery.total} assets`, { label: 'Refresh', callback: () => this.requestGallery(this.galleryScope, this.gallery.offset || 0) })
+    const { page, content } = this.page('갤러리', `${this.gallery.total} assets`, { label: '새로고침', callback: () => this.requestGallery(this.galleryScope, this.gallery.offset || 0) })
     const chips = el('div', 'lp-chipbar')
-    for (const [scope, label] of [['chat', 'This chat'], ['character', 'Character'], ['phone', 'Pocket'], ['all', 'All']] as const) {
+    for (const [scope, label] of [['chat', '이 채팅'], ['character', '캐릭터'], ['phone', 'Pocket'], ['all', '전체']] as const) {
       const chip = button(label, 'lp-chip')
       chip.setAttribute('aria-pressed', String(this.galleryScope === scope))
       chip.addEventListener('click', () => this.requestGallery(scope))
@@ -3631,23 +3631,23 @@ class PocketController {
     }
     content.appendChild(chips)
     if (!this.caps?.images) {
-      content.appendChild(this.empty('gallery', 'Gallery access is off', 'Grant Images permission from Settings to browse Lumiverse assets.'))
+      content.appendChild(this.empty('gallery', '갤러리 접근이 꺼져 있어요', 'Lumiverse 에셋을 보려면 설정에서 이미지 권한을 허용하세요.'))
       return page
     }
     const grid = el('div', 'lp-gallery-grid')
     for (const item of this.gallery.data) {
       const tile = el('button', 'lp-gallery-item')
       tile.type = 'button'
-      tile.setAttribute('aria-label', `Open photo: ${item.filename || 'Gallery image'}`)
+      tile.setAttribute('aria-label', `Open photo: ${item.filename || '갤러리 이미지'}`)
       tile.dataset.selected = String(item.id === this.selectedGalleryImageId)
       if (item.id === this.selectedGalleryImageId) tile.setAttribute('aria-current', 'true')
       const image = el('img')
       image.loading = 'lazy'
       image.src = item.thumbnailUrl || item.url
-      image.alt = item.filename || 'Gallery image'
+      image.alt = item.filename || '갤러리 이미지'
       image.addEventListener('error', () => {
         tile.dataset.missing = 'true'
-        image.replaceWith(el('span', 'lp-gallery-missing', 'Image unavailable'))
+        image.replaceWith(el('span', 'lp-gallery-missing', '이미지 사용 불가'))
       }, { once: true })
       tile.append(image, el('span', 'lp-gallery-meta', item.filename || formatDate(item.createdAt * 1000)))
       tile.addEventListener('click', () => this.inspectImage(item))
@@ -3655,41 +3655,41 @@ class PocketController {
     }
     content.appendChild(grid)
     const offset = this.gallery.offset || 0, limit = this.gallery.limit || GALLERY_PAGE_SIZE
-    const pagination = el('nav', 'lp-gallery-pagination lp-actions'); pagination.setAttribute('aria-label', 'Gallery pages')
-    const previous = button('Previous', 'lp-button lp-button-quiet'), next = button('Next', 'lp-button lp-button-quiet')
+    const pagination = el('nav', 'lp-gallery-pagination lp-actions'); pagination.setAttribute('aria-label', '갤러리 페이지')
+    const previous = button('이전', 'lp-button lp-button-quiet'), next = button('다음', 'lp-button lp-button-quiet')
     previous.disabled = this.galleryLoading || offset === 0
     next.disabled = this.galleryLoading || offset + limit >= this.gallery.total
     previous.addEventListener('click', () => this.requestGallery(this.galleryScope, Math.max(0, offset - limit)))
     next.addEventListener('click', () => this.requestGallery(this.galleryScope, offset + limit))
-    const range = el('span', 'lp-copy', this.galleryLoading ? 'Loading images…' : this.gallery.total ? `${offset + 1}–${offset + this.gallery.data.length} of ${this.gallery.total}` : '0 images')
+    const range = el('span', 'lp-copy', this.galleryLoading ? '이미지 불러오는 중…' : this.gallery.total ? `${offset + 1}–${offset + this.gallery.data.length} of ${this.gallery.total}` : '0 images')
     range.setAttribute('role', 'status')
     pagination.append(previous, range, next); content.insertBefore(pagination, grid)
-    if (!this.gallery.data.length && !this.galleryLoading) content.appendChild(this.empty('gallery', 'Nothing here yet', 'Take a photo with Camera or switch the gallery filter.'))
+    if (!this.gallery.data.length && !this.galleryLoading) content.appendChild(this.empty('gallery', '아직 아무것도 없어요', '카메라로 사진을 찍거나 갤러리 필터를 바꾸세요.'))
     return page
   }
 
   private inspectImage(item: GalleryResult['data'][number]): void {
-    const modal=this.ctx.ui.showModal({title:item.filename||'Pocket photo',width:760,maxHeight:820})
+    const modal=this.ctx.ui.showModal({title:item.filename||'Pocket 사진',width:760,maxHeight:820})
     modal.root.classList.add('lp-media-viewer')
-    const image=el('img');image.src=item.fullUrl||item.url;image.alt=item.filename||'Pocket photo'
+    const image=el('img');image.src=item.fullUrl||item.url;image.alt=item.filename||'Pocket 사진'
     image.style.cssText='display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:12px;background:#080808'
     const actions=el('div','lp-gallery-actions'),feedback=el('p','lp-wallpaper-result');feedback.setAttribute('role','status')
     if(this.pendingDatingPhoto && this.state && this.currentDeviceOwnerActorId()===this.state.pocketPersonaActorId){
-      const use=button('Use as Lumistry photo','lp-button');use.onclick=()=>{this.datingAction('photo_add',{profileId:this.pendingDatingPhoto,imageId:item.id,imageUrl:item.fullUrl||item.url,index:this.datingUI.photoIndex[this.pendingDatingPhoto]||0});this.pendingDatingPhoto='';modal.dismiss();this.openPocket({app:'dating'})};actions.append(use)
+      const use=button('Lumistry 사진으로 사용','lp-button');use.onclick=()=>{this.datingAction('photo_add',{profileId:this.pendingDatingPhoto,imageId:item.id,imageUrl:item.fullUrl||item.url,index:this.datingUI.photoIndex[this.pendingDatingPhoto]||0});this.pendingDatingPhoto='';modal.dismiss();this.openPocket({app:'dating'})};actions.append(use)
     }
-    if(this.pendingNativeSticker){const pending=this.pendingNativeSticker,use=button('Review sticker','lp-button');use.onclick=()=>{
+    if(this.pendingNativeSticker){const pending=this.pendingNativeSticker,use=button('스티커 검토','lp-button');use.onclick=()=>{
       this.pendingNativeSticker=null;modal.dismiss();const drafts=this.nativeUI.drafts
       drafts['edit-sticker-id']='';drafts['edit-sticker-image-id']=item.id;drafts['edit-sticker-image-url']=item.fullUrl||item.url||item.thumbnailUrl||''
-      drafts['edit-sticker-name']=pending.name?.trim()||item.filename?.replace(/\.[^.]+$/,'')||'New sticker';drafts['edit-sticker-description']=pending.description;drafts['edit-sticker-caption']=pending.caption;drafts['edit-sticker-pack']=pending.packId||'mine'
+      drafts['edit-sticker-name']=pending.name?.trim()||item.filename?.replace(/\.[^.]+$/,'')||'새 스티커';drafts['edit-sticker-description']=pending.description;drafts['edit-sticker-caption']=pending.caption;drafts['edit-sticker-pack']=pending.packId||'mine'
       this.nativeUI.panels.stickers='edit';this.openPocket({app:'stickers'})
     };actions.append(use)}
-    if(this.personaPhotoDraft){const pending=this.personaPhotoDraft,use=button('Use in Lumistry message','lp-button');use.onclick=()=>{this.personaPhotoDraft=null;modal.dismiss();this.openPocket({app:'dating',conversationId:pending.conversationId});this.showPersonaPhoto(pending.conversationId,{...pending.draft,imageId:item.id,url:item.fullUrl||item.url})};actions.append(use)}
+    if(this.personaPhotoDraft){const pending=this.personaPhotoDraft,use=button('Lumistry 메시지에 사용','lp-button');use.onclick=()=>{this.personaPhotoDraft=null;modal.dismiss();this.openPocket({app:'dating',conversationId:pending.conversationId});this.showPersonaPhoto(pending.conversationId,{...pending.draft,imageId:item.id,url:item.fullUrl||item.url})};actions.append(use)}
     const chatPhoto=this.chatPhotoSelection
     if(chatPhoto && this.activeContext().chatId===chatPhoto.context.chatId && this.activeContext().characterId===chatPhoto.context.characterId){
-      const use=button('Send photo to conversation','lp-button');use.onclick=()=>{
+      const use=button('대화로 사진 보내기','lp-button');use.onclick=()=>{
         use.disabled=true
         const id=requestId('chat_photo')
-        this.chatPhotoRequests.set(id,payload=>{if(payload.type==='lumiphone:chat_photo_sent'){this.chatPhotoSelection=null;modal.dismiss();if(this.activeContext().chatId===chatPhoto.context.chatId && this.activeContext().characterId===chatPhoto.context.characterId){if(this.messageDrafts.get(chatPhoto.conversationId)===chatPhoto.caption)this.messageDrafts.delete(chatPhoto.conversationId);this.openPocket({app:'messages',conversationId:chatPhoto.conversationId})}}else{feedback.textContent=payload.error||'Photo stopped.';use.disabled=false}})
+        this.chatPhotoRequests.set(id,payload=>{if(payload.type==='lumiphone:chat_photo_sent'){this.chatPhotoSelection=null;modal.dismiss();if(this.activeContext().chatId===chatPhoto.context.chatId && this.activeContext().characterId===chatPhoto.context.characterId){if(this.messageDrafts.get(chatPhoto.conversationId)===chatPhoto.caption)this.messageDrafts.delete(chatPhoto.conversationId);this.openPocket({app:'messages',conversationId:chatPhoto.conversationId})}}else{feedback.textContent=payload.error||'사진이 중지됐어요.';use.disabled=false}})
         this.send('lumiphone:send_chat_photo',{...chatPhoto.context,requestId:id,conversationId:chatPhoto.conversationId,caption:chatPhoto.caption,imageId:item.id})
       };actions.append(use)
     }
@@ -3728,7 +3728,7 @@ class PocketController {
       const save=button('Set contact photo','lp-button lp-button-quiet');save.disabled=true
       contact.onchange=()=>{save.disabled=!contact.value}
       save.onclick=()=>this.runGalleryAction(save,'Saving…','lumiphone:set_contact_photo',{contactId:contact.value,imageId:item.id,imageUrl:item.fullUrl||item.url},{feedback:result,complete:()=>{sheet?.dismiss();modal.dismiss()}})
-      choices.append(disclosure('Contact photo',fieldBlock('Contact',contact),save))
+      choices.append(disclosure('Contact photo',fieldBlock('연락처',contact),save))
       sheet=showPocketSheet(useAs,'Use photo as',choices)
     }
     actions.append(useAs,attach,open)
@@ -3811,10 +3811,10 @@ class PocketController {
     const back = button('‹ Back', 'lp-nav-action')
     back.addEventListener('click', () => this.back())
     const studioConnected = this.swarmProfile?.source === 'swarm_studio' && this.swarmProfile.status === 'connected'
-    const profileLabel = studioConnected ? 'Swarm Studio profile' : 'Lumiverse image settings'
-    const title = el('div', 'lp-nav-title', this.cameraContactId ? 'Quick Generate' : 'Camera')
+    const profileLabel = studioConnected ? 'Swarm Studio 프로필' : 'Lumiverse 이미지 설정'
+    const title = el('div', 'lp-nav-title', this.cameraContactId ? '빠른 생성' : '카메라')
     title.appendChild(el('span', 'lp-nav-subtitle', subject ? `${subject.name} · Contact photo` : profileLabel))
-    const gallery = button('Gallery', 'lp-nav-action')
+    const gallery = button('갤러리', 'lp-nav-action')
     gallery.addEventListener('click', () => this.openApp('gallery'))
     nav.append(back, title, gallery)
     const controls = el('form', 'lp-content lp-camera-body')
@@ -3824,24 +3824,24 @@ class PocketController {
     if (this.cameraPreview) {
       const image = el('img')
       image.src = this.cameraPreview
-      image.alt = 'Camera preview'
+      image.alt = '카메라 미리보기'
       viewfinder.appendChild(image)
     } else {
       const placeholder = el('div', 'lp-camera-subject')
       const focus = el('div', 'lp-focus-frame')
       focus.append(el('div', 'lp-npc-camera-mark', '+'))
       const copy = el('div', 'lp-npc-camera-copy')
-      copy.append(el('strong', '', subject ? `Frame ${subject.name}` : 'Frame a moment'), el('p', '', 'Describe the photo, then tap the shutter.'))
+      copy.append(el('strong', '', subject ? `Frame ${subject.name}` : '순간을 담다'), el('p', '', '사진을 설명한 뒤 셔터를 누르세요.'))
       placeholder.append(focus, copy)
       viewfinder.appendChild(placeholder)
     }
     const prompt = el('textarea', 'lp-textarea')
-    prompt.placeholder = 'Describe the photo or moment…'
+    prompt.placeholder = '사진이나 순간을 설명하세요…'
     prompt.rows = 2
     prompt.maxLength = 12000
     prompt.value = this.cameraDraft.scene
     prompt.addEventListener('input', () => { this.cameraDraft.scene = prompt.value })
-    const floating = fieldBlock('Photo description', prompt)
+    const floating = fieldBlock('사진 설명', prompt)
     floating.classList.add('lp-camera-floating-brief')
     floating.hidden = this.cameraReady && !this.cameraBusy
     viewfinder.append(floating)
@@ -3852,10 +3852,10 @@ class PocketController {
     enhance.type = 'checkbox'
     enhance.checked = this.cameraDraft.enhance ?? this.preferences.sceneEnhancer
     enhance.addEventListener('change', () => { this.cameraDraft.enhance = enhance.checked })
-    enhanceLabel.append(enhance, el('span', 'lp-copy', 'Enhance scene description'))
+    enhanceLabel.append(enhance, el('span', 'lp-copy', '장면 설명 향상'))
     const source = el('div', 'lp-camera-profile-status')
-    source.append(el('strong', '', this.swarmProfile?.source === 'swarm_studio' ? `Swarm Studio · ${this.swarmProfile.status}` : 'Lumiverse image settings'))
-    source.append(el('small', '', subject ? `Portrait subject: ${subject.name}. ${studioConnected ? `Studio's generation recipe is used, but the active RP character identity is excluded; portrait identity stays ${subject.name}.` : 'Uses the portrait description below.'}` : studioConnected ? 'Uses the active Swarm Studio generation profile.' : 'Uses your active image profile.'))
+    source.append(el('strong', '', this.swarmProfile?.source === 'swarm_studio' ? `Swarm Studio · ${this.swarmProfile.status}` : 'Lumiverse 이미지 설정'))
+    source.append(el('small', '', subject ? `Portrait subject: ${subject.name}. ${studioConnected ? `Studio's generation recipe is used, but the active RP character identity is excluded; portrait identity stays ${subject.name}.` : '아래 초상 설명을 사용해요.'}` : studioConnected ? '활성 Swarm Studio 생성 프로필을 사용해요.' : '활성 이미지 프로필을 사용해요.'))
     optionRow.append(enhanceLabel, source)
     const makeChoice = (label: string, values: Array<[string, string]>, value: string, update: (value: string) => void) => {
       const select = el('select', 'lp-select')
@@ -3863,18 +3863,18 @@ class PocketController {
       select.addEventListener('change', () => update(select.value))
       return fieldBlock(label, select)
     }
-    const purpose = makeChoice('Subject', this.cameraContactId ? [[this.cameraOptions.purpose, subject?.name || 'Contact']] : [['scene', studioConnected ? 'Scene · active character' : 'Scene · character and persona'], ['character', this.state!.characterName], ['persona', this.state!.pocketPersona.displayName || 'Persona']], this.cameraOptions.purpose, value => { this.cameraOptions.purpose = value })
-    const aspect = makeChoice('Framing', [['', 'Profile default'], ['1:1', 'Square · avatar'], ['3:4', 'Portrait'], ['4:3', 'Landscape'], ['9:16', 'Tall'], ['16:9', 'Wide']], this.cameraOptions.aspect, value => { this.cameraOptions.aspect = value })
-    const connection = makeChoice('Image connection', [['', 'Profile default'], ...this.imageConnections.map(entry => [entry.id, entry.name] as [string, string])], this.cameraOptions.connectionId, value => { this.cameraOptions.connectionId = value })
+    const purpose = makeChoice('피사체', this.cameraContactId ? [[this.cameraOptions.purpose, subject?.name || '연락처']] : [['scene', studioConnected ? '장면 · 활성 캐릭터' : '장면 · 캐릭터와 페르소나'], ['character', this.state!.characterName], ['persona', this.state!.pocketPersona.displayName || '페르소나']], this.cameraOptions.purpose, value => { this.cameraOptions.purpose = value })
+    const aspect = makeChoice('프레이밍', [['', '프로필 기본'], ['1:1', '정사각 · 아바타'], ['3:4', '세로'], ['4:3', '가로'], ['9:16', '세로 긺'], ['16:9', '가로 넓음']], this.cameraOptions.aspect, value => { this.cameraOptions.aspect = value })
+    const connection = makeChoice('이미지 연결', [['', '프로필 기본'], ...this.imageConnections.map(entry => [entry.id, entry.name] as [string, string])], this.cameraOptions.connectionId, value => { this.cameraOptions.connectionId = value })
     const model = el('div', 'lp-model-combobox')
     const mountModel = () => {
       modelHandle?.destroy()
-      modelHandle = this.ctx.components.mountModelCombobox(model, { value: this.cameraOptions.model, connection: { kind: 'image', id: this.cameraOptions.connectionId || (!studioConnected ? this.preferences.manualVisualProfile.connectionId : '') || undefined }, placeholder: studioConnected ? 'Use Studio checkpoint' : 'Use native checkpoint', onChange: value => { this.cameraOptions.model = value } })
+      modelHandle = this.ctx.components.mountModelCombobox(model, { value: this.cameraOptions.model, connection: { kind: 'image', id: this.cameraOptions.connectionId || (!studioConnected ? this.preferences.manualVisualProfile.connectionId : '') || undefined }, placeholder: studioConnected ? 'Studio 체크포인트 사용' : '네이티브 체크포인트 사용', onChange: value => { this.cameraOptions.model = value } })
     }
     let modelHandle: ReturnType<typeof this.ctx.components.mountModelCombobox> | undefined
     this.viewCleanups.push(() => modelHandle?.destroy())
     connection.querySelector('select')?.addEventListener('change', () => { this.cameraOptions.model = ''; mountModel() })
-    const nativeSettings = button(studioConnected ? 'Lumiverse image settings (native mode)' : 'Lumiverse image settings', 'lp-button lp-button-quiet')
+    const nativeSettings = button(studioConnected ? 'Lumiverse image settings (native mode)' : 'Lumiverse 이미지 설정', 'lp-button lp-button-quiet')
     nativeSettings.addEventListener('click', () => { nativeSettings.closest('dialog')?.close(); this.close(); this.send('lumiphone:open_native_image_settings', {}) })
     const pipelineCopy = el('p', 'lp-copy', studioConnected ? 'Studio owns this request: connection, checkpoint, recipe, reference conditioning and LoRA stack come from the active Studio profile. Per-photo controls are explicit overrides; Pocket manual defaults and Lumiverse native LoRAs are not mixed in.' : 'Without saved or per-photo overrides, use Lumiverse presets, workflow and LoRA stack. Connection/checkpoint overrides use direct generation. Set saved defaults in Pocket Settings.')
     const shutterRow = el('div', 'lp-shutter-row')
@@ -3883,7 +3883,7 @@ class PocketController {
     shutter.type = 'submit'
     shutter.disabled = !this.cameraBusy && (!this.caps?.imageGen || Boolean(this.cameraContactId && !subject))
     shutter.dataset.busy = String(this.cameraBusy)
-    const album = button('Gallery', 'lp-nav-action')
+    const album = button('갤러리', 'lp-nav-action')
     album.addEventListener('click', () => this.openApp('gallery'))
     album.classList.add('lp-camera-album')
     album.setAttribute('aria-label', 'Open photo gallery')
@@ -4346,7 +4346,7 @@ class PocketController {
     const caption=el('textarea','lp-input'),prompt=el('textarea','lp-input');caption.rows=2;prompt.rows=2
     caption.value=this.messageDrafts.get(conversationId)||'';caption.maxLength=8000;caption.placeholder='Add a message with your photo';prompt.maxLength=4000;prompt.placeholder='What should the photo show?'
     const sources=el('div','lp-attachment-sources'),gallery=button('','lp-attachment-action'),upload=button('','lp-attachment-action')
-    gallery.append(art('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/>'),el('span','','Gallery'))
+    gallery.append(art('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/>'),el('span','','갤러리'))
     upload.append(art('<path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/>'),el('span','','Upload photo'));sources.append(gallery,upload)
     const preview=el('div','lp-attachment-preview'),image=el('img'),placeholder=el('div','lp-attachment-placeholder')
     image.alt='Generation preview';image.hidden=true;placeholder.append(art('<rect x="3" y="5" width="18" height="15" rx="3"/><path d="m8 5 1-2h6l1 2"/><circle cx="12" cy="12" r="4"/>'),el('span','','Your photo preview will appear here'));preview.append(placeholder,image)
@@ -4395,7 +4395,7 @@ class PocketController {
         if(current() && modal.root.isConnected)prepare({dataUrl,filename:file.name},false)
       }catch(error){feedback(error instanceof Error?error.message:'Could not upload this photo.')}finally{if(!activeRequest)upload.disabled=false}
     })()}
-    photos.append(sources,fieldBlock('Photo description',prompt),preview,meter,fieldBlock('Photo caption',caption),status,footer);content.append(photos);modal.root.append(content);photos.hidden=false;generate.focus()
+    photos.append(sources,fieldBlock('사진 설명',prompt),preview,meter,fieldBlock('Photo caption',caption),status,footer);content.append(photos);modal.root.append(content);photos.hidden=false;generate.focus()
     modal.onDismiss?.(()=>{if(activeRequest && !sending){this.chatPhotoRequests.delete(activeRequest);this.send('lumiphone:camera_cancel',{...context,requestId:activeRequest});activeRequest=''}})
   }
 
@@ -4551,7 +4551,7 @@ class PocketController {
       heading.append(index, el('h2', 'lp-setup-stage-title', title), badge); section.prepend(heading)
     }
     const authorship = el('section', 'lp-card lp-settings-section')
-    stage(authorship, '01', 'Who writes your character?', 'This chat')
+    stage(authorship, '01', 'Who writes your character?', '이 채팅')
     const mode = el('input'); mode.type = 'hidden'; mode.value = state.setup.authorship || 'roleplay'
     const modes = el('div', 'lp-setup-modes'); modes.setAttribute('role', 'radiogroup'); modes.setAttribute('aria-label', 'Character authorship')
     for (const [value, title, copy] of [['roleplay', 'Roleplay', 'You write your character. Pocket writes the people around them.'], ['impersonation', 'Impersonation', 'AI can write both sides, including your character’s phone messages.']] as const) {

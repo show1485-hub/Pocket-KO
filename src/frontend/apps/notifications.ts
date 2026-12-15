@@ -40,9 +40,9 @@ function notificationRow(host: NotificationsViewHost, notification: PhoneNotific
 export function renderNotificationsView(host: NotificationsViewHost): HTMLDivElement {
   const notifications = activeNotifications(host.notifications).sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
   const unread = notifications.filter((entry) => !entry.read).length
-  const { page, content } = host.page('Notification Center', unread ? `${unread} unread` : 'All caught up', { label: notifications.length ? 'Clear' : '', enabled: Boolean(notifications.length), callback: () => { if (window.confirm('Clear all notifications? Messages remain in their apps.')) host.send('lumiphone:notifications_clear', { mode: 'all' }) } })
+  const { page, content } = host.page('알림 센터', unread ? `${unread} unread` : '모두 확인함', { label: notifications.length ? '지우기' : '', enabled: Boolean(notifications.length), callback: () => { if (window.confirm('모든 알림을 지울까요? 메시지는 각 앱에 남아요.')) host.send('lumiphone:notifications_clear', { mode: 'all' }) } })
   if (notifications.some((entry) => entry.read)) {
-    const clearRead = button('Clear read', 'lp-button lp-button-quiet')
+    const clearRead = button('읽음 지우기', 'lp-button lp-button-quiet')
     clearRead.addEventListener('click', () => host.send('lumiphone:notifications_clear', { mode: 'read' }))
     content.appendChild(clearRead)
   }
@@ -50,13 +50,13 @@ export function renderNotificationsView(host: NotificationsViewHost): HTMLDivEle
   const earlier: PhoneNotification[] = []
   const now = new Date()
   for (const entry of notifications) (sameDay(new Date(entry.createdAt), now) ? today : earlier).push(entry)
-  for (const [label, entries] of [['Today', today], ['Earlier', earlier]] as const) {
+  for (const [label, entries] of [['오늘', today], ['이전', earlier]] as const) {
     if (!entries.length) continue
     const group = el('section', 'lp-notification-group')
     group.appendChild(el('div', 'lp-eyebrow', label))
     for (const entry of entries) group.appendChild(notificationRow(host, entry))
     content.appendChild(group)
   }
-  if (!notifications.length) content.appendChild(el('p', 'lp-notification-empty', 'No notifications. Messages, trackers, notes, and timeline data remain in their apps.'))
+  if (!notifications.length) content.appendChild(el('p', 'lp-notification-empty', '알림이 없어요. 메시지·트래커·노트·타임라인 데이터는 각 앱에 남아요.'))
   return page
 }
