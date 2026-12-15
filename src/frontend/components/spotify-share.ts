@@ -19,9 +19,9 @@ function recordSleeve(): HTMLDivElement {
 /** A song preview, with sharing controls; playback remains in Spotify. */
 export function spotifyPlayer(options: { snapshot?: SpotifyTrackSnapshot; loading: boolean; canRefresh?: boolean; error?: string; refresh(): void; share(): void }): HTMLElement {
   const root = el('section', 'lp-song-player')
-  root.setAttribute('aria-label', 'Spotify song preview')
+  root.setAttribute('aria-label', 'Spotify 곡 미리보기')
   const top = el('div', 'lp-song-player-top'), refresh = button('↻', 'lp-song-refresh')
-  refresh.setAttribute('aria-label', 'Refresh current song'); refresh.disabled = options.loading || options.canRefresh === false; refresh.onclick = options.refresh
+  refresh.setAttribute('aria-label', '현재 곡 새로고침'); refresh.disabled = options.loading || options.canRefresh === false; refresh.onclick = options.refresh
   top.append(el('span', 'lp-share-eyebrow', options.snapshot?.isPlaying ? 'NOW PLAYING' : 'ON YOUR SPOTIFY'), refresh)
   const art = el('div', 'lp-song-art')
   art.append(recordSleeve())
@@ -30,16 +30,16 @@ export function spotifyPlayer(options: { snapshot?: SpotifyTrackSnapshot; loadin
     image.onerror = () => image.remove(); art.append(image)
   }
   const details = el('div', 'lp-song-details')
-  details.append(el('h2', '', options.snapshot?.title || 'A little song for you'), el('p', '', options.snapshot?.artists || 'Some things sound better shared.'))
+  details.append(el('h2', '', options.snapshot?.title || 'A little song for you'), el('p', '', options.snapshot?.artists || '어떤 건 함께 들을 때 더 좋죠.'))
   if (options.snapshot?.album) details.append(el('span', 'lp-song-album', options.snapshot.album))
   const progress = el('div', 'lp-song-progress'); progress.setAttribute('aria-hidden', 'true'); progress.append(el('span'))
   const foot = el('div', 'lp-song-player-foot'), waves = el('span', 'lp-song-waves')
   waves.setAttribute('aria-hidden', 'true'); for (let i = 0; i < 5; i++) waves.append(el('i'))
-  foot.append(waves, el('span', '', 'Playback stays in Spotify'), el('span', 'lp-song-heart', '♡'))
+  foot.append(waves, el('span', '', '재생은 Spotify에서'), el('span', 'lp-song-heart', '♡'))
   foot.lastElementChild!.setAttribute('aria-hidden', 'true')
   const status = el('p', 'lp-song-status'); status.setAttribute('role', 'status')
-  status.textContent = options.loading ? 'Finding your current song…' : options.error || ''
-  const share = button('Share this song ↗', 'lp-button lp-button-primary lp-song-share'); share.setAttribute('aria-label', 'Share this song')
+  status.textContent = options.loading ? '현재 재생 곡 찾는 중…' : options.error || ''
+  const share = button('이 곡 공유 ↗', 'lp-button lp-button-primary lp-song-share'); share.setAttribute('aria-label', '이 곡 공유')
   share.disabled = !options.snapshot || options.loading; share.onclick = options.share
   root.append(top, art, details, progress, foot, status, share)
   return root
@@ -67,15 +67,15 @@ export function spotifyShareSheet(options: {
 }): HTMLDivElement {
   const { preview } = options
   const content = el('div', 'lp-stack lp-spotify-sheet')
-  content.append(el('p', 'lp-share-intro', 'This one made me think of you.'))
+  content.append(el('p', 'lp-share-intro', '이거 듣다가 네 생각났어.'))
   const head: SpotifyShareAttachment = { version: 1, title: preview.snapshot.title, artists: preview.snapshot.artists, album: preview.snapshot.album, albumArtUrl: preview.snapshot.albumArtUrl, mode: 'card' }
   content.append(renderSpotifyShareCard(head))
 
   const mode = el('select', 'lp-select')
-  const choices: Array<[string, string]> = [['card', 'Song only']]
-  if (preview.snapshot.hasLyrics && preview.lines.length) choices.push(['excerpt', 'Selected lyric lines'], ['full', 'Full lyrics'])
+  const choices: Array<[string, string]> = [['card', '곡만']]
+  if (preview.snapshot.hasLyrics && preview.lines.length) choices.push(['excerpt', '선택한 가사 구절'], ['full', '전체 가사'])
   for (const [value, label] of choices) { const option = el('option', '', label); option.value = value; mode.append(option) }
-  const lyrics = el('fieldset', 'lp-spotify-line-list'), legend = el('legend', '', 'Pick your favourite lines'), lyricRows = el('div', 'lp-spotify-line-scroll')
+  const lyrics = el('fieldset', 'lp-spotify-line-list'), legend = el('legend', '', '좋아하는 구절 고르기'), lyricRows = el('div', 'lp-spotify-line-scroll')
   lyrics.append(legend, el('p', 'lp-copy', `Choose up to ${SPOTIFY_SHARE_MAX_SELECTED_LINES} lines. Only selected lines will be shared.`), lyricRows)
   const fullLyrics = el('pre', 'lp-spotify-lyrics', preview.snapshot.lyrics)
   const checks: HTMLInputElement[] = []
@@ -86,9 +86,9 @@ export function spotifyShareSheet(options: {
     number.setAttribute('aria-hidden', 'true')
     row.append(check, number, el('span', 'lp-spotify-line-text', visible)); checks.push(check); lyricRows.append(row)
   })
-  const note = el('textarea', 'lp-textarea'); note.rows = 2; note.maxLength = SPOTIFY_SHARE_MAX_NOTE; note.placeholder = 'Add a note (optional)'
+  const note = el('textarea', 'lp-textarea'); note.rows = 2; note.maxLength = SPOTIFY_SHARE_MAX_NOTE; note.placeholder = '노트 추가 (선택)'
   const status = el('p', 'lp-copy'); status.setAttribute('role', 'status')
-  const send = button('Share song', 'lp-button lp-button-primary')
+  const send = button('곡 공유', 'lp-button lp-button-primary')
 
   const draft = (): SpotifyShareAttachment => {
     const currentMode = mode.value as SpotifyShareAttachment['mode']
@@ -102,14 +102,14 @@ export function spotifyShareSheet(options: {
     fullLyrics.hidden = !full
     const selected = checks.filter((check) => check.checked).length
     for (const check of checks) check.disabled = !excerpt || !check.checked && selected >= SPOTIFY_SHARE_MAX_SELECTED_LINES
-    status.textContent = excerpt ? `${selected}/${SPOTIFY_SHARE_MAX_SELECTED_LINES} lines selected` : full ? 'The complete available lyrics will be included.' : 'Only the song details will be included.'
+    status.textContent = excerpt ? `${selected}/${SPOTIFY_SHARE_MAX_SELECTED_LINES} lines selected` : full ? '사용 가능한 전체 가사가 포함돼요.' : '곡 정보만 포함돼요.'
     try {
       const text = spotifyShareText(draft())
       send.disabled = (excerpt && !selected) || selected > SPOTIFY_SHARE_MAX_SELECTED_LINES || text.length > SPOTIFY_SHARE_MAX_MESSAGE
-      if (text.length > SPOTIFY_SHARE_MAX_MESSAGE) status.textContent = 'This share is too long. Choose selected lyric lines instead.'
+      if (text.length > SPOTIFY_SHARE_MAX_MESSAGE) status.textContent = '공유 내용이 너무 길어요. 대신 선택한 가사 구절만 고르세요.'
     } catch (error) {
       send.disabled = true
-      if (!(excerpt && !selected)) status.textContent = error instanceof Error ? error.message : 'This share is not ready.'
+      if (!(excerpt && !selected)) status.textContent = error instanceof Error ? error.message : '이 공유는 아직 준비 안 됐어요.'
     }
   }
   for (const check of checks) check.addEventListener('change', () => {
@@ -125,7 +125,7 @@ export function spotifyShareSheet(options: {
     options.dismiss()
   })
   const footer = el('div', 'lp-share-send'); footer.append(status, send)
-  content.append(fieldBlock('Include', mode), lyrics, fullLyrics, fieldBlock('Your note', note), footer)
+  content.append(fieldBlock('포함', mode), lyrics, fullLyrics, fieldBlock('내 노트', note), footer)
   update()
   return content
 }

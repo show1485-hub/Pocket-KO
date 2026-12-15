@@ -48,16 +48,16 @@ function frameArtifact(artifact: HTMLElement, activity: PocketActivity, options:
 }
 
 const ICONS: Record<PocketActivity['kind'], string> = {
-  message: 'Pocket', 'tracker-change': 'Tracker', timeline: 'Timeline', note: 'Journal',
-  contact: 'Contact', image: 'Photo', weather: 'Weather', system: 'Pocket', call: 'Call',
+  message: 'Pocket', 'tracker-change': 'Tracker', timeline: 'Timeline', note: '저널',
+  contact: '연락처', image: '사진', weather: '날씨', system: 'Pocket', call: '통화',
 }
 
 function presentationLabel(activity: PocketActivity): string {
   switch (activity.presentation?.kind) {
     case 'sent': return 'Sent'
-    case 'received': return 'Received'
-    case 'observed': return 'Observed'
-    case 'referenced': return 'Referenced'
+    case 'received': return '수신됨'
+    case 'observed': return '관찰됨'
+    case 'referenced': return '참조됨'
     case 'batch': return 'Chat'
     default: return ICONS[activity.kind]
   }
@@ -83,7 +83,7 @@ function recipientLine(activity: PocketActivity): string {
 
 function observedDeviceLine(activity: PocketActivity): string {
   const recipient = recipientLine(activity)
-  return recipient ? `${recipient}'s phone` : 'Another phone'
+  return recipient ? `${recipient}'s phone` : '다른 전화'
 }
 
 function resolveClockText(activity: PocketActivity, options: ActivityRenderOptions): string {
@@ -147,7 +147,7 @@ function buildBatchArtifact(
 
   const visible = presentation.batchMessages
   const hasVoice = visible.some((item) => item.format === 'voice')
-  const titleText = presentation.conversationTitle || activity.title || 'Group chat'
+  const titleText = presentation.conversationTitle || activity.title || '그룹 채팅'
   const openAria = `Open ${titleText} in Pocket`
 
   const primary = hasVoice ? el('div', 'pocket-inline-artifact pocket-inline-chat-transcript') : el('button', 'pocket-inline-artifact pocket-inline-chat-transcript')
@@ -234,7 +234,7 @@ function buildBatchArtifact(
     more.addEventListener('click', () => {
       const expanded = more.getAttribute('aria-expanded') !== 'true'
       more.setAttribute('aria-expanded', String(expanded))
-      more.textContent = expanded ? 'Show fewer messages' : collapsed
+      more.textContent = expanded ? '메시지 적게 보기' : collapsed
       for (const [index, row] of [...transcript.children].entries()) {
         ;(row as HTMLElement).hidden = !expanded && index >= 3
       }
@@ -273,15 +273,15 @@ function buildMessageArtifact(
 
     const head = el('span', 'pk-standby-head')
     const headLeft = el('span', 'pk-standby-app')
-    headLeft.append(appTile('phone'), el('span', '', isObserved ? `${ownerLine} · Phone` : 'Phone Audio'))
+    headLeft.append(appTile('phone'), el('span', '', isObserved ? `${ownerLine} · Phone` : '전화 오디오'))
 
     const headRight = el('span', 'pk-call-chip')
     if (call.status === 'connected') {
       headRight.classList.add('is-live')
-      headRight.textContent = clockTime || 'Live'
+      headRight.textContent = clockTime || '라이브'
     } else if (call.status === 'missed') {
       headRight.classList.add('is-missed')
-      headRight.append(pocketIcon('missed'), el('span', '', 'Missed'))
+      headRight.append(pocketIcon('missed'), el('span', '', '부재중'))
     } else {
       headRight.textContent = durationText || 'Ended'
     }
@@ -300,20 +300,20 @@ function buildMessageArtifact(
     const foot = el('span', 'pk-standby-foot')
     const footChips = el('span', 'pk-standby-chips')
     if (call.status === 'connected') {
-      const liveChip = el('span', 'pk-call-chip is-live', 'Live audio')
+      const liveChip = el('span', 'pk-call-chip is-live', '라이브 오디오')
       footChips.append(liveChip)
     } else if (call.status === 'missed') {
-      footChips.append(el('span', 'pk-call-chip', isObserved ? ownerLine : isSent ? 'Outgoing' : 'Incoming'))
+      footChips.append(el('span', 'pk-call-chip', isObserved ? ownerLine : isSent ? '발신' : '수신'))
     } else {
-      footChips.append(el('span', 'pk-call-chip', call.speakerphone ? 'Speaker' : 'Handset'))
+      footChips.append(el('span', 'pk-call-chip', call.speakerphone ? '스피커' : '수화기'))
     }
 
     const footDock = el('span', 'pk-call-hud-dock')
     if (call.status === 'connected') {
       const speakerPill = el('span', `pk-call-btn is-pill${call.speakerphone ? ' is-active' : ''}`)
-      speakerPill.append(pocketIcon('speaker'), el('span', '', 'Speaker'))
+      speakerPill.append(pocketIcon('speaker'), el('span', '', '스피커'))
       const mutePill = el('span', 'pk-call-btn is-pill')
-      mutePill.append(pocketIcon('mute'), el('span', '', 'Mute'))
+      mutePill.append(pocketIcon('mute'), el('span', '', '음소거'))
       const endCircle = el('span', 'pk-call-btn is-circle is-danger')
       endCircle.append(pocketIcon('phoneEnd'))
       footDock.append(speakerPill, mutePill, endCircle)
@@ -321,7 +321,7 @@ function buildMessageArtifact(
       const msgPill = el('span', 'pk-call-btn is-pill')
       msgPill.append(pocketIcon('chatOutline'), el('span', '', 'Message'))
       const backPill = el('span', `pk-call-btn is-pill${call.status === 'missed' ? ' is-answer' : ''}`)
-      backPill.append(pocketIcon('phone'), el('span', '', call.status === 'missed' ? 'Call back' : 'Call again'))
+      backPill.append(pocketIcon('phone'), el('span', '', call.status === 'missed' ? '회신 통화' : '다시 통화'))
       footDock.append(msgPill, backPill)
     }
 
@@ -349,7 +349,7 @@ function buildMessageArtifact(
       primary.addEventListener('click', () => openRoute(activity.route))
     } else {
       primary.setAttribute('role', 'region')
-      primary.setAttribute('aria-label', recipientName || 'Sent message')
+      primary.setAttribute('aria-label', recipientName || '보낸 메시지')
     }
 
     primary.append(sceneNav({
@@ -379,7 +379,7 @@ function buildMessageArtifact(
     }
     col.append(bubble)
     row.append(col)
-    canvas.append(row, el('span', 'pk-delivery-receipt', clockTime ? `Delivered · ${clockTime}` : 'Delivered'))
+    canvas.append(row, el('span', 'pk-delivery-receipt', clockTime ? `전달됨 · ${clockTime}` : '전달됨'))
     primary.append(canvas)
 
     const screen = el('div', 'pk-screen')
@@ -401,7 +401,7 @@ function buildMessageArtifact(
     const deviceBar = el('div', 'pk-lock-device-bar')
     const ownerPill = el('span', 'pk-lock-owner-pill')
     ownerPill.append(pocketIcon('lock'), el('span', '', observedDeviceLine(activity)))
-    deviceBar.append(ownerPill, el('span', 'pk-lock-clock-mini', clockTime || 'Locked'))
+    deviceBar.append(ownerPill, el('span', 'pk-lock-clock-mini', clockTime || '잠김'))
     lockBody.append(deviceBar)
   }
 
@@ -508,7 +508,7 @@ function buildActivityStack(
       const details = document.createElement('details')
       details.className = 'pocket-receipt-details'
       const toggle = document.createElement('summary')
-      toggle.textContent = 'Provenance'
+      toggle.textContent = '출처'
       const summary = document.createElement('span')
       summary.textContent = detail
       details.append(toggle, summary)

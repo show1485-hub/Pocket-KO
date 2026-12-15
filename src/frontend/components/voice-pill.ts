@@ -76,14 +76,14 @@ export function buildVoicePill(options: {
 
   const setTranscriptOpen = (open: boolean) => {
     transcriptToggle.setAttribute('aria-expanded', String(open))
-    toggleLabel.textContent = open ? 'Hide transcript' : 'Transcript'
+    toggleLabel.textContent = open ? '스크립트 숨기기' : '스크립트'
     transcriptEl.hidden = !open
   }
 
   const setPlaying = (playing: boolean) => {
     root.classList.toggle('is-playing', playing)
     playButton.setAttribute('aria-pressed', String(playing))
-    playButton.setAttribute('aria-label', `${playing ? 'Stop' : 'Play'} voice message from ${senderName}`)
+    playButton.setAttribute('aria-label', `${playing ? '중지' : '재생'} voice message from ${senderName}`)
     playButton.replaceChildren(pocketIcon(playing ? 'pause' : 'play'))
   }
 

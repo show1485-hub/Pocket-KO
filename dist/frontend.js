@@ -28688,7 +28688,7 @@ function attachmentMenu(anchor, items, dismissed = () => {}) {
   const host = anchor.closest(".lp-compose-stack") || anchor.parentElement, menu = el("div", "lp-attach-menu"), id = "attach-" + uuid();
   menu.id = id;
   menu.setAttribute("role", "menu");
-  menu.setAttribute("aria-label", "Attach to conversation");
+  menu.setAttribute("aria-label", "대화에 첨부");
   anchor.setAttribute("aria-expanded", "true");
   anchor.setAttribute("aria-controls", id);
   anchor.setAttribute("aria-haspopup", "menu");
@@ -31669,9 +31669,9 @@ function recordSleeve() {
 }
 function spotifyPlayer(options) {
   const root = el("section", "lp-song-player");
-  root.setAttribute("aria-label", "Spotify song preview");
+  root.setAttribute("aria-label", "Spotify 곡 미리보기");
   const top = el("div", "lp-song-player-top"), refresh = button("↻", "lp-song-refresh");
-  refresh.setAttribute("aria-label", "Refresh current song");
+  refresh.setAttribute("aria-label", "현재 곡 새로고침");
   refresh.disabled = options.loading || options.canRefresh === false;
   refresh.onclick = options.refresh;
   top.append(el("span", "lp-share-eyebrow", options.snapshot?.isPlaying ? "NOW PLAYING" : "ON YOUR SPOTIFY"), refresh);
@@ -31685,7 +31685,7 @@ function spotifyPlayer(options) {
     art.append(image);
   }
   const details = el("div", "lp-song-details");
-  details.append(el("h2", "", options.snapshot?.title || "A little song for you"), el("p", "", options.snapshot?.artists || "Some things sound better shared."));
+  details.append(el("h2", "", options.snapshot?.title || "A little song for you"), el("p", "", options.snapshot?.artists || "어떤 건 함께 들을 때 더 좋죠."));
   if (options.snapshot?.album)
     details.append(el("span", "lp-song-album", options.snapshot.album));
   const progress = el("div", "lp-song-progress");
@@ -31695,13 +31695,13 @@ function spotifyPlayer(options) {
   waves.setAttribute("aria-hidden", "true");
   for (let i = 0;i < 5; i++)
     waves.append(el("i"));
-  foot.append(waves, el("span", "", "Playback stays in Spotify"), el("span", "lp-song-heart", "♡"));
+  foot.append(waves, el("span", "", "재생은 Spotify에서"), el("span", "lp-song-heart", "♡"));
   foot.lastElementChild.setAttribute("aria-hidden", "true");
   const status = el("p", "lp-song-status");
   status.setAttribute("role", "status");
-  status.textContent = options.loading ? "Finding your current song…" : options.error || "";
-  const share = button("Share this song ↗", "lp-button lp-button-primary lp-song-share");
-  share.setAttribute("aria-label", "Share this song");
+  status.textContent = options.loading ? "현재 재생 곡 찾는 중…" : options.error || "";
+  const share = button("이 곡 공유 ↗", "lp-button lp-button-primary lp-song-share");
+  share.setAttribute("aria-label", "이 곡 공유");
   share.disabled = !options.snapshot || options.loading;
   share.onclick = options.share;
   root.append(top, art, details, progress, foot, status, share);
@@ -31733,19 +31733,19 @@ function renderSpotifyShareCard(share) {
 function spotifyShareSheet(options) {
   const { preview } = options;
   const content = el("div", "lp-stack lp-spotify-sheet");
-  content.append(el("p", "lp-share-intro", "This one made me think of you."));
+  content.append(el("p", "lp-share-intro", "이거 듣다가 네 생각났어."));
   const head = { version: 1, title: preview.snapshot.title, artists: preview.snapshot.artists, album: preview.snapshot.album, albumArtUrl: preview.snapshot.albumArtUrl, mode: "card" };
   content.append(renderSpotifyShareCard(head));
   const mode = el("select", "lp-select");
-  const choices = [["card", "Song only"]];
+  const choices = [["card", "곡만"]];
   if (preview.snapshot.hasLyrics && preview.lines.length)
-    choices.push(["excerpt", "Selected lyric lines"], ["full", "Full lyrics"]);
+    choices.push(["excerpt", "선택한 가사 구절"], ["full", "전체 가사"]);
   for (const [value, label] of choices) {
     const option = el("option", "", label);
     option.value = value;
     mode.append(option);
   }
-  const lyrics = el("fieldset", "lp-spotify-line-list"), legend = el("legend", "", "Pick your favourite lines"), lyricRows = el("div", "lp-spotify-line-scroll");
+  const lyrics = el("fieldset", "lp-spotify-line-list"), legend = el("legend", "", "좋아하는 구절 고르기"), lyricRows = el("div", "lp-spotify-line-scroll");
   lyrics.append(legend, el("p", "lp-copy", `Choose up to ${SPOTIFY_SHARE_MAX_SELECTED_LINES} lines. Only selected lines will be shared.`), lyricRows);
   const fullLyrics = el("pre", "lp-spotify-lyrics", preview.snapshot.lyrics);
   const checks = [];
@@ -31763,10 +31763,10 @@ function spotifyShareSheet(options) {
   const note = el("textarea", "lp-textarea");
   note.rows = 2;
   note.maxLength = SPOTIFY_SHARE_MAX_NOTE;
-  note.placeholder = "Add a note (optional)";
+  note.placeholder = "노트 추가 (선택)";
   const status = el("p", "lp-copy");
   status.setAttribute("role", "status");
-  const send = button("Share song", "lp-button lp-button-primary");
+  const send = button("곡 공유", "lp-button lp-button-primary");
   const draft = () => {
     const currentMode = mode.value;
     const selected = checks.filter((check) => check.checked).map((check) => Number(check.value));
@@ -31781,16 +31781,16 @@ function spotifyShareSheet(options) {
     const selected = checks.filter((check) => check.checked).length;
     for (const check of checks)
       check.disabled = !excerpt || !check.checked && selected >= SPOTIFY_SHARE_MAX_SELECTED_LINES;
-    status.textContent = excerpt ? `${selected}/${SPOTIFY_SHARE_MAX_SELECTED_LINES} lines selected` : full ? "The complete available lyrics will be included." : "Only the song details will be included.";
+    status.textContent = excerpt ? `${selected}/${SPOTIFY_SHARE_MAX_SELECTED_LINES} lines selected` : full ? "사용 가능한 전체 가사가 포함돼요." : "곡 정보만 포함돼요.";
     try {
       const text = spotifyShareText(draft());
       send.disabled = excerpt && !selected || selected > SPOTIFY_SHARE_MAX_SELECTED_LINES || text.length > SPOTIFY_SHARE_MAX_MESSAGE;
       if (text.length > SPOTIFY_SHARE_MAX_MESSAGE)
-        status.textContent = "This share is too long. Choose selected lyric lines instead.";
+        status.textContent = "공유 내용이 너무 길어요. 대신 선택한 가사 구절만 고르세요.";
     } catch (error) {
       send.disabled = true;
       if (!(excerpt && !selected))
-        status.textContent = error instanceof Error ? error.message : "This share is not ready.";
+        status.textContent = error instanceof Error ? error.message : "이 공유는 아직 준비 안 됐어요.";
     }
   };
   for (const check of checks)
@@ -31811,7 +31811,7 @@ function spotifyShareSheet(options) {
   });
   const footer = el("div", "lp-share-send");
   footer.append(status, send);
-  content.append(fieldBlock("Include", mode), lyrics, fullLyrics, fieldBlock("Your note", note), footer);
+  content.append(fieldBlock("포함", mode), lyrics, fullLyrics, fieldBlock("내 노트", note), footer);
   update();
   return content;
 }
@@ -31884,7 +31884,7 @@ function createPocketCapture(state, request) {
 function pocketShareSheet(state, send, selectedTarget = "", draft = { sourceId: "", target: "", ids: [], caption: "" }, attach) {
   const root = el("div", "lp-pocket-share"), sources = pocketShareSources(state), source = el("select", "lp-select"), target = el("select", "lp-select");
   const hero = el("div", "lp-clippings-hero"), intro = el("div"), art = el("div", "lp-clippings-art");
-  intro.append(el("span", "lp-share-eyebrow", "POCKET CLIPPINGS"), el("h2", "", "Too good to keep to yourself."), el("p", "", "Collect a few little moments. Send them as one card."));
+  intro.append(el("span", "lp-share-eyebrow", "POCKET CLIPPINGS"), el("h2", "", "혼자 보기 아까워요."), el("p", "", "작은 순간들을 모아 하나의 카드로 보내세요."));
   art.setAttribute("aria-hidden", "true");
   art.append(el("span", "lp-clipping-back", "♡"), el("span", "lp-clipping-front", `hey,
 look at this ↗`));
@@ -31892,15 +31892,15 @@ look at this ↗`));
   root.append(hero);
   for (const s of sources)
     source.append(new Option(s.title, s.id));
-  target.append(new Option("Choose a conversation", ""));
+  target.append(new Option("대화 선택", ""));
   for (const c of state.conversations)
     if (!c.archived && conversationVisibleOnDevice(state, c, state.pocketPersonaActorId))
       target.append(new Option(`${c.channel === "dating" ? "Lumistry · " : ""}${c.title}`, c.id));
   target.value = selectedTarget || draft.target;
   if (sources.some((s) => s.id === draft.sourceId))
     source.value = draft.sourceId;
-  const choices = el("fieldset", "lp-pocket-share-choices"), legend = el("legend", "", "Choose up to six items"), list = el("div", "lp-clipping-list"), preview = el("div", "lp-pocket-share-preview"), caption = el("textarea", "lp-textarea"), status = el("p", "lp-copy"), submit = button("Send selected excerpt", "lp-button lp-button-primary");
-  const reference = button("Attach to next RP turn", "lp-button lp-button-primary");
+  const choices = el("fieldset", "lp-pocket-share-choices"), legend = el("legend", "", "최대 6개까지 선택"), list = el("div", "lp-clipping-list"), preview = el("div", "lp-pocket-share-preview"), caption = el("textarea", "lp-textarea"), status = el("p", "lp-copy"), submit = button("선택한 발췌 보내기", "lp-button lp-button-primary");
+  const reference = button("다음 RP 턴에 첨부", "lp-button lp-button-primary");
   reference.hidden = !attach;
   reference.onclick = () => {
     if (reference.disabled)
@@ -31908,7 +31908,7 @@ look at this ↗`));
     reference.disabled = true;
     attach?.({ sourceId: source.value, ids: [...selected], caption: caption.value });
   };
-  const count = el("span", "lp-selection-count"), clear = button("Clear", "lp-share-clear"), toolbar = el("div", "lp-clipping-toolbar");
+  const count = el("span", "lp-selection-count"), clear = button("지우기", "lp-share-clear"), toolbar = el("div", "lp-clipping-toolbar");
   toolbar.append(count, clear);
   choices.append(legend, toolbar, list);
   caption.rows = 2;
@@ -31932,7 +31932,7 @@ look at this ↗`));
     status.textContent = "";
     if (!selected.size) {
       const empty = el("div", "lp-clipping-empty");
-      empty.append(el("span", "", "✂"), el("strong", "", "Your little collection starts here"), el("p", "", "Pick a few messages, notes or moments above."));
+      empty.append(el("span", "", "✂"), el("strong", "", "당신의 작은 컬렉션이 여기서 시작돼요"), el("p", "", "위에서 메시지·노트·순간을 몇 개 고르세요."));
       preview.append(empty);
       return;
     }
@@ -31941,7 +31941,7 @@ look at this ↗`));
       submit.disabled = !target.value;
       reference.disabled = false;
     } catch (error) {
-      status.textContent = error instanceof Error ? error.message : "Could not preview the selection.";
+      status.textContent = error instanceof Error ? error.message : "선택 항목을 미리볼 수 없어요.";
     }
   };
   const populate = () => {
@@ -31963,7 +31963,7 @@ look at this ↗`));
       list.append(label);
     }
     if (!list.childElementCount)
-      list.append(el("p", "lp-copy", "Nothing to clip here yet. Try another source."));
+      list.append(el("p", "lp-copy", "여기 아직 가져올 게 없어요. 다른 소스를 시도하세요."));
     update();
   };
   clear.onclick = () => {
@@ -31983,13 +31983,13 @@ look at this ↗`));
     send(target.value, { sourceId: source.value, ids: [...selected], caption: caption.value });
   };
   const pickers = el("div", "lp-clipping-pickers");
-  pickers.append(fieldBlock("Source app or conversation", source), fieldBlock("Send to", target));
+  pickers.append(fieldBlock("소스 앱 또는 대화", source), fieldBlock("보낼 대상", target));
   const footer = el("div", "lp-share-send");
   footer.append(status, reference, submit, el("p", "lp-share-disclaimer", "A readable excerpt card, rather than a screen image."));
-  root.append(pickers, choices, fieldBlock("Caption", caption), preview, footer);
+  root.append(pickers, choices, fieldBlock("캡션", caption), preview, footer);
   populate();
   if (!sources.length) {
-    status.textContent = "Create a note, message, post, or event before sharing.";
+    status.textContent = "공유하기 전에 노트·메시지·게시물·이벤트를 만드세요.";
     source.disabled = true;
   }
   return root;
@@ -32098,7 +32098,7 @@ var GALLERY_PAGE_SIZE = 48;
 async function listTtsConnections(signal) {
   const response = await fetch("/api/v1/tts-connections?limit=100", { credentials: "same-origin", signal });
   if (!response.ok)
-    throw new Error("Could not load Lumiverse TTS connections.");
+    throw new Error("Lumiverse TTS 연결을 불러올 수 없어요.");
   const payload = await response.json();
   return (Array.isArray(payload.data) ? payload.data : []).flatMap((item) => {
     if (!item || typeof item !== "object")
@@ -32115,10 +32115,10 @@ async function listTtsConnections(signal) {
 async function listTtsChoices(connectionId, kind, signal) {
   const response = await fetch(`/api/v1/tts-connections/${encodeURIComponent(connectionId)}/${kind}`, { credentials: "same-origin", signal });
   if (!response.ok)
-    throw new Error("Could not load TTS choices.");
+    throw new Error("TTS 선택지를 불러올 수 없어요.");
   const payload = await response.json();
   if (payload.error)
-    throw new Error("Could not load TTS choices.");
+    throw new Error("TTS 선택지를 불러올 수 없어요.");
   return (Array.isArray(payload[kind]) ? payload[kind] : []).flatMap((item) => {
     if (!item || typeof item !== "object")
       return [];
@@ -32141,7 +32141,7 @@ async function synthesizeVoiceMessage(connectionId, text, signal, options) {
     throw new Error("The selected TTS connection could not generate audio. Check it in Lumiverse Connections.");
   const blob = await response.blob();
   if (!blob.size || !/^audio\//i.test(blob.type))
-    throw new Error("The TTS connection did not return playable audio.");
+    throw new Error("TTS 연결이 재생 가능한 오디오를 반환하지 않았어요.");
   return blob;
 }
 
@@ -32283,13 +32283,13 @@ function buildVoicePill(options) {
   transcriptEl.append(transcriptText);
   const setTranscriptOpen = (open) => {
     transcriptToggle.setAttribute("aria-expanded", String(open));
-    toggleLabel.textContent = open ? "Hide transcript" : "Transcript";
+    toggleLabel.textContent = open ? "스크립트 숨기기" : "스크립트";
     transcriptEl.hidden = !open;
   };
   const setPlaying = (playing) => {
     root.classList.toggle("is-playing", playing);
     playButton.setAttribute("aria-pressed", String(playing));
-    playButton.setAttribute("aria-label", `${playing ? "Stop" : "Play"} voice message from ${senderName}`);
+    playButton.setAttribute("aria-label", `${playing ? "중지" : "재생"} voice message from ${senderName}`);
     playButton.replaceChildren(pocketIcon(playing ? "pause" : "play"));
   };
   setTranscriptOpen(Boolean(options.expanded));
@@ -32347,7 +32347,7 @@ class VoiceMessagePlayer {
     const supported = typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
     button.disabled = !enabled || !supported && !connectionId;
     if (button.disabled) {
-      status.textContent = enabled ? "Speech playback unavailable in this browser." : "Voice playback is disabled in Settings.";
+      status.textContent = enabled ? "이 브라우저에서는 음성 재생을 쓸 수 없어요." : "설정에서 음성 재생이 꺼져 있어요.";
       setTranscriptOpen(true);
     }
     button.addEventListener("click", (event) => {
@@ -32360,7 +32360,7 @@ class VoiceMessagePlayer {
         const active = { button, setPlaying, status, abort: new AbortController };
         this.active = active;
         setPlaying(true);
-        status.textContent = "Preparing voice message…";
+        status.textContent = "음성 메시지 준비 중…";
         active.timer = setTimeout(() => {
           if (this.active !== active)
             return;
@@ -32382,7 +32382,7 @@ class VoiceMessagePlayer {
             if (this.active !== active)
               return;
             this.stop();
-            status.textContent = "Could not play the generated audio. The transcript is available below.";
+            status.textContent = "생성된 오디오를 재생할 수 없어요. 아래에 스크립트가 있어요.";
             setTranscriptOpen(true);
           };
           await active.audio.play();
@@ -32421,14 +32421,14 @@ class VoiceMessagePlayer {
       utterance.onend = finish;
       utterance.onerror = () => {
         finish();
-        status.textContent = "Could not play this voice message. The transcript is available below.";
+        status.textContent = "이 음성 메시지를 재생할 수 없어요. 아래에 스크립트가 있어요.";
         setTranscriptOpen(true);
       };
       try {
         window.speechSynthesis.speak(utterance);
       } catch {
         finish();
-        status.textContent = "Speech playback failed. Try again.";
+        status.textContent = "음성 재생 실패. 다시 시도하세요.";
         setTranscriptOpen(true);
       }
     });
@@ -32848,7 +32848,7 @@ function promptPlacementControls(value, change) {
   }
   role.value = value.role;
   const position = el("select", "lp-select");
-  for (const [key, label] of [["prompt_end", "After prompt (Pocket default)"], ["pre_history", "Before chat history"], ["post_history", "After chat history"], ["in_history", "At depth"]]) {
+  for (const [key, label] of [["prompt_end", "프롬프트 이후 (Pocket 기본값)"], ["pre_history", "채팅 기록 이전"], ["post_history", "채팅 기록 이후"], ["in_history", "지정 깊이"]]) {
     const option = el("option", "", label);
     option.value = key;
     position.append(option);
@@ -32860,7 +32860,7 @@ function promptPlacementControls(value, change) {
   depth.max = "10000";
   depth.step = "1";
   depth.value = String(value.depth);
-  const depthField = fieldBlock("Injection depth", depth, "0 is immediately after the latest chat turn; 1 is before it. Counts real chat turns, excluding preset and injected blocks. Depth beyond available history goes before the oldest turn.");
+  const depthField = fieldBlock("주입 깊이", depth, "0 is immediately after the latest chat turn; 1 is before it. Counts real chat turns, excluding preset and injected blocks. Depth beyond available history goes before the oldest turn.");
   const sync = () => {
     depthField.hidden = position.value !== "in_history";
   };
@@ -32872,7 +32872,7 @@ function promptPlacementControls(value, change) {
   };
   role.onchange = position.onchange = depth.onchange = update;
   depth.oninput = () => change(normalizePromptPlacement({ role: role.value, position: position.value, depth: depth.value }));
-  root.append(fieldBlock("Message role", role), fieldBlock("Injection position", position, "History placement uses Lumiverse’s tagged chat turns. After prompt preserves Pocket’s original placement after all preset content."), depthField);
+  root.append(fieldBlock("메시지 역할", role), fieldBlock("주입 위치", position, "History placement uses Lumiverse’s tagged chat turns. After prompt preserves Pocket’s original placement after all preset content."), depthField);
   sync();
   return root;
 }
@@ -32880,14 +32880,14 @@ function trackerMacroLibrary(state) {
   const section = el("section", "lp-card lp-tracker-macros");
   section.append(el("h3", "lp-eyebrow", "RP preset macros"), el("p", "lp-copy", "Paste these into your RP preset. They resolve only in tracker macro mode, using the current chat. Hidden trackers are excluded."));
   const add = (macro, help) => {
-    const row = el("div", "lp-settings-section"), copy = button("Copy macro", "lp-button lp-button-quiet");
+    const row = el("div", "lp-settings-section"), copy = button("매크로 복사", "lp-button lp-button-quiet");
     copy.setAttribute("aria-label", `Copy ${macro}`);
     copy.onclick = async () => {
       try {
         await navigator.clipboard.writeText(macro);
-        copy.textContent = "Copied";
+        copy.textContent = "복사됨";
       } catch {
-        copy.textContent = "Select the macro to copy";
+        copy.textContent = "복사할 매크로 선택";
         code.focus();
       }
     };
@@ -32896,7 +32896,7 @@ function trackerMacroLibrary(state) {
     row.append(code, el("p", "lp-copy", help), copy);
     section.append(row);
   };
-  add("{{pocket_trackers}}", "The context prompt, permissions, and all visible tracker results.");
+  add("{{pocket_trackers}}", "컨텍스트 프롬프트, 권한, 보이는 모든 트래커 결과.");
   add("{{pocket_tracker::stable_key}}", "One current value, including its unit. Replace stable_key with a tracker key. Individual values do not include update instructions.");
   for (const tracker of state.trackers.filter((entry) => entry.visibleToModel))
     add(`{{pocket_tracker::${tracker.key}}}`, tracker.label);
@@ -33017,20 +33017,20 @@ function trackerMacros(host) {
 function identityProfileControls(profiles, kind, contactId, send, readProfile) {
   const panel = el("section", "lp-card lp-settings-section lp-identity-library");
   panel.dataset.profileKind = kind;
-  panel.append(el("strong", "", "Reusable phone profiles"), el("p", "lp-copy", "Save stable identity and texting style for other chats. Scene state and phone history stay here."));
+  panel.append(el("strong", "", "재사용 전화 프로필"), el("p", "lp-copy", "Save stable identity and texting style for other chats. Scene state and phone history stay here."));
   const options = profiles.filter((entry) => entry.kind === kind);
   const select = el("select", "lp-select");
   select.setAttribute("aria-label", `Saved ${kind} profile`);
-  select.append(new Option(options.length ? "Choose a saved profile" : "No saved profiles yet", ""));
+  select.append(new Option(options.length ? "저장된 프로필 선택" : "아직 저장된 프로필이 없어요", ""));
   for (const entry of options)
     select.append(new Option(entry.name, entry.id));
-  const use = button("Use profile", "lp-button lp-button-quiet");
+  const use = button("프로필 사용", "lp-button lp-button-quiet");
   use.disabled = true;
   select.addEventListener("change", () => {
     use.disabled = !select.value;
   });
   use.addEventListener("click", () => send("lumiphone:identity_profile_apply", { profileId: select.value, kind, contactId }));
-  const save = button("Save current profile", "lp-button");
+  const save = button("현재 프로필 저장", "lp-button");
   save.dataset.identitySave = "true";
   save.addEventListener("click", () => {
     const requestId = send("lumiphone:identity_profile_save", { kind, contactId, profile: readProfile?.() });
@@ -33048,14 +33048,14 @@ function refreshIdentityProfileControls(root, profiles, failed = false) {
     const select = panel.querySelector("select");
     const selected = select.value;
     const entries = profiles.filter((entry) => entry.kind === panel.dataset.profileKind);
-    select.replaceChildren(new Option(entries.length ? "Choose a saved profile" : "No saved profiles yet", ""));
+    select.replaceChildren(new Option(entries.length ? "저장된 프로필 선택" : "아직 저장된 프로필이 없어요", ""));
     for (const entry of entries)
       select.append(new Option(entry.name, entry.id));
     select.value = selected;
     const save = panel.querySelector("[data-identity-save]");
     if (save.disabled) {
       save.disabled = false;
-      save.textContent = failed ? "Retry saving profile" : "Saved · save again";
+      save.textContent = failed ? "프로필 저장 재시도" : "저장됨 · 다시 저장";
     }
     delete panel.dataset.identityRequest;
   }
@@ -33065,7 +33065,7 @@ function refreshIdentityProfileControls(root, profiles, failed = false) {
 function showWallpaperGallery(anchor, wallpaper, targetLabel, apply) {
   const content = el("div", "lp-wallpaper-library");
   const preview = el("div", "lp-wallpaper-library-preview");
-  preview.setAttribute("aria-label", "Wallpaper preview");
+  preview.setAttribute("aria-label", "배경화면 미리보기");
   const clock = el("span", "lp-wallpaper-library-clock", "9:41");
   clock.setAttribute("aria-hidden", "true");
   const caption = el("strong", "lp-wallpaper-library-caption");
@@ -33110,7 +33110,7 @@ function showWallpaperGallery(anchor, wallpaper, targetLabel, apply) {
   });
   content.append(preview, filters, grid, use);
   select(selected);
-  showPocketSheet(anchor, "Pocket Wallpapers", content);
+  showPocketSheet(anchor, "Pocket 배경화면", content);
 }
 
 // src/frontend/components/image-picker.ts
@@ -33142,10 +33142,10 @@ function wallpaperImageControl(label, target, wallpaper, resolved, host) {
   const heading = el("div", "lp-row-between");
   const copy = el("span");
   copy.append(el("strong", "", label), el("span", "lp-copy", resolved.status === "error" ? `${resolved.sourceLabel} · unavailable` : resolved.sourceLabel));
-  const clear = button("Clear background", "lp-button lp-button-quiet");
+  const clear = button("배경 지우기", "lp-button lp-button-quiet");
   clear.setAttribute("aria-label", `Clear ${label} background`);
   clear.addEventListener("click", () => change({ ...current, source: null }));
-  const useDefault = personal ? button("Use default", "lp-button lp-button-quiet") : null;
+  const useDefault = personal ? button("기본값 사용", "lp-button lp-button-quiet") : null;
   if (useDefault) {
     useDefault.setAttribute("aria-label", `Use default wallpaper for ${label}`);
     useDefault.onclick = () => {
@@ -33172,18 +33172,18 @@ function wallpaperImageControl(label, target, wallpaper, resolved, host) {
     preview.style.backgroundImage = url ? `linear-gradient(rgba(5,4,8,${current.scrim}),rgba(5,4,8,${current.scrim})),url(${JSON.stringify(url)})` : "";
     preview.style.backgroundSize = current.fit === "stretch" ? "100% 100%" : current.fit;
     preview.style.backgroundPosition = `${current.focalX * 100}% ${current.focalY * 100}%`;
-    preview.textContent = url ? "" : image?.error || "Top/bottom gradient";
-    copy.querySelector(".lp-copy").textContent = image?.sourceLabel || (personal && inherited ? "Device default" : "Top/bottom gradient");
+    preview.textContent = url ? "" : image?.error || "상/하 그라데이션";
+    copy.querySelector(".lp-copy").textContent = image?.sourceLabel || (personal && inherited ? "기기 기본값" : "상/하 그라데이션");
   }
   sync();
   const modes = el("div", "lp-wallpaper-modes");
   if (useDefault)
     modes.append(useDefault, clear);
   const actions = el("div", "lp-wallpaper-actions");
-  const presets = button("Pocket Wallpapers", "lp-button lp-button-quiet lp-wallpaper-presets-button");
-  presets.addEventListener("click", () => showWallpaperGallery(presets, current, target.endsWith("chat") ? "Chat" : "Home", change));
+  const presets = button("Pocket 배경화면", "lp-button lp-button-quiet lp-wallpaper-presets-button");
+  presets.addEventListener("click", () => showWallpaperGallery(presets, current, target.endsWith("chat") ? "채팅" : "Home", change));
   actions.append(presets);
-  for (const [mode, text] of [["gallery", "Gallery"], ["upload", "Upload"], ["url", "Image URL"]]) {
+  for (const [mode, text] of [["gallery", "갤러리"], ["upload", "업로드"], ["url", "이미지 URL"]]) {
     const choose = button(text, "lp-button lp-button-quiet");
     choose.addEventListener("click", () => host.choose(target, mode));
     actions.appendChild(choose);
@@ -33198,11 +33198,11 @@ function wallpaperImageControl(label, target, wallpaper, resolved, host) {
   fit.setAttribute("aria-label", `${label} fit`);
   fit.addEventListener("change", () => change({ ...current, fit: fit.value }));
   const focal = el("div", "lp-wallpaper-focal");
-  focal.append(range("Horizontal focus", wallpaper.focalX, (value) => change({ ...current, focalX: value })), range("Vertical focus", wallpaper.focalY, (value) => change({ ...current, focalY: value })), range("Scrim", wallpaper.scrim, (value) => change({ ...current, scrim: value })));
+  focal.append(range("가로 초점", wallpaper.focalX, (value) => change({ ...current, focalX: value })), range("세로 초점", wallpaper.focalY, (value) => change({ ...current, focalY: value })), range("스크림", wallpaper.scrim, (value) => change({ ...current, scrim: value })));
   card.append(heading, preview);
   if (useDefault)
     card.append(modes);
-  card.append(actions, disclosure("Adjust wallpaper", fit, focal));
+  card.append(actions, disclosure("배경화면 조정", fit, focal));
   return card;
 }
 
@@ -33210,15 +33210,15 @@ function wallpaperImageControl(label, target, wallpaper, resolved, host) {
 function ttsSettings(getSettings, commit, onCleanup) {
   const panel = el("div");
   const connection = el("select", "lp-select");
-  connection.setAttribute("aria-label", "Voice message TTS connection");
-  const status = el("p", "lp-copy", "Loading Lumiverse TTS connections…");
+  connection.setAttribute("aria-label", "음성 메시지 TTS 연결");
+  const status = el("p", "lp-copy", "Lumiverse TTS 연결 불러오는 중…");
   const provider = el("div"), browser = el("div");
   const models = el("select", "lp-select");
-  models.setAttribute("aria-label", "Voice message TTS model");
+  models.setAttribute("aria-label", "음성 메시지 TTS 모델");
   const voices = el("select", "lp-select");
-  voices.setAttribute("aria-label", "Voice message provider voice");
+  voices.setAttribute("aria-label", "음성 메시지 제공자 음성");
   const browserVoices = el("select", "lp-select");
-  browserVoices.setAttribute("aria-label", "Voice message TTS voice");
+  browserVoices.setAttribute("aria-label", "음성 메시지 TTS 음성");
   let connections = [], disposed = false, request;
   const abort = new AbortController;
   onCleanup?.(() => {
@@ -33241,11 +33241,11 @@ function ttsSettings(getSettings, commit, onCleanup) {
   };
   const populateConnections = () => {
     const id = getSettings().ttsConnectionId || "";
-    connection.replaceChildren(option("", "Browser voices · installed on this device"));
+    connection.replaceChildren(option("", "브라우저 음성 · 이 기기에 설치됨"));
     for (const item of connections)
       connection.append(option(item.id, item.name));
     if (id && !connections.some((item) => item.id === id))
-      connection.append(option(id, "Saved connection · currently unavailable"));
+      connection.append(option(id, "저장된 연결 · 현재 사용 불가"));
     connection.value = id;
   };
   const populateProvider = () => {
@@ -33261,7 +33261,7 @@ function ttsSettings(getSettings, commit, onCleanup) {
     populate(models, [], saved?.model || "", defaults.models);
     populate(voices, [], saved?.voice || "", defaults.voices);
     models.disabled = voices.disabled = true;
-    status.textContent = "Loading models and voices…";
+    status.textContent = "모델과 음성 불러오는 중…";
     const pending = new AbortController;
     request = pending;
     const load = async (kind, select) => {
@@ -33293,7 +33293,7 @@ function ttsSettings(getSettings, commit, onCleanup) {
     populateConnections();
     populateProvider();
     if (!getSettings().ttsConnectionId)
-      status.textContent = items.length ? "Choose a TTS connection, then its model and voice. On Play, the transcript is sent to that provider." : "Add a TTS connection in Lumiverse Connections, or use installed browser voices.";
+      status.textContent = items.length ? "Choose a TTS connection, then its model and voice. On Play, the transcript is sent to that provider." : "Lumiverse 연결에서 TTS 연결을 추가하거나, 설치된 브라우저 음성을 사용하세요.";
   }).catch(() => {
     if (!disposed)
       status.textContent = "Lumiverse TTS connections are unavailable on this host. Browser voices are still available.";
@@ -33304,7 +33304,7 @@ function ttsSettings(getSettings, commit, onCleanup) {
     });
     populateProvider();
     if (!connection.value)
-      status.textContent = "Browser voices use the languages installed on this device.";
+      status.textContent = "브라우저 음성은 이 기기에 설치된 언어를 사용해요.";
   });
   for (const [select, key] of [[models, "model"], [voices, "voice"]])
     select.addEventListener("change", () => {
@@ -33317,7 +33317,7 @@ function ttsSettings(getSettings, commit, onCleanup) {
   const synthesis = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : undefined;
   const populateBrowser = () => {
     const available = synthesis?.getVoices() || [];
-    populate(browserVoices, available.map((item) => ({ id: item.voiceURI, label: `${item.name} (${item.lang})` })), getSettings().ttsVoiceURI || "", "Automatic · consistent voice per character");
+    populate(browserVoices, available.map((item) => ({ id: item.voiceURI, label: `${item.name} (${item.lang})` })), getSettings().ttsVoiceURI || "", "자동 · 캐릭터별 일관된 음성");
   };
   populateBrowser();
   if (synthesis && onCleanup) {
@@ -33328,8 +33328,8 @@ function ttsSettings(getSettings, commit, onCleanup) {
     next.ttsVoiceURI = browserVoices.value;
   }));
   provider.append(fieldBlock("TTS model", models), fieldBlock("TTS voice", voices));
-  browser.append(fieldBlock("Browser voice", browserVoices), el("p", "lp-copy", "Automatic selection follows the app language and keeps a stable voice per character. Languages depend on installed voices; use a TTS connection if the needed language is unavailable."));
-  panel.append(fieldBlock("Playback TTS", connection), provider, browser, status, el("p", "lp-copy", "No audio plays automatically. Stop or close Pocket to cancel playback."));
+  browser.append(fieldBlock("브라우저 음성", browserVoices), el("p", "lp-copy", "Automatic selection follows the app language and keeps a stable voice per character. Languages depend on installed voices; use a TTS connection if the needed language is unavailable."));
+  panel.append(fieldBlock("재생 TTS", connection), provider, browser, status, el("p", "lp-copy", "오디오는 자동 재생되지 않아요. 재생을 취소하려면 Pocket을 멈추거나 닫으세요."));
   return panel;
 }
 
@@ -35936,11 +35936,11 @@ function eventStripe(message, conversationId, host) {
   }
   row.dataset.suggestionId = invite.id;
   row.dataset.status = invite.status;
-  row.setAttribute("aria-label", `${update ? "Plan update" : pending ? "Plan invitation" : "Scheduled plan"}: ${invite.title}`);
+  row.setAttribute("aria-label", `${update ? "계획 업데이트" : pending ? "계획 초대" : "예약된 계획"}: ${invite.title}`);
   const icon = el("span", "lp-plan-stripe-icon");
   icon.setAttribute("aria-hidden", "true");
   icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (update ? '<path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 11-1l3 3M4 15l3 3a7 7 0 0 0 11-1"/>' : '<rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 11h18m-13 5h2m4 0h2"/>') + "</svg>";
-  const text = el("div", "lp-plan-stripe-text"), title = el("strong", "", invite.title), when = el("span", "", `${update ? "Update · " : pending ? "Plan · " : ""}${invite.whenText || "On your Timeline"}`);
+  const text = el("div", "lp-plan-stripe-text"), title = el("strong", "", invite.title), when = el("span", "", `${update ? "업데이트 · " : pending ? "계획 · " : ""}${invite.whenText || "타임라인에"}`);
   title.title = invite.title;
   if (pending)
     text.append(title, when);
@@ -35954,16 +35954,16 @@ function eventStripe(message, conversationId, host) {
   row.append(icon, text);
   const actions = el("div", "lp-plan-stripe-actions");
   if (pending) {
-    const review = button(update ? "Review" : "Schedule", "lp-plan-stripe-action");
-    review.setAttribute("aria-label", `${update ? "Review event update" : "Schedule event"}: ${invite.title}`);
+    const review = button(update ? "검토" : "예약", "lp-plan-stripe-action");
+    review.setAttribute("aria-label", `${update ? "이벤트 업데이트 검토" : "이벤트 예약"}: ${invite.title}`);
     review.onclick = () => host.scheduleEventSuggestion(conversationId, message.id);
     const dismiss = button("×", "lp-plan-stripe-dismiss");
-    dismiss.setAttribute("aria-label", `${update ? "Keep current event" : "Decline invitation"}: ${invite.title}`);
-    dismiss.title = update ? "Keep current event" : "Decline invitation";
+    dismiss.setAttribute("aria-label", `${update ? "현재 이벤트 유지" : "초대 거절"}: ${invite.title}`);
+    dismiss.title = update ? "현재 이벤트 유지" : "초대 거절";
     dismiss.onclick = () => host.declineEventSuggestion(conversationId, message.id);
     actions.append(review, dismiss);
   } else if (invite.scheduledEventId && host.quickstartEvent) {
-    const start = button("Start", "lp-plan-stripe-action");
+    const start = button("시작", "lp-plan-stripe-action");
     start.setAttribute("aria-label", `Quickstart event: ${invite.title}`);
     start.onclick = () => host.quickstartEvent(conversationId, invite.scheduledEventId);
     actions.append(start);
@@ -38758,7 +38758,7 @@ function composer() {
   bar.setAttribute("aria-hidden", "true");
   const add = el2("span", "pocket-phone-composer-action");
   add.append(pocketIcon("plus"));
-  const field = el2("span", "pocket-phone-composer-field", "Message");
+  const field = el2("span", "pocket-phone-composer-field", "메시지");
   const send = el2("span", "pocket-phone-composer-send");
   send.append(pocketIcon("send"));
   bar.append(add, field, send);
@@ -38806,7 +38806,7 @@ function buildPhoneScreen(activity, openRoute, options) {
     return button;
   };
   const recipients = presentation.recipientNames?.filter(Boolean).join(", ") || "";
-  const title = presentation.conversationTitle || (type === "lock" ? presentation.senderName : recipients) || activity.title || "Messages";
+  const title = presentation.conversationTitle || (type === "lock" ? presentation.senderName : recipients) || activity.title || "메시지";
   if (type === "lock") {
     screen.classList.add("pocket-phone-lock");
     const hasCustomWallpaper = Boolean(options.background && /url\(/i.test(options.background));
@@ -38817,8 +38817,8 @@ function buildPhoneScreen(activity, openRoute, options) {
       screen.style.backgroundPosition = options.backgroundPosition || "center";
     }
     const lockHero = el2("div", "pocket-phone-lock-hero");
-    const deviceLabel = presentation.kind === "observed" ? `${recipients || "Another actor"}'s phone` : recipients ? `${recipients}'s phone` : "Pocket";
-    const display = el2("span", "pocket-phone-clock", clock.time || "New message");
+    const deviceLabel = presentation.kind === "observed" ? `${recipients || "다른 액터"}'s phone` : recipients ? `${recipients}'s phone` : "Pocket";
+    const display = el2("span", "pocket-phone-clock", clock.time || "새 메시지");
     display.dataset.precision = clock.precision;
     lockHero.append(el2("span", "pocket-phone-lock-label", deviceLabel), display);
     if (clock.date)
@@ -38829,7 +38829,7 @@ function buildPhoneScreen(activity, openRoute, options) {
     if (isVoice)
       notification.setAttribute("role", "region");
     const app = el2("span", "pocket-phone-notification-app");
-    app.append(pocketIcon("message"), el2("span", "pocket-phone-app-label", "Messages"));
+    app.append(pocketIcon("message"), el2("span", "pocket-phone-app-label", "메시지"));
     if (isVoice) {
       const openChip = routeButton("Open", "pk-notif-open-chip", openAria);
       app.append(openChip);
@@ -38845,11 +38845,11 @@ function buildPhoneScreen(activity, openRoute, options) {
     badge.append(pocketIcon("message"));
     avatarWrap.append(badge);
     const copy = el2("span", "pocket-phone-notification-content");
-    copy.append(el2("strong", "pocket-phone-notification-sender", presentation.senderName || "Message"));
+    copy.append(el2("strong", "pocket-phone-notification-sender", presentation.senderName || "메시지"));
     if (isVoice) {
       copy.append(renderInlineVoiceNode({
         text: activity.summary || "",
-        senderName: presentation.senderName || "Message",
+        senderName: presentation.senderName || "메시지",
         senderActorId: presentation.senderActorId
       }, options.renderInlineVoice));
     } else {
@@ -38870,17 +38870,17 @@ function buildPhoneScreen(activity, openRoute, options) {
     const glowColor = avatarColor(presentation.senderActorId || callerName);
     screen.style.setProperty("--caller-glow", glowColor);
     const topbar = el2("div", "pk-ios-topbar");
-    const callHeader = routeButton("", "pocket-phone-app-header pocket-phone-call-header", "Open call history in Pocket");
+    const callHeader = routeButton("", "pocket-phone-app-header pocket-phone-call-header", "Pocket에서 통화 기록 열기");
     const back = el2("span", "pocket-phone-header-back");
     back.append(pocketIcon("back"));
-    callHeader.append(back, el2("span", "pocket-phone-app-label", "Phone"));
+    callHeader.append(back, el2("span", "pocket-phone-app-label", "전화"));
     topbar.append(callHeader);
     if (isObserved) {
       const ownerPill = el2("span", "pk-lock-owner-pill");
-      ownerPill.append(pocketIcon("lock"), el2("span", "", `${recipients || "Another actor"}'s phone`));
+      ownerPill.append(pocketIcon("lock"), el2("span", "", `${recipients || "다른 액터"}'s phone`));
       topbar.append(ownerPill);
     } else if (isSent) {
-      topbar.append(el2("span", "pk-call-chip", "Outgoing"));
+      topbar.append(el2("span", "pk-call-chip", "발신"));
     }
     const body = el2("div", "pk-ios-call");
     const poster = el2("div", "pk-ios-poster");
@@ -38896,22 +38896,22 @@ function buildPhoneScreen(activity, openRoute, options) {
     poster.append(kicker, name, portraitBox);
     if (call.speakerphone && call.status === "connected") {
       const speakerBadge = el2("span", "pk-call-chip");
-      speakerBadge.append(pocketIcon("speaker"), el2("span", "", "Speakerphone"));
+      speakerBadge.append(pocketIcon("speaker"), el2("span", "", "스피커폰"));
       poster.append(speakerBadge);
     }
     const dock = el2("div", "pk-ios-dock");
     const activityRow = el2("div", "pk-ios-activity-row");
     const activityLeft = el2("span", "pk-ios-activity-label");
-    activityLeft.append(appTile("phone"), el2("span", "", call.status === "connected" ? "Live Audio" : call.status === "missed" ? "Missed Call" : "Call Summary"));
+    activityLeft.append(appTile("phone"), el2("span", "", call.status === "connected" ? "라이브 오디오" : call.status === "missed" ? "부재중 전화" : "통화 요약"));
     const statusChip = el2("span", "pk-call-chip");
     if (call.status === "connected") {
       statusChip.classList.add("is-live");
       statusChip.textContent = "Live";
     } else if (call.status === "missed") {
       statusChip.classList.add("is-missed");
-      statusChip.append(pocketIcon("missed"), el2("span", "", "Missed"));
+      statusChip.append(pocketIcon("missed"), el2("span", "", "부재중"));
     } else {
-      statusChip.textContent = [call.speakerphone ? "Speaker" : "", durationText || "Ended"].filter(Boolean).join(" · ");
+      statusChip.textContent = [call.speakerphone ? "스피커" : "", durationText || "Ended"].filter(Boolean).join(" · ");
     }
     activityRow.append(activityLeft, waveformTrack(call.status === "ended"), statusChip);
     const controls = el2("div", "pocket-phone-call-controls");
@@ -38925,20 +38925,20 @@ function buildPhoneScreen(activity, openRoute, options) {
         button.setAttribute("aria-pressed", String(next));
         button.classList.toggle("is-active", next);
       };
-      controls.append(makeCallControl("speaker", "Speaker", {
+      controls.append(makeCallControl("speaker", "스피커", {
         active: call.speakerphone,
         pressed: call.speakerphone,
         onClick: (event) => togglePressed(event.currentTarget)
-      }), makeCallControl("mute", "Mute", {
+      }), makeCallControl("mute", "음소거", {
         pressed: false,
         onClick: (event) => togglePressed(event.currentTarget)
-      }), makeCallControl("chatOutline", "Message", { onClick: () => openRoute(activity.route) }), makeCallControl("phoneEnd", "End", { danger: true, onClick: () => openRoute(activity.route) }));
+      }), makeCallControl("chatOutline", "메시지", { onClick: () => openRoute(activity.route) }), makeCallControl("phoneEnd", "End", { danger: true, onClick: () => openRoute(activity.route) }));
     } else {
       controls.dataset.cols = "3";
-      controls.append(makeCallControl("chatOutline", "Message", { onClick: () => openRoute(activity.route) }), makeCallControl("phone", call.status === "missed" ? "Call back" : "Call again", {
+      controls.append(makeCallControl("chatOutline", "메시지", { onClick: () => openRoute(activity.route) }), makeCallControl("phone", call.status === "missed" ? "회신 통화" : "다시 통화", {
         answer: call.status === "missed",
         onClick: () => openRoute(activity.route)
-      }), makeCallControl("back", "History", { onClick: () => openRoute(activity.route) }));
+      }), makeCallControl("back", "기록", { onClick: () => openRoute(activity.route) }));
     }
     dock.append(activityRow, controls);
     body.append(poster, dock);
@@ -38961,7 +38961,7 @@ function buildPhoneScreen(activity, openRoute, options) {
           break;
       }
     }
-    const subtitle = type === "group" ? `${rawMessages.length} messages` : recipients ? "Messages" : "";
+    const subtitle = type === "group" ? `${rawMessages.length} messages` : recipients ? "메시지" : "";
     screen.append(appHeader(title, subtitle, () => openRoute(activity.route), type === "chat" ? options.avatarUrl : undefined, groupSpeakers));
     const thread = el2("div", "pocket-phone-thread");
     thread.tabIndex = 0;
@@ -38996,7 +38996,7 @@ function buildPhoneScreen(activity, openRoute, options) {
       thread.append(row);
     }
     if (type === "chat")
-      thread.append(el2("span", "pocket-phone-delivery", "Delivered"));
+      thread.append(el2("span", "pocket-phone-delivery", "전달됨"));
     screen.append(thread, composer(), el2("span", "pocket-phone-home-indicator"));
   }
   return phone;
@@ -41142,23 +41142,23 @@ var ICONS2 = {
   message: "Pocket",
   "tracker-change": "Tracker",
   timeline: "Timeline",
-  note: "Journal",
-  contact: "Contact",
-  image: "Photo",
-  weather: "Weather",
+  note: "저널",
+  contact: "연락처",
+  image: "사진",
+  weather: "날씨",
   system: "Pocket",
-  call: "Call"
+  call: "통화"
 };
 function presentationLabel(activity) {
   switch (activity.presentation?.kind) {
     case "sent":
       return "Sent";
     case "received":
-      return "Received";
+      return "수신됨";
     case "observed":
-      return "Observed";
+      return "관찰됨";
     case "referenced":
-      return "Referenced";
+      return "참조됨";
     case "batch":
       return "Chat";
     default:
@@ -41188,7 +41188,7 @@ function recipientLine(activity) {
 }
 function observedDeviceLine(activity) {
   const recipient = recipientLine(activity);
-  return recipient ? `${recipient}'s phone` : "Another phone";
+  return recipient ? `${recipient}'s phone` : "다른 전화";
 }
 function resolveClockText(activity, options) {
   const clock = options.clock || activityClock(activity);
@@ -41230,7 +41230,7 @@ function buildBatchArtifact(activity, openRoute, options) {
     return null;
   const visible = presentation.batchMessages;
   const hasVoice = visible.some((item) => item.format === "voice");
-  const titleText = presentation.conversationTitle || activity.title || "Group chat";
+  const titleText = presentation.conversationTitle || activity.title || "그룹 채팅";
   const openAria = `Open ${titleText} in Pocket`;
   const primary = hasVoice ? el2("div", "pocket-inline-artifact pocket-inline-chat-transcript") : el2("button", "pocket-inline-artifact pocket-inline-chat-transcript");
   primary.dataset.kind = "batch";
@@ -41310,7 +41310,7 @@ function buildBatchArtifact(activity, openRoute, options) {
     more.addEventListener("click", () => {
       const expanded = more.getAttribute("aria-expanded") !== "true";
       more.setAttribute("aria-expanded", String(expanded));
-      more.textContent = expanded ? "Show fewer messages" : collapsed;
+      more.textContent = expanded ? "메시지 적게 보기" : collapsed;
       for (const [index, row] of [...transcript.children].entries()) {
         row.hidden = !expanded && index >= 3;
       }
@@ -41339,14 +41339,14 @@ function buildMessageArtifact(activity, openRoute, options) {
     const standby = el2("span", "pk-standby-card");
     const head = el2("span", "pk-standby-head");
     const headLeft = el2("span", "pk-standby-app");
-    headLeft.append(appTile("phone"), el2("span", "", isObserved ? `${ownerLine} · Phone` : "Phone Audio"));
+    headLeft.append(appTile("phone"), el2("span", "", isObserved ? `${ownerLine} · Phone` : "전화 오디오"));
     const headRight = el2("span", "pk-call-chip");
     if (call.status === "connected") {
       headRight.classList.add("is-live");
-      headRight.textContent = clockTime || "Live";
+      headRight.textContent = clockTime || "라이브";
     } else if (call.status === "missed") {
       headRight.classList.add("is-missed");
-      headRight.append(pocketIcon("missed"), el2("span", "", "Missed"));
+      headRight.append(pocketIcon("missed"), el2("span", "", "부재중"));
     } else {
       headRight.textContent = durationText || "Ended";
     }
@@ -41360,19 +41360,19 @@ function buildMessageArtifact(activity, openRoute, options) {
     const foot = el2("span", "pk-standby-foot");
     const footChips = el2("span", "pk-standby-chips");
     if (call.status === "connected") {
-      const liveChip = el2("span", "pk-call-chip is-live", "Live audio");
+      const liveChip = el2("span", "pk-call-chip is-live", "라이브 오디오");
       footChips.append(liveChip);
     } else if (call.status === "missed") {
-      footChips.append(el2("span", "pk-call-chip", isObserved ? ownerLine : isSent ? "Outgoing" : "Incoming"));
+      footChips.append(el2("span", "pk-call-chip", isObserved ? ownerLine : isSent ? "발신" : "수신"));
     } else {
-      footChips.append(el2("span", "pk-call-chip", call.speakerphone ? "Speaker" : "Handset"));
+      footChips.append(el2("span", "pk-call-chip", call.speakerphone ? "스피커" : "수화기"));
     }
     const footDock = el2("span", "pk-call-hud-dock");
     if (call.status === "connected") {
       const speakerPill = el2("span", `pk-call-btn is-pill${call.speakerphone ? " is-active" : ""}`);
-      speakerPill.append(pocketIcon("speaker"), el2("span", "", "Speaker"));
+      speakerPill.append(pocketIcon("speaker"), el2("span", "", "스피커"));
       const mutePill = el2("span", "pk-call-btn is-pill");
-      mutePill.append(pocketIcon("mute"), el2("span", "", "Mute"));
+      mutePill.append(pocketIcon("mute"), el2("span", "", "음소거"));
       const endCircle = el2("span", "pk-call-btn is-circle is-danger");
       endCircle.append(pocketIcon("phoneEnd"));
       footDock.append(speakerPill, mutePill, endCircle);
@@ -41380,7 +41380,7 @@ function buildMessageArtifact(activity, openRoute, options) {
       const msgPill = el2("span", "pk-call-btn is-pill");
       msgPill.append(pocketIcon("chatOutline"), el2("span", "", "Message"));
       const backPill = el2("span", `pk-call-btn is-pill${call.status === "missed" ? " is-answer" : ""}`);
-      backPill.append(pocketIcon("phone"), el2("span", "", call.status === "missed" ? "Call back" : "Call again"));
+      backPill.append(pocketIcon("phone"), el2("span", "", call.status === "missed" ? "회신 통화" : "다시 통화"));
       footDock.append(msgPill, backPill);
     }
     foot.append(footChips, footDock);
@@ -41404,7 +41404,7 @@ function buildMessageArtifact(activity, openRoute, options) {
       primary.addEventListener("click", () => openRoute(activity.route));
     } else {
       primary.setAttribute("role", "region");
-      primary.setAttribute("aria-label", recipientName || "Sent message");
+      primary.setAttribute("aria-label", recipientName || "보낸 메시지");
     }
     primary.append(sceneNav({
       title: recipientName || "Messages",
@@ -41432,7 +41432,7 @@ function buildMessageArtifact(activity, openRoute, options) {
     }
     col.append(bubble);
     row.append(col);
-    canvas.append(row, el2("span", "pk-delivery-receipt", clockTime ? `Delivered · ${clockTime}` : "Delivered"));
+    canvas.append(row, el2("span", "pk-delivery-receipt", clockTime ? `전달됨 · ${clockTime}` : "전달됨"));
     primary.append(canvas);
     const screen = el2("div", "pk-screen");
     screen.dataset.wallpaper = "chat";
@@ -41449,7 +41449,7 @@ function buildMessageArtifact(activity, openRoute, options) {
     const deviceBar = el2("div", "pk-lock-device-bar");
     const ownerPill = el2("span", "pk-lock-owner-pill");
     ownerPill.append(pocketIcon("lock"), el2("span", "", observedDeviceLine(activity)));
-    deviceBar.append(ownerPill, el2("span", "pk-lock-clock-mini", clockTime || "Locked"));
+    deviceBar.append(ownerPill, el2("span", "pk-lock-clock-mini", clockTime || "잠김"));
     lockBody.append(deviceBar);
   }
   const primary = isVoice ? el2("div", "pocket-inline-artifact pk-notif-card") : el2("button", "pocket-inline-artifact pk-notif-card");
@@ -41534,7 +41534,7 @@ function buildActivityStack(activity, openRoute, options = {}) {
       const details = document.createElement("details");
       details.className = "pocket-receipt-details";
       const toggle = document.createElement("summary");
-      toggle.textContent = "Provenance";
+      toggle.textContent = "출처";
       const summary = document.createElement("span");
       summary.textContent = detail;
       details.append(toggle, summary);
@@ -41783,13 +41783,13 @@ var serial = 0;
 function wallpaperDestinationLabel(value) {
   if (value.target === "conversation-chat")
     return "this conversation’s wallpaper";
-  return value.target.startsWith("persona-") ? `${value.personaName || "Persona"}’s ${value.target.endsWith("chat") ? "chat" : "home"} wallpaper` : `default ${value.target.endsWith("chat") ? "chat" : "home"} wallpaper`;
+  return value.target.startsWith("persona-") ? `${value.personaName || "페르소나"}’s ${value.target.endsWith("chat") ? "chat" : "home"} wallpaper` : `default ${value.target.endsWith("chat") ? "chat" : "home"} wallpaper`;
 }
 function wallpaperChoice(persona, apply) {
   const root = el("div", "lp-wallpaper-choice"), id = "pocket-wallpaper-" + ++serial;
   const place = el("fieldset"), scope = el("fieldset");
-  place.append(el("legend", "", "Use for"));
-  scope.append(el("legend", "", "Apply to"));
+  place.append(el("legend", "", "사용처"));
+  scope.append(el("legend", "", "적용 대상"));
   const radios = (parent, name, items, initial) => {
     const controls = [];
     for (const [value, title] of items) {
@@ -41804,9 +41804,9 @@ function wallpaperChoice(persona, apply) {
     }
     return () => controls.find((control) => control.checked).value;
   };
-  const destination = radios(place, "place", [["home", "Home screen"], ["chat", "Message chats"]], "home");
-  const selectedScope = radios(scope, "scope", [...persona ? [["persona", persona.name + " only"]] : [], ["device", "All phones · default"]], persona ? "persona" : "device");
-  const save = button("Set wallpaper", "lp-button lp-button-primary");
+  const destination = radios(place, "place", [["home", "홈 화면"], ["chat", "메시지 채팅"]], "home");
+  const selectedScope = radios(scope, "scope", [...persona ? [["persona", persona.name + " only"]] : [], ["device", "모든 전화 · 기본값"]], persona ? "persona" : "device");
+  const save = button("배경화면 설정", "lp-button lp-button-primary");
   save.onclick = () => apply(save, { target: `${selectedScope() === "persona" ? "persona" : "device"}-${destination()}`, ...selectedScope() === "persona" ? { personaId: persona.id, personaName: persona.name } : {} });
   root.append(place, scope, save);
   return root;
@@ -41815,7 +41815,7 @@ function wallpaperChoice(persona, apply) {
 // src/frontend/components/avatar-crop.ts
 function avatarCropRect(width, height, focus) {
   if (!(width > 0 && height > 0))
-    throw new Error("The photo has no usable dimensions.");
+    throw new Error("사진에 사용 가능한 크기가 없어요.");
   const position = normalizeAvatarFocus(focus);
   const size = Math.min(width, height);
   return { x: (width - size) * position.x / 100, y: (height - size) * position.y / 100, size };
@@ -41830,7 +41830,7 @@ async function cropAvatarPhoto(url, focus) {
   canvas.width = canvas.height = Math.min(512, crop.size);
   const context = canvas.getContext("2d");
   if (!context)
-    throw new Error("Avatar framing is unavailable in this browser.");
+    throw new Error("이 브라우저에서는 아바타 구도를 쓸 수 없어요.");
   context.drawImage(image, crop.x, crop.y, crop.size, crop.size, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL("image/png");
 }
@@ -41875,7 +41875,7 @@ function renderAppReviewControl(host, task, label, type) {
   const scope = JSON.stringify([host.chatId, host.characterId]);
   const operation = [...host.operations.values()].reverse().find((entry) => entry.task === task && host.scopes.get(entry.requestId) === scope);
   const busy = operation && !["complete", "error"].includes(operation.phase);
-  const action = button(busy ? "Working…" : label, "lp-button lp-button-quiet");
+  const action = button(busy ? "작업 중…" : label, "lp-button lp-button-quiet");
   action.disabled = Boolean(busy) || !host.canGenerate;
   action.dataset.operationIdle = label;
   if (busy)
@@ -41888,16 +41888,16 @@ function renderAppReviewControl(host, task, label, type) {
     host.scopes.set(operationRequestId, scope);
     if (host.scopes.size > 100)
       host.scopes.delete(host.scopes.keys().next().value);
-    host.progress({ task, requestId: operationRequestId, phase: "request", message: "Starting…" });
+    host.progress({ task, requestId: operationRequestId, phase: "request", message: "시작 중…" });
     host.render();
   });
   panel.append(action);
   if (busy) {
-    const stop = button("Stop", "lp-button lp-button-quiet");
+    const stop = button("중지", "lp-button lp-button-quiet");
     stop.dataset.operationStop = operation.requestId;
     stop.addEventListener("click", () => {
       host.send("lumiphone:cancel_app_review", { operationRequestId: operation.requestId });
-      host.progress({ ...operation, phase: "error", message: "Stopped. Your saved data is unchanged." });
+      host.progress({ ...operation, phase: "error", message: "중지됨. 저장된 데이터는 변경되지 않았어요." });
     });
     panel.append(stop);
   }
@@ -41922,11 +41922,11 @@ function personaPicker(personas, selected, query, choose, search, all = false) {
   const root = el("div", "pocket-lock-field"), find = el("input"), select = el("select");
   find.type = "search";
   find.value = query;
-  find.placeholder = "Find a persona";
+  find.placeholder = "페르소나 찾기";
   find.dataset.freeformField = all ? "manager-persona-search" : "lock-persona-search";
   select.dataset.freeformField = all ? "manager-persona" : "persona";
   const update = () => {
-    select.replaceChildren(new Option(all ? "All personas" : "Choose a persona", ""));
+    select.replaceChildren(new Option(all ? "모든 페르소나" : "페르소나 선택", ""));
     const matching = personas.filter((p) => p.name.toLocaleLowerCase().includes(find.value.trim().toLocaleLowerCase()));
     const current = personas.find((p) => p.id === selected);
     if (current && !matching.some((p) => p.id === selected))
@@ -41943,7 +41943,7 @@ function personaPicker(personas, selected, query, choose, search, all = false) {
     selected = select.value;
     choose(selected);
   };
-  const searchLabel = el("label", "pocket-lock-field", all ? "Search session personas" : "Search personas"), selectLabel = el("label", "pocket-lock-field", all ? "Filter sessions by persona" : "Choose persona");
+  const searchLabel = el("label", "pocket-lock-field", all ? "세션 페르소나 검색" : "페르소나 검색"), selectLabel = el("label", "pocket-lock-field", all ? "페르소나로 세션 필터" : "페르소나 선택");
   searchLabel.append(find);
   selectLabel.append(select);
   root.append(searchLabel, selectLabel);
@@ -41954,10 +41954,10 @@ function personaPicker(personas, selected, query, choose, search, all = false) {
 // src/frontend/components/session-manager.ts
 function renderSessionManager(directory, drafts, busy, error, actions, filter = { personaId: "", query: "" }) {
   const root = el("section", "pocket-session-manager");
-  const title = el("h2", "", "Manage sessions");
+  const title = el("h2", "", "세션 관리");
   title.tabIndex = -1;
   root.append(title, el("p", "pocket-portal-intro", "Rename your worlds or remove sessions you no longer need. Copied roleplay chats stay separate."));
-  const refresh = button("Refresh sessions", "pocket-portal-action");
+  const refresh = button("세션 새로고침", "pocket-portal-action");
   refresh.disabled = busy;
   refresh.onclick = actions.refresh;
   root.append(refresh);
@@ -41973,12 +41973,12 @@ function renderSessionManager(directory, drafts, busy, error, actions, filter = 
   const render = () => {
     list.replaceChildren();
     if (!directory)
-      list.append(el("p", "", "Loading sessions…"));
+      list.append(el("p", "", "세션 불러오는 중…"));
     else if (!directory.sessions.length)
-      list.append(el("p", "", "No Freeform sessions yet."));
+      list.append(el("p", "", "아직 Freeform 세션이 없어요."));
     const visible = (directory?.sessions || []).filter((s) => !filter.personaId || s.personaId === filter.personaId);
     if (directory?.sessions.length && !visible.length)
-      list.append(el("p", "", "No sessions for this Persona."));
+      list.append(el("p", "", "이 페르소나의 세션이 없어요."));
     for (const session of visible) {
       const card = el("section", "pocket-session-card"), heading = el("h3", "", session.name);
       const label = el("label", "pocket-lock-field", `Name for ${session.name}`), name = el("input");
@@ -41988,11 +41988,11 @@ function renderSessionManager(directory, drafts, busy, error, actions, filter = 
       name.dataset.sessionName = session.id;
       name.oninput = () => drafts.set(session.id, name.value);
       label.append(name);
-      const save = button("Save name", "pocket-portal-action");
+      const save = button("이름 저장", "pocket-portal-action");
       save.setAttribute("aria-label", `Save name for ${session.name}`);
       save.disabled = busy;
       save.onclick = () => actions.rename(session.id, name.value);
-      const remove = button("Delete session", "pocket-portal-action");
+      const remove = button("세션 삭제", "pocket-portal-action");
       remove.setAttribute("aria-label", `Delete session ${session.name}`);
       remove.disabled = busy;
       remove.onclick = () => actions.remove(session.id);
@@ -42015,17 +42015,17 @@ var SESSION_MANAGER_STYLES = `
 // src/frontend/components/freeform-lock.ts
 function renderFreeformLock(directory, draft, busy, error, actions) {
   const root = el("section", "pocket-freeform-lock");
-  root.setAttribute("aria-label", "Freeform lock screen");
+  root.setAttribute("aria-label", "Freeform 잠금 화면");
   const mark = el("span", "pocket-lock-mark");
   mark.setAttribute("aria-hidden", "true");
   mark.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>';
-  const heading = el("h2", "", "Make yourself at home.");
+  const heading = el("h2", "", "편하게 즐기세요.");
   heading.tabIndex = -1;
-  root.append(mark, el("p", "pocket-portal-eyebrow", "FREEFORM"), heading, el("p", "pocket-portal-intro", "Your persona. Your own little world. No roleplay chat needed."));
+  root.append(mark, el("p", "pocket-portal-eyebrow", "FREEFORM"), heading, el("p", "pocket-portal-intro", "당신의 페르소나. 당신만의 작은 세계. 롤플레이 채팅이 필요 없어요."));
   if (!directory) {
-    root.append(el("p", "", error || "Loading personas and sessions…"));
+    root.append(el("p", "", error || "페르소나와 세션 불러오는 중…"));
     if (error) {
-      const retry = button("Try again", "pocket-portal-action");
+      const retry = button("다시 시도", "pocket-portal-action");
       retry.onclick = actions.refresh;
       root.append(retry);
     }
@@ -42041,7 +42041,7 @@ function renderFreeformLock(directory, draft, busy, error, actions) {
   const persona = picker.select;
   persona.dataset.freeformField = "persona";
   const sessions = el("select");
-  sessions.setAttribute("aria-label", "Log in to session");
+  sessions.setAttribute("aria-label", "세션에 로그인");
   sessions.dataset.freeformField = "session";
   const name = el("input");
   name.type = "text";
@@ -42054,9 +42054,9 @@ function renderFreeformLock(directory, draft, busy, error, actions) {
     field.append(input);
     return field;
   };
-  const login = button("Log in to session", "pocket-portal-action pocket-portal-primary");
+  const login = button("세션에 로그인", "pocket-portal-action pocket-portal-primary");
   login.dataset.freeformField = "login";
-  const create = button("Create session", "pocket-portal-action");
+  const create = button("세션 생성", "pocket-portal-action");
   create.dataset.freeformField = "create";
   const avatar = el("div", "pocket-lock-avatar");
   avatar.setAttribute("aria-hidden", "true");
@@ -42070,7 +42070,7 @@ function renderFreeformLock(directory, draft, busy, error, actions) {
       image.onerror = () => image.remove();
       avatar.append(image);
     }
-    sessions.replaceChildren(new Option("Choose a session", ""));
+    sessions.replaceChildren(new Option("세션 선택", ""));
     for (const session of directory.sessions.filter((entry) => entry.personaId === draft.personaId))
       sessions.append(new Option(session.name, session.id));
     sessions.value = draft.sessionId;
@@ -42095,13 +42095,13 @@ function renderFreeformLock(directory, draft, busy, error, actions) {
       actions.login(session);
   };
   create.onclick = () => actions.create(draft.personaId, draft.name);
-  root.append(avatar, picker.root, label("Log in to session", sessions), login, el("p", "pocket-lock-divider", "OR START SOMETHING NEW"), label("Session name", name), create);
-  const status = el("p", "pocket-lock-status", busy ? "Opening your Pocket…" : error);
+  root.append(avatar, picker.root, label("세션에 로그인", sessions), login, el("p", "pocket-lock-divider", "OR START SOMETHING NEW"), label("세션 이름", name), create);
+  const status = el("p", "pocket-lock-status", busy ? "Pocket 여는 중…" : error);
   status.setAttribute("role", error ? "alert" : "status");
   root.append(status);
   if (!directory.personas.length)
-    root.append(el("p", "pocket-portal-intro", "Add a Persona in Lumiverse and enable Personas access, then refresh."));
-  const refresh = button("Refresh personas & sessions", "pocket-portal-text-action");
+    root.append(el("p", "pocket-portal-intro", "Lumiverse에서 페르소나를 추가하고 페르소나 접근을 켠 뒤 새로고침하세요."));
+  const refresh = button("페르소나 & 세션 새로고침", "pocket-portal-text-action");
   refresh.disabled = busy;
   refresh.onclick = actions.refresh;
   root.append(refresh);
@@ -42115,16 +42115,16 @@ function renderPowerControl(power) {
   const row = el("div", "pocket-portal-power");
   const control = button("", "pocket-portal-switch");
   control.setAttribute("role", "switch");
-  control.setAttribute("aria-label", "Enable Pocket");
+  control.setAttribute("aria-label", "Pocket 켜기");
   control.setAttribute("aria-checked", String(power.enabled));
   if (power.saving)
     control.setAttribute("aria-disabled", "true");
   control.onclick = power.toggle;
   const copy = el("span", "pocket-portal-switch-copy");
-  copy.append(el("strong", "", "Enable Pocket"), el("small", "", "Applies to your account"));
+  copy.append(el("strong", "", "Pocket 켜기"), el("small", "", "계정에 적용됨"));
   const indicator = el("span", "pocket-portal-switch-indicator");
   indicator.setAttribute("aria-hidden", "true");
-  indicator.append(el("span", "", power.enabled ? "On" : "Off"), el("span", "pocket-portal-switch-track"));
+  indicator.append(el("span", "", power.enabled ? "켬" : "끔"), el("span", "pocket-portal-switch-track"));
   control.append(copy, indicator);
   row.append(control);
   if (power.error) {
@@ -42138,9 +42138,9 @@ function renderPocketPortal(view, navigate, content, power) {
   const root = el("section", "pocket-portal lumiphone-device-drawer");
   root.setAttribute("aria-label", "Pocket");
   const nav = el("nav", "pocket-portal-nav");
-  nav.setAttribute("aria-label", "Pocket navigation");
+  nav.setAttribute("aria-label", "Pocket 내비게이션");
   const home = button("pocket", "pocket-portal-wordmark");
-  home.setAttribute("aria-label", "Pocket home");
+  home.setAttribute("aria-label", "Pocket 홈");
   home.onclick = () => navigate("home");
   nav.append(home, el("span", "pocket-portal-mode", view === "home" ? "A WORLD WITHIN REACH" : view === "devices" ? "ROLEPLAY" : "FREEFORM"));
   root.append(nav);
@@ -42154,11 +42154,11 @@ function renderPocketPortal(view, navigate, content, power) {
     }
     const title = el("h2", "", "A little closer.");
     title.tabIndex = -1;
-    body.append(el("p", "pocket-portal-eyebrow", "WELCOME TO YOUR POCKET"), title, el("p", "pocket-portal-intro", "Pick up where you are. Or go somewhere new."));
+    body.append(el("p", "pocket-portal-eyebrow", "WELCOME TO YOUR POCKET"), title, el("p", "pocket-portal-intro", "있던 곳에서 이어가거나, 새로운 곳으로 가세요."));
     const cards = el("div", "pocket-portal-destinations");
     for (const [id, eyebrow, name, copy, art] of [
-      ["devices", "IN THE STORY", "Roleplay", "The phones, people, and moments in your current chat.", '<rect x="35" y="9" width="42" height="68" rx="9"/><path d="M49 17h14M51 68h10M45 32h22M45 40h15"/><circle cx="87" cy="27" r="4"/><path d="M18 48h10m-5-5v10"/>'],
-      ["freeform", "ON YOUR OWN TERMS", "Freeform", "Choose a persona. Log in to a world of your own.", '<rect x="15" y="18" width="65" height="45" rx="8"/><path d="M27 32h35M27 41h24M32 63l-9 11V63"/><rect x="64" y="46" width="32" height="28" rx="6"/><path d="M73 56h14M73 63h9"/>']
+      ["devices", "IN THE STORY", "롤플레이", "현재 채팅 속 전화·사람·순간.", '<rect x="35" y="9" width="42" height="68" rx="9"/><path d="M49 17h14M51 68h10M45 32h22M45 40h15"/><circle cx="87" cy="27" r="4"/><path d="M18 48h10m-5-5v10"/>'],
+      ["freeform", "ON YOUR OWN TERMS", "Freeform", "페르소나를 고르세요. 당신만의 세계에 로그인하세요.", '<rect x="15" y="18" width="65" height="45" rx="8"/><path d="M27 32h35M27 41h24M32 63l-9 11V63"/><rect x="64" y="46" width="32" height="28" rx="6"/><path d="M73 56h14M73 63h9"/>']
     ]) {
       const card = button("", "pocket-portal-destination");
       card.setAttribute("aria-label", `Open ${name}`);
@@ -42171,11 +42171,11 @@ function renderPocketPortal(view, navigate, content, power) {
       card.onclick = () => navigate(id);
       cards.append(card);
     }
-    const manage = button("Manage sessions", "pocket-portal-text-action");
+    const manage = button("세션 관리", "pocket-portal-text-action");
     manage.onclick = () => navigate("sessions");
-    body.append(cards, manage, el("p", "pocket-portal-footnote", "Same Pocket. A different place to begin."));
+    body.append(cards, manage, el("p", "pocket-portal-footnote", "같은 Pocket. 시작할 다른 장소."));
   } else {
-    const back = button("All spaces", "pocket-portal-text-action");
+    const back = button("모든 공간", "pocket-portal-text-action");
     const chevron = el("span", "", "‹ ");
     chevron.setAttribute("aria-hidden", "true");
     back.prepend(chevron);
@@ -42251,7 +42251,7 @@ function renderDevicePicker(state, selected, deviceKey, select) {
     row.dataset.persona = String(isPersona);
     row.dataset.pocketDeviceOwner = actorId;
     row.dataset.pocketDeviceKey = deviceKey(actorId);
-    row.setAttribute("aria-label", `${isPersona || !latest ? "Open" : "Last interaction on"} ${actor.name}'s phone${actorId === selected ? ", current device" : ""}`);
+    row.setAttribute("aria-label", `${isPersona || !latest ? "열기" : "마지막 상호작용"} ${actor.name}'s phone${actorId === selected ? ", current device" : ""}`);
     row.setAttribute("aria-pressed", String(actorId === selected));
     const avatar = el("span", "lumiphone-device-avatar", actor.name.trim().slice(0, 1).toUpperCase() || "?");
     if (actor.avatarUrl) {
@@ -42263,11 +42263,11 @@ function renderDevicePicker(state, selected, deviceKey, select) {
       avatar.append(image);
     }
     const identity = el("span", "lumiphone-device-identity");
-    identity.append(el("strong", "", actor.name), el("span", "lumiphone-device-role", isPersona ? "Roleplay Persona" : actor.role || "Pocket actor"));
+    identity.append(el("strong", "", actor.name), el("span", "lumiphone-device-role", isPersona ? "롤플레이 페르소나" : actor.role || "Pocket 액터"));
     const meta = el("span", "lumiphone-device-meta");
     if (isPersona) {
       row.classList.add("lumiphone-device-rp");
-      const status = el("span", "lumiphone-device-current", actorId === selected ? "Current" : "Open phone");
+      const status = el("span", "lumiphone-device-current", actorId === selected ? "현재" : "전화 열기");
       status.prepend(glyph("phone"));
       meta.append(status);
       const messages = state.conversations.reduce((sum, conversation) => sum + conversationUnreadForDevice(state, conversation, actorId), 0);
@@ -42280,7 +42280,7 @@ function renderDevicePicker(state, selected, deviceKey, select) {
       }
     } else {
       if (latest && !compact) {
-        const preview = latest.message.call ? `Call ${latest.message.call.status}` : latest.message.text || (latest.message.imageId || latest.message.imageUrl ? "Photo" : "Message");
+        const preview = latest.message.call ? `Call ${latest.message.call.status}` : latest.message.text || (latest.message.imageId || latest.message.imageUrl ? "사진" : "메시지");
         const line = el("span", "lumiphone-device-preview");
         line.append(glyph(latest.message.call ? "call" : "message"), el("span", "", preview));
         identity.append(line);
@@ -42293,7 +42293,7 @@ function renderDevicePicker(state, selected, deviceKey, select) {
         }
       }
       if (actorId === selected)
-        meta.append(el("span", "lumiphone-device-current", "Viewing"));
+        meta.append(el("span", "lumiphone-device-current", "보는 중"));
       else
         meta.append(glyph("chevron"));
     }
@@ -42303,25 +42303,25 @@ function renderDevicePicker(state, selected, deviceKey, select) {
   };
   const own = entries.find((entry) => entry.actorId === personaId);
   if (own)
-    addRow(own, section("Your phone", "persona"));
+    addRow(own, section("내 전화", "persona"));
   const recent = entries.filter((entry) => entry.actorId !== personaId && entry.latest).sort((a, b) => (Date.parse(b.latest.message.createdAt) || 0) - (Date.parse(a.latest.message.createdAt) || 0)).slice(0, 6);
   if (recent.length) {
-    const group = section("Recent", "recent");
+    const group = section("최근", "recent");
     for (const entry of recent)
       addRow(entry, group);
   }
   const recentIds = new Set(recent.map((entry) => entry.actorId));
   const others = entries.filter((entry) => entry.actorId !== personaId && !recentIds.has(entry.actorId));
   if (others.length) {
-    const group = section("Others", "others");
+    const group = section("기타", "others");
     for (const entry of others)
       addRow(entry, group, true);
   }
   if (entries.length > 9) {
     const search = el("input", "lumiphone-device-search");
     search.type = "search";
-    search.placeholder = "Find a phone";
-    search.setAttribute("aria-label", "Find a Pocket device");
+    search.placeholder = "전화 찾기";
+    search.setAttribute("aria-label", "Pocket 기기 찾기");
     search.addEventListener("input", () => {
       const query = search.value.trim().toLocaleLowerCase();
       for (const row of list.querySelectorAll(".lumiphone-device-row"))
@@ -43006,11 +43006,11 @@ function launcherIcon(app) {
 }
 
 // src/frontend/components/appearance-controls.ts
-var ICON_PACKS = { classic: { label: "Classic", background: "#329e6b", glyph: "#ffffff" }, paper: { label: "Paper", background: "#f3ead6", glyph: "#40382f" }, midnight: { label: "Midnight", background: "#302442", glyph: "#e6d6ff" }, pastel: { label: "Pastel", background: "#edcbd5", glyph: "#593450" }, custom: { label: "Custom", background: "#524478", glyph: "#ffffff" } };
+var ICON_PACKS = { classic: { label: "클래식", background: "#329e6b", glyph: "#ffffff" }, paper: { label: "페이퍼", background: "#f3ead6", glyph: "#40382f" }, midnight: { label: "미드나이트", background: "#302442", glyph: "#e6d6ff" }, pastel: { label: "파스텔", background: "#edcbd5", glyph: "#593450" }, custom: { label: "커스텀", background: "#524478", glyph: "#ffffff" } };
 function iconPackPicker(preferences, save) {
   const root = el("div", "lp-icon-pack-picker"), group = el("div", "lp-icon-pack-grid");
   group.setAttribute("role", "group");
-  group.setAttribute("aria-label", "Icon packs");
+  group.setAttribute("aria-label", "아이콘 팩");
   let draft = structuredClone(preferences);
   const choices = [];
   for (const [id, pack] of Object.entries(ICON_PACKS)) {
@@ -43033,7 +43033,7 @@ function iconPackPicker(preferences, save) {
   }
   const colors = el("div", "lp-icon-pack-colors");
   root.append(group, colors);
-  for (const [key, title] of [["iconBackground", "Custom icon background"], ["iconForeground", "Custom icon color"]]) {
+  for (const [key, title] of [["iconBackground", "커스텀 아이콘 배경"], ["iconForeground", "커스텀 아이콘 색상"]]) {
     const label = el("label", "lp-field", title), input = el("input", "lp-color-input");
     input.type = "color";
     input.value = draft[key];

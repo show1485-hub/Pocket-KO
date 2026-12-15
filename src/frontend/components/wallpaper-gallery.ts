@@ -6,7 +6,7 @@ import { showPocketSheet } from './ui.js'
 export function showWallpaperGallery(anchor: HTMLElement, wallpaper: PocketWallpaper, targetLabel: string, apply: (wallpaper: PocketWallpaper) => void): void {
   const content = el('div', 'lp-wallpaper-library')
   const preview = el('div', 'lp-wallpaper-library-preview')
-  preview.setAttribute('aria-label', 'Wallpaper preview')
+  preview.setAttribute('aria-label', '배경화면 미리보기')
   const clock = el('span', 'lp-wallpaper-library-clock', '9:41'); clock.setAttribute('aria-hidden', 'true')
   const caption = el('strong', 'lp-wallpaper-library-caption')
   preview.append(clock, caption)
@@ -40,5 +40,5 @@ export function showWallpaperGallery(anchor: HTMLElement, wallpaper: PocketWallp
   })
   content.append(preview, filters, grid, use)
   select(selected)
-  showPocketSheet(anchor, 'Pocket Wallpapers', content)
+  showPocketSheet(anchor, 'Pocket 배경화면', content)
 }

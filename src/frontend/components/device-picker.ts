@@ -38,7 +38,7 @@ export function renderDevicePicker(state: PhoneState, selected: string, deviceKe
     row.dataset.persona = String(isPersona)
     row.dataset.pocketDeviceOwner = actorId
     row.dataset.pocketDeviceKey = deviceKey(actorId)
-    row.setAttribute('aria-label', `${isPersona || !latest ? 'Open' : 'Last interaction on'} ${actor.name}'s phone${actorId === selected ? ', current device' : ''}`)
+    row.setAttribute('aria-label', `${isPersona || !latest ? '열기' : '마지막 상호작용'} ${actor.name}'s phone${actorId === selected ? ', current device' : ''}`)
     row.setAttribute('aria-pressed', String(actorId === selected))
     const avatar = el('span', 'lumiphone-device-avatar', actor.name.trim().slice(0, 1).toUpperCase() || '?')
     if (actor.avatarUrl) {
@@ -46,11 +46,11 @@ export function renderDevicePicker(state: PhoneState, selected: string, deviceKe
       image.addEventListener('error', () => image.remove(), { once: true }); avatar.append(image)
     }
     const identity = el('span', 'lumiphone-device-identity')
-    identity.append(el('strong', '', actor.name), el('span', 'lumiphone-device-role', isPersona ? 'Roleplay Persona' : actor.role || 'Pocket actor'))
+    identity.append(el('strong', '', actor.name), el('span', 'lumiphone-device-role', isPersona ? '롤플레이 페르소나' : actor.role || 'Pocket 액터'))
     const meta = el('span', 'lumiphone-device-meta')
     if (isPersona) {
       row.classList.add('lumiphone-device-rp')
-      const status = el('span', 'lumiphone-device-current', actorId === selected ? 'Current' : 'Open phone')
+      const status = el('span', 'lumiphone-device-current', actorId === selected ? '현재' : '전화 열기')
       status.prepend(glyph('phone')); meta.append(status)
       const messages = state.conversations.reduce((sum, conversation) => sum + conversationUnreadForDevice(state, conversation, actorId), 0)
       const notifications = state.notifications.filter(entry => !entry.read && !entry.dismissedAt && notificationBelongsToDevice(state, actorId, entry.deviceOwnerActorId)).length
@@ -61,7 +61,7 @@ export function renderDevicePicker(state: PhoneState, selected: string, deviceKe
       }
     } else {
       if (latest && !compact) {
-        const preview = latest.message.call ? `Call ${latest.message.call.status}` : latest.message.text || (latest.message.imageId || latest.message.imageUrl ? 'Photo' : 'Message')
+        const preview = latest.message.call ? `Call ${latest.message.call.status}` : latest.message.text || (latest.message.imageId || latest.message.imageUrl ? '사진' : '메시지')
         const line = el('span', 'lumiphone-device-preview')
         line.append(glyph(latest.message.call ? 'call' : 'message'), el('span', '', preview)); identity.append(line)
         row.title = `${conversationTitleForDevice(state, latest.conversation, actorId)}: ${preview}`
@@ -70,7 +70,7 @@ export function renderDevicePicker(state: PhoneState, selected: string, deviceKe
           time.dateTime = latest.message.createdAt; time.title = formatDate(latest.message.createdAt, true); meta.append(time)
         }
       }
-      if (actorId === selected) meta.append(el('span', 'lumiphone-device-current', 'Viewing'))
+      if (actorId === selected) meta.append(el('span', 'lumiphone-device-current', '보는 중'))
       else meta.append(glyph('chevron'))
     }
     row.append(avatar, identity, meta)
@@ -78,14 +78,14 @@ export function renderDevicePicker(state: PhoneState, selected: string, deviceKe
     group.append(row)
   }
   const own = entries.find(entry => entry.actorId === personaId)
-  if (own) addRow(own, section('Your phone', 'persona'))
+  if (own) addRow(own, section('내 전화', 'persona'))
   const recent = entries.filter(entry => entry.actorId !== personaId && entry.latest).sort((a, b) => (Date.parse(b.latest!.message.createdAt) || 0) - (Date.parse(a.latest!.message.createdAt) || 0)).slice(0, 6)
-  if (recent.length) { const group = section('Recent', 'recent'); for (const entry of recent) addRow(entry, group) }
+  if (recent.length) { const group = section('최근', 'recent'); for (const entry of recent) addRow(entry, group) }
   const recentIds = new Set(recent.map(entry => entry.actorId))
   const others = entries.filter(entry => entry.actorId !== personaId && !recentIds.has(entry.actorId))
-  if (others.length) { const group = section('Others', 'others'); for (const entry of others) addRow(entry, group, true) }
+  if (others.length) { const group = section('기타', 'others'); for (const entry of others) addRow(entry, group, true) }
   if (entries.length > 9) {
-    const search = el('input', 'lumiphone-device-search'); search.type = 'search'; search.placeholder = 'Find a phone'; search.setAttribute('aria-label', 'Find a Pocket device')
+    const search = el('input', 'lumiphone-device-search'); search.type = 'search'; search.placeholder = '전화 찾기'; search.setAttribute('aria-label', 'Pocket 기기 찾기')
     search.addEventListener('input', () => {
       const query = search.value.trim().toLocaleLowerCase()
       for (const row of list.querySelectorAll<HTMLElement>('.lumiphone-device-row')) row.hidden = !row.textContent?.toLocaleLowerCase().includes(query)

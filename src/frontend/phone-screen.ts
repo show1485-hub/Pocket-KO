@@ -75,7 +75,7 @@ function composer(): HTMLSpanElement {
   bar.setAttribute('aria-hidden', 'true')
   const add = el('span', 'pocket-phone-composer-action')
   add.append(pocketIcon('plus'))
-  const field = el('span', 'pocket-phone-composer-field', 'Message')
+  const field = el('span', 'pocket-phone-composer-field', '메시지')
   const send = el('span', 'pocket-phone-composer-send')
   send.append(pocketIcon('send'))
   bar.append(add, field, send)
@@ -128,7 +128,7 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
   }
 
   const recipients = presentation.recipientNames?.filter(Boolean).join(', ') || ''
-  const title = presentation.conversationTitle || (type === 'lock' ? presentation.senderName : recipients) || activity.title || 'Messages'
+  const title = presentation.conversationTitle || (type === 'lock' ? presentation.senderName : recipients) || activity.title || '메시지'
 
   if (type === 'lock') {
     screen.classList.add('pocket-phone-lock')
@@ -141,8 +141,8 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
     }
 
     const lockHero = el('div', 'pocket-phone-lock-hero')
-    const deviceLabel = presentation.kind === 'observed' ? `${recipients || 'Another actor'}'s phone` : (recipients ? `${recipients}'s phone` : 'Pocket')
-    const display = el('span', 'pocket-phone-clock', clock.time || 'New message')
+    const deviceLabel = presentation.kind === 'observed' ? `${recipients || '다른 액터'}'s phone` : (recipients ? `${recipients}'s phone` : 'Pocket')
+    const display = el('span', 'pocket-phone-clock', clock.time || '새 메시지')
     display.dataset.precision = clock.precision
     lockHero.append(el('span', 'pocket-phone-lock-label', deviceLabel), display)
     if (clock.date) lockHero.append(el('span', 'pocket-phone-lock-caption', clock.date))
@@ -153,7 +153,7 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
     if (isVoice) notification.setAttribute('role', 'region')
 
     const app = el('span', 'pocket-phone-notification-app')
-    app.append(pocketIcon('message'), el('span', 'pocket-phone-app-label', 'Messages'))
+    app.append(pocketIcon('message'), el('span', 'pocket-phone-app-label', '메시지'))
     if (isVoice) {
       const openChip = routeButton('Open', 'pk-notif-open-chip', openAria)
       app.append(openChip)
@@ -171,11 +171,11 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
     avatarWrap.append(badge)
 
     const copy = el('span', 'pocket-phone-notification-content')
-    copy.append(el('strong', 'pocket-phone-notification-sender', presentation.senderName || 'Message'))
+    copy.append(el('strong', 'pocket-phone-notification-sender', presentation.senderName || '메시지'))
     if (isVoice) {
       copy.append(renderInlineVoiceNode({
         text: activity.summary || '',
-        senderName: presentation.senderName || 'Message',
+        senderName: presentation.senderName || '메시지',
         senderActorId: presentation.senderActorId,
       }, options.renderInlineVoice))
     } else {
@@ -198,17 +198,17 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
     screen.style.setProperty('--caller-glow', glowColor)
 
     const topbar = el('div', 'pk-ios-topbar')
-    const callHeader = routeButton('', 'pocket-phone-app-header pocket-phone-call-header', 'Open call history in Pocket')
+    const callHeader = routeButton('', 'pocket-phone-app-header pocket-phone-call-header', 'Pocket에서 통화 기록 열기')
     const back = el('span', 'pocket-phone-header-back')
     back.append(pocketIcon('back'))
-    callHeader.append(back, el('span', 'pocket-phone-app-label', 'Phone'))
+    callHeader.append(back, el('span', 'pocket-phone-app-label', '전화'))
     topbar.append(callHeader)
     if (isObserved) {
       const ownerPill = el('span', 'pk-lock-owner-pill')
-      ownerPill.append(pocketIcon('lock'), el('span', '', `${recipients || 'Another actor'}'s phone`))
+      ownerPill.append(pocketIcon('lock'), el('span', '', `${recipients || '다른 액터'}'s phone`))
       topbar.append(ownerPill)
     } else if (isSent) {
-      topbar.append(el('span', 'pk-call-chip', 'Outgoing'))
+      topbar.append(el('span', 'pk-call-chip', '발신'))
     }
 
     const body = el('div', 'pk-ios-call')
@@ -227,7 +227,7 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
 
     if (call.speakerphone && call.status === 'connected') {
       const speakerBadge = el('span', 'pk-call-chip')
-      speakerBadge.append(pocketIcon('speaker'), el('span', '', 'Speakerphone'))
+      speakerBadge.append(pocketIcon('speaker'), el('span', '', '스피커폰'))
       poster.append(speakerBadge)
     }
 
@@ -236,7 +236,7 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
     const activityLeft = el('span', 'pk-ios-activity-label')
     activityLeft.append(
       appTile('phone'),
-      el('span', '', call.status === 'connected' ? 'Live Audio' : call.status === 'missed' ? 'Missed Call' : 'Call Summary'),
+      el('span', '', call.status === 'connected' ? '라이브 오디오' : call.status === 'missed' ? '부재중 전화' : '통화 요약'),
     )
     const statusChip = el('span', 'pk-call-chip')
     if (call.status === 'connected') {
@@ -244,9 +244,9 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
       statusChip.textContent = 'Live'
     } else if (call.status === 'missed') {
       statusChip.classList.add('is-missed')
-      statusChip.append(pocketIcon('missed'), el('span', '', 'Missed'))
+      statusChip.append(pocketIcon('missed'), el('span', '', '부재중'))
     } else {
-      statusChip.textContent = [call.speakerphone ? 'Speaker' : '', durationText || 'Ended'].filter(Boolean).join(' · ')
+      statusChip.textContent = [call.speakerphone ? '스피커' : '', durationText || 'Ended'].filter(Boolean).join(' · ')
     }
     activityRow.append(activityLeft, waveformTrack(call.status === 'ended'), statusChip)
 
@@ -261,27 +261,27 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
         button.classList.toggle('is-active', next)
       }
       controls.append(
-        makeCallControl('speaker', 'Speaker', {
+        makeCallControl('speaker', '스피커', {
           active: call.speakerphone,
           pressed: call.speakerphone,
           onClick: (event) => togglePressed(event.currentTarget),
         }),
-        makeCallControl('mute', 'Mute', {
+        makeCallControl('mute', '음소거', {
           pressed: false,
           onClick: (event) => togglePressed(event.currentTarget),
         }),
-        makeCallControl('chatOutline', 'Message', { onClick: () => openRoute(activity.route) }),
+        makeCallControl('chatOutline', '메시지', { onClick: () => openRoute(activity.route) }),
         makeCallControl('phoneEnd', 'End', { danger: true, onClick: () => openRoute(activity.route) }),
       )
     } else {
       controls.dataset.cols = '3'
       controls.append(
-        makeCallControl('chatOutline', 'Message', { onClick: () => openRoute(activity.route) }),
-        makeCallControl('phone', call.status === 'missed' ? 'Call back' : 'Call again', {
+        makeCallControl('chatOutline', '메시지', { onClick: () => openRoute(activity.route) }),
+        makeCallControl('phone', call.status === 'missed' ? '회신 통화' : '다시 통화', {
           answer: call.status === 'missed',
           onClick: () => openRoute(activity.route),
         }),
-        makeCallControl('back', 'History', { onClick: () => openRoute(activity.route) }),
+        makeCallControl('back', '기록', { onClick: () => openRoute(activity.route) }),
       )
     }
 
@@ -308,7 +308,7 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
       }
     }
 
-    const subtitle = type === 'group' ? `${rawMessages.length} messages` : (recipients ? 'Messages' : '')
+    const subtitle = type === 'group' ? `${rawMessages.length} messages` : (recipients ? '메시지' : '')
     screen.append(appHeader(title, subtitle, () => openRoute(activity.route), type === 'chat' ? options.avatarUrl : undefined, groupSpeakers))
 
     const thread = el('div', 'pocket-phone-thread')
@@ -346,7 +346,7 @@ export function buildPhoneScreen(activity: PocketActivity, openRoute: (route: Po
       thread.append(row)
     }
 
-    if (type === 'chat') thread.append(el('span', 'pocket-phone-delivery', 'Delivered'))
+    if (type === 'chat') thread.append(el('span', 'pocket-phone-delivery', '전달됨'))
     screen.append(thread, composer(), el('span', 'pocket-phone-home-indicator'))
   }
 

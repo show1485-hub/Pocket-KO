@@ -5,12 +5,12 @@ import { listTtsChoices, listTtsConnections, type TtsChoice, type TtsConnection 
 
 export function ttsSettings(getSettings: () => DevicePreferences, commit: (mutate: (next: DevicePreferences) => void) => void, onCleanup?: (cleanup: () => void) => void): HTMLElement {
   const panel = el('div')
-  const connection = el('select', 'lp-select'); connection.setAttribute('aria-label', 'Voice message TTS connection')
-  const status = el('p', 'lp-copy', 'Loading Lumiverse TTS connections…')
+  const connection = el('select', 'lp-select'); connection.setAttribute('aria-label', '음성 메시지 TTS 연결')
+  const status = el('p', 'lp-copy', 'Lumiverse TTS 연결 불러오는 중…')
   const provider = el('div'), browser = el('div')
-  const models = el('select', 'lp-select'); models.setAttribute('aria-label', 'Voice message TTS model')
-  const voices = el('select', 'lp-select'); voices.setAttribute('aria-label', 'Voice message provider voice')
-  const browserVoices = el('select', 'lp-select'); browserVoices.setAttribute('aria-label', 'Voice message TTS voice')
+  const models = el('select', 'lp-select'); models.setAttribute('aria-label', '음성 메시지 TTS 모델')
+  const voices = el('select', 'lp-select'); voices.setAttribute('aria-label', '음성 메시지 제공자 음성')
+  const browserVoices = el('select', 'lp-select'); browserVoices.setAttribute('aria-label', '음성 메시지 TTS 음성')
   let connections: TtsConnection[] = [], disposed = false, request: AbortController | undefined
   const abort = new AbortController()
   onCleanup?.(() => { disposed = true; abort.abort(); request?.abort() })
@@ -23,9 +23,9 @@ export function ttsSettings(getSettings: () => DevicePreferences, commit: (mutat
   }
   const populateConnections = () => {
     const id = getSettings().ttsConnectionId || ''
-    connection.replaceChildren(option('', 'Browser voices · installed on this device'))
+    connection.replaceChildren(option('', '브라우저 음성 · 이 기기에 설치됨'))
     for (const item of connections) connection.append(option(item.id, item.name))
-    if (id && !connections.some(item => item.id === id)) connection.append(option(id, 'Saved connection · currently unavailable'))
+    if (id && !connections.some(item => item.id === id)) connection.append(option(id, '저장된 연결 · 현재 사용 불가'))
     connection.value = id
   }
   const populateProvider = () => {
@@ -39,7 +39,7 @@ export function ttsSettings(getSettings: () => DevicePreferences, commit: (mutat
     populate(models, [], saved?.model || '', defaults.models)
     populate(voices, [], saved?.voice || '', defaults.voices)
     models.disabled = voices.disabled = true
-    status.textContent = 'Loading models and voices…'
+    status.textContent = '모델과 음성 불러오는 중…'
     const pending = new AbortController(); request = pending
     const load = async (kind: 'models' | 'voices', select: HTMLSelectElement) => {
       try {
@@ -62,11 +62,11 @@ export function ttsSettings(getSettings: () => DevicePreferences, commit: (mutat
   void listTtsConnections(abort.signal).then(items => {
     if (disposed) return
     connections = items; populateConnections(); populateProvider()
-    if (!getSettings().ttsConnectionId) status.textContent = items.length ? 'Choose a TTS connection, then its model and voice. On Play, the transcript is sent to that provider.' : 'Add a TTS connection in Lumiverse Connections, or use installed browser voices.'
+    if (!getSettings().ttsConnectionId) status.textContent = items.length ? 'Choose a TTS connection, then its model and voice. On Play, the transcript is sent to that provider.' : 'Lumiverse 연결에서 TTS 연결을 추가하거나, 설치된 브라우저 음성을 사용하세요.'
   }).catch(() => { if (!disposed) status.textContent = 'Lumiverse TTS connections are unavailable on this host. Browser voices are still available.' })
   connection.addEventListener('change', () => {
     commit(next => { next.ttsConnectionId = connection.value }); populateProvider()
-    if (!connection.value) status.textContent = 'Browser voices use the languages installed on this device.'
+    if (!connection.value) status.textContent = '브라우저 음성은 이 기기에 설치된 언어를 사용해요.'
   })
   for (const [select, key] of [[models, 'model'], [voices, 'voice']] as const) select.addEventListener('change', () => {
     const id = getSettings().ttsConnectionId
@@ -75,13 +75,13 @@ export function ttsSettings(getSettings: () => DevicePreferences, commit: (mutat
   const synthesis = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : undefined
   const populateBrowser = () => {
     const available = synthesis?.getVoices() || []
-    populate(browserVoices, available.map(item => ({ id: item.voiceURI, label: `${item.name} (${item.lang})` })), getSettings().ttsVoiceURI || '', 'Automatic · consistent voice per character')
+    populate(browserVoices, available.map(item => ({ id: item.voiceURI, label: `${item.name} (${item.lang})` })), getSettings().ttsVoiceURI || '', '자동 · 캐릭터별 일관된 음성')
   }
   populateBrowser()
   if (synthesis && onCleanup) { synthesis.addEventListener('voiceschanged', populateBrowser); onCleanup(() => synthesis.removeEventListener('voiceschanged', populateBrowser)) }
   browserVoices.addEventListener('change', () => commit(next => { next.ttsVoiceURI = browserVoices.value }))
   provider.append(fieldBlock('TTS model', models), fieldBlock('TTS voice', voices))
-  browser.append(fieldBlock('Browser voice', browserVoices), el('p', 'lp-copy', 'Automatic selection follows the app language and keeps a stable voice per character. Languages depend on installed voices; use a TTS connection if the needed language is unavailable.'))
-  panel.append(fieldBlock('Playback TTS', connection), provider, browser, status, el('p', 'lp-copy', 'No audio plays automatically. Stop or close Pocket to cancel playback.'))
+  browser.append(fieldBlock('브라우저 음성', browserVoices), el('p', 'lp-copy', 'Automatic selection follows the app language and keeps a stable voice per character. Languages depend on installed voices; use a TTS connection if the needed language is unavailable.'))
+  panel.append(fieldBlock('재생 TTS', connection), provider, browser, status, el('p', 'lp-copy', '오디오는 자동 재생되지 않아요. 재생을 취소하려면 Pocket을 멈추거나 닫으세요.'))
   return panel
 }

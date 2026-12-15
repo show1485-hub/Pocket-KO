@@ -4,7 +4,7 @@ export interface TtsChoice { id: string; label: string }
 
 export async function listTtsConnections(signal: AbortSignal): Promise<TtsConnection[]> {
   const response = await fetch('/api/v1/tts-connections?limit=100', { credentials: 'same-origin', signal })
-  if (!response.ok) throw new Error('Could not load Lumiverse TTS connections.')
+  if (!response.ok) throw new Error('Lumiverse TTS 연결을 불러올 수 없어요.')
   const payload = await response.json()
   return (Array.isArray(payload.data) ? payload.data : []).flatMap((item: unknown) => {
     if (!item || typeof item !== 'object') return []
@@ -16,9 +16,9 @@ export async function listTtsConnections(signal: AbortSignal): Promise<TtsConnec
 
 export async function listTtsChoices(connectionId: string, kind: 'models' | 'voices', signal: AbortSignal): Promise<TtsChoice[]> {
   const response = await fetch(`/api/v1/tts-connections/${encodeURIComponent(connectionId)}/${kind}`, { credentials: 'same-origin', signal })
-  if (!response.ok) throw new Error('Could not load TTS choices.')
+  if (!response.ok) throw new Error('TTS 선택지를 불러올 수 없어요.')
   const payload = await response.json()
-  if (payload.error) throw new Error('Could not load TTS choices.')
+  if (payload.error) throw new Error('TTS 선택지를 불러올 수 없어요.')
   return (Array.isArray(payload[kind]) ? payload[kind] : []).flatMap((item: unknown) => {
     if (!item || typeof item !== 'object') return []
     const value = item as Record<string, unknown>
@@ -36,6 +36,6 @@ export async function synthesizeVoiceMessage(connectionId: string, text: string,
   })
   if (!response.ok) throw new Error('The selected TTS connection could not generate audio. Check it in Lumiverse Connections.')
   const blob = await response.blob()
-  if (!blob.size || !/^audio\//i.test(blob.type)) throw new Error('The TTS connection did not return playable audio.')
+  if (!blob.size || !/^audio\//i.test(blob.type)) throw new Error('TTS 연결이 재생 가능한 오디오를 반환하지 않았어요.')
   return blob
 }

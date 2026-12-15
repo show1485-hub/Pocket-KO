@@ -4,26 +4,26 @@ import type {FreeformDirectory} from '../../domain/freeform.js'
 
 export function renderSessionManager(directory:FreeformDirectory|null, drafts:Map<string,string>, busy:boolean, error:string, actions:{rename(id:string,name:string):void; remove(id:string):void; refresh():void}, filter:{personaId:string;query:string}={personaId:'',query:''}):HTMLElement {
   const root=el('section','pocket-session-manager')
-  const title=el('h2','','Manage sessions');title.tabIndex=-1
+  const title=el('h2','','세션 관리');title.tabIndex=-1
   root.append(title,el('p','pocket-portal-intro','Rename your worlds or remove sessions you no longer need. Copied roleplay chats stay separate.'))
-  const refresh=button('Refresh sessions','pocket-portal-action');refresh.disabled=busy;refresh.onclick=actions.refresh;root.append(refresh)
+  const refresh=button('세션 새로고침','pocket-portal-action');refresh.disabled=busy;refresh.onclick=actions.refresh;root.append(refresh)
   const list=el('div','pocket-session-manager');root.append(list)
   const picker=personaPicker(directory?.personas || [],filter.personaId,filter.query,id=>{filter.personaId=id;render()},query=>{filter.query=query},true);root.insertBefore(picker.root,list)
   const render=()=>{
   list.replaceChildren()
-  if(!directory)list.append(el('p','','Loading sessions…'))
-  else if(!directory.sessions.length)list.append(el('p','','No Freeform sessions yet.'))
+  if(!directory)list.append(el('p','','세션 불러오는 중…'))
+  else if(!directory.sessions.length)list.append(el('p','','아직 Freeform 세션이 없어요.'))
   const visible=(directory?.sessions || []).filter(s=>!filter.personaId || s.personaId===filter.personaId)
-  if(directory?.sessions.length && !visible.length)list.append(el('p','','No sessions for this Persona.'))
+  if(directory?.sessions.length && !visible.length)list.append(el('p','','이 페르소나의 세션이 없어요.'))
   for(const session of visible) {
     const card=el('section','pocket-session-card'),heading=el('h3','',session.name)
     const label=el('label','pocket-lock-field',`Name for ${session.name}`),name=el('input')
     name.value=drafts.get(session.id) ?? session.name;name.maxLength=80;name.disabled=busy
     name.dataset.sessionName=session.id;name.oninput=()=>drafts.set(session.id,name.value)
     label.append(name)
-    const save=button('Save name','pocket-portal-action');save.setAttribute('aria-label',`Save name for ${session.name}`);save.disabled=busy
+    const save=button('이름 저장','pocket-portal-action');save.setAttribute('aria-label',`Save name for ${session.name}`);save.disabled=busy
     save.onclick=()=>actions.rename(session.id,name.value)
-    const remove=button('Delete session','pocket-portal-action');remove.setAttribute('aria-label',`Delete session ${session.name}`);remove.disabled=busy;remove.onclick=()=>actions.remove(session.id)
+    const remove=button('세션 삭제','pocket-portal-action');remove.setAttribute('aria-label',`Delete session ${session.name}`);remove.disabled=busy;remove.onclick=()=>actions.remove(session.id)
     const controls=el('div','pocket-session-actions');controls.append(save,remove)
     card.append(heading,el('p','pocket-portal-intro',session.personaName),label,controls);list.append(card)
   }

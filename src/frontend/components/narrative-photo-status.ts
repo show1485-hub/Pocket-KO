@@ -13,19 +13,19 @@ export class NarrativePhotoStatus {
   private serial=0
   private rows=new Map<string,{data:PhotoProgress;root:HTMLElement;status:HTMLElement;meter:HTMLProgressElement;steps:HTMLElement;cancel:HTMLButtonElement;open:HTMLButtonElement;dismiss:HTMLButtonElement;stopping:boolean}>()
   constructor(private actions:{cancel(data:PhotoProgress):void;open(data:PhotoProgress):void;empty():void}){
-    this.root.setAttribute('aria-label','Pocket photo generation')
-    this.root.append(el('h2','','Pocket camera'),this.list)
+    this.root.setAttribute('aria-label','Pocket 사진 생성')
+    this.root.append(el('h2','','Pocket 카메라'),this.list)
   }
   update(data:PhotoProgress):void {
     let row=this.rows.get(data.requestId)
     if(row&&finished(row.data.phase))return
     if(!row){
       const number=++this.serial,root=el('div','pocket-photo-status-row'),status=el('p','pocket-photo-status-message'),meter=el('progress'),steps=el('small','pocket-photo-status-steps'),controls=el('div','pocket-photo-status-actions')
-      const cancel=button('Cancel',''),open=button('Open photo',''),dismiss=button('Dismiss','')
+      const cancel=button('취소',''),open=button('사진 열기',''),dismiss=button('닫기','')
       root.setAttribute('role','group');root.setAttribute('aria-label',`Photo ${number}`);status.setAttribute('role','status');meter.setAttribute('aria-label',`Photo ${number} generation progress`)
       cancel.setAttribute('aria-label',`Cancel photo ${number}`);open.setAttribute('aria-label',`Open photo ${number}`);dismiss.setAttribute('aria-label',`Dismiss photo ${number} status`)
       row={data,root,status,meter,steps,cancel,open,dismiss,stopping:false};this.rows.set(data.requestId,row)
-      cancel.onclick=()=>{const current=this.rows.get(data.requestId);if(!current)return;current.stopping=true;current.cancel.disabled=true;current.status.textContent='Stopping photo…';this.actions.cancel(current.data)}
+      cancel.onclick=()=>{const current=this.rows.get(data.requestId);if(!current)return;current.stopping=true;current.cancel.disabled=true;current.status.textContent='사진 중지 중…';this.actions.cancel(current.data)}
       open.onclick=()=>{const current=this.rows.get(data.requestId);if(current)this.actions.open(current.data)}
       dismiss.onclick=()=>{const current=this.rows.get(data.requestId);if(!current||!finished(current.data.phase))return;current.root.remove();this.rows.delete(data.requestId);if(!this.rows.size)this.actions.empty()}
       controls.append(cancel,open,dismiss);root.append(el('strong','',`Photo ${number}`),el('p','pocket-photo-status-scene',data.scene),status,meter,steps,controls);this.list.append(root)
@@ -35,7 +35,7 @@ export class NarrativePhotoStatus {
     const done=finished(data.phase)
     if(data.phase==='cancelling')row.stopping=true
     row.root.dataset.state=done?data.phase:'active'
-    const message=row.stopping&&!done?'Stopping photo…':data.phase==='ready'?'Photo ready · saved to Gallery':data.phase==='failed'?data.message||'Photo generation failed':data.phase==='cancelled'?'Photo generation cancelled':data.message||'Generating photo…'
+    const message=row.stopping&&!done?'사진 중지 중…':data.phase==='ready'?'사진 준비됨 · 갤러리에 저장':data.phase==='failed'?data.message||'사진 생성 실패':data.phase==='cancelled'?'사진 생성 취소됨':data.message||'사진 생성 중…'
     if(row.status.textContent!==message)row.status.textContent=message
     row.meter.hidden=done;row.steps.hidden=done
     if(data.totalSteps&&data.totalSteps>0){row.meter.max=data.totalSteps;row.meter.value=Math.max(0,data.step||0);row.steps.textContent=`${data.step||0} / ${data.totalSteps} steps`}else{row.meter.removeAttribute('value');row.steps.textContent=''}

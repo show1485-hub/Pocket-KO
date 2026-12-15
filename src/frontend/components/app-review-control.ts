@@ -18,7 +18,7 @@ export function renderAppReviewControl(host: ReviewControlHost, task: 'weather-w
   const scope = JSON.stringify([host.chatId, host.characterId])
   const operation = [...host.operations.values()].reverse().find(entry => entry.task === task && host.scopes.get(entry.requestId) === scope)
   const busy = operation && !['complete', 'error'].includes(operation.phase)
-  const action = button(busy ? 'Working…' : label, 'lp-button lp-button-quiet')
+  const action = button(busy ? '작업 중…' : label, 'lp-button lp-button-quiet')
   action.disabled = Boolean(busy) || !host.canGenerate
   action.dataset.operationIdle = label
   if (busy) action.dataset.operationAction = operation.requestId
@@ -27,13 +27,13 @@ export function renderAppReviewControl(host: ReviewControlHost, task: 'weather-w
     const operationRequestId = host.send(type, {})
     host.scopes.set(operationRequestId, scope)
     if (host.scopes.size > 100) host.scopes.delete(host.scopes.keys().next().value!)
-    host.progress({ task, requestId: operationRequestId, phase: 'request', message: 'Starting…' })
+    host.progress({ task, requestId: operationRequestId, phase: 'request', message: '시작 중…' })
     host.render()
   })
   panel.append(action)
   if (busy) {
-    const stop = button('Stop', 'lp-button lp-button-quiet'); stop.dataset.operationStop = operation.requestId
-    stop.addEventListener('click', () => { host.send('lumiphone:cancel_app_review', { operationRequestId: operation.requestId }); host.progress({ ...operation, phase: 'error', message: 'Stopped. Your saved data is unchanged.' }) })
+    const stop = button('중지', 'lp-button lp-button-quiet'); stop.dataset.operationStop = operation.requestId
+    stop.addEventListener('click', () => { host.send('lumiphone:cancel_app_review', { operationRequestId: operation.requestId }); host.progress({ ...operation, phase: 'error', message: '중지됨. 저장된 데이터는 변경되지 않았어요.' }) })
     panel.append(stop)
   }
   if (operation) {

@@ -39,10 +39,10 @@ export function wallpaperImageControl(
   card.setAttribute('aria-label', `${label} wallpaper`)
   const heading = el('div', 'lp-row-between')
   const copy = el('span'); copy.append(el('strong', '', label), el('span', 'lp-copy', resolved.status === 'error' ? `${resolved.sourceLabel} · unavailable` : resolved.sourceLabel))
-  const clear = button('Clear background', 'lp-button lp-button-quiet')
+  const clear = button('배경 지우기', 'lp-button lp-button-quiet')
   clear.setAttribute('aria-label',`Clear ${label} background`)
   clear.addEventListener('click',()=>change({...current,source:null}))
-  const useDefault=personal?button('Use default','lp-button lp-button-quiet'):null
+  const useDefault=personal?button('기본값 사용','lp-button lp-button-quiet'):null
   if(useDefault){useDefault.setAttribute('aria-label',`Use default wallpaper for ${label}`);useDefault.onclick=()=>{current={...current,source:null};inherited=true;if(host.inherit)host.inherit();else host.change(current);sync()}}
   heading.append(copy);if(!personal)heading.append(clear)
   const preview = el('div', 'lp-wallpaper-preview')
@@ -54,16 +54,16 @@ export function wallpaperImageControl(
     preview.style.backgroundImage=url?`linear-gradient(rgba(5,4,8,${current.scrim}),rgba(5,4,8,${current.scrim})),url(${JSON.stringify(url)})`:''
     preview.style.backgroundSize=current.fit==='stretch'?'100% 100%':current.fit
     preview.style.backgroundPosition=`${current.focalX*100}% ${current.focalY*100}%`
-    preview.textContent=url?'':image?.error||'Top/bottom gradient'
-    copy.querySelector('.lp-copy')!.textContent=image?.sourceLabel||(personal&&inherited?'Device default':'Top/bottom gradient')
+    preview.textContent=url?'':image?.error||'상/하 그라데이션'
+    copy.querySelector('.lp-copy')!.textContent=image?.sourceLabel||(personal&&inherited?'기기 기본값':'상/하 그라데이션')
   }
   sync()
   const modes=el('div','lp-wallpaper-modes');if(useDefault)modes.append(useDefault,clear)
   const actions = el('div', 'lp-wallpaper-actions')
-  const presets = button('Pocket Wallpapers', 'lp-button lp-button-quiet lp-wallpaper-presets-button')
-  presets.addEventListener('click', () => showWallpaperGallery(presets, current, target.endsWith('chat') ? 'Chat' : 'Home', change))
+  const presets = button('Pocket 배경화면', 'lp-button lp-button-quiet lp-wallpaper-presets-button')
+  presets.addEventListener('click', () => showWallpaperGallery(presets, current, target.endsWith('chat') ? '채팅' : 'Home', change))
   actions.append(presets)
-  for (const [mode, text] of [['gallery', 'Gallery'], ['upload', 'Upload'], ['url', 'Image URL']] as const) {
+  for (const [mode, text] of [['gallery', '갤러리'], ['upload', '업로드'], ['url', '이미지 URL']] as const) {
     const choose = button(text, 'lp-button lp-button-quiet')
     choose.addEventListener('click', () => host.choose(target, mode))
     actions.appendChild(choose)
@@ -76,10 +76,10 @@ export function wallpaperImageControl(
   fit.addEventListener('change', () => change({ ...current, fit: fit.value as PocketWallpaper['fit'] }))
   const focal = el('div', 'lp-wallpaper-focal')
   focal.append(
-    range('Horizontal focus', wallpaper.focalX, (value) => change({ ...current, focalX: value })),
-    range('Vertical focus', wallpaper.focalY, (value) => change({ ...current, focalY: value })),
-    range('Scrim', wallpaper.scrim, (value) => change({ ...current, scrim: value })),
+    range('가로 초점', wallpaper.focalX, (value) => change({ ...current, focalX: value })),
+    range('세로 초점', wallpaper.focalY, (value) => change({ ...current, focalY: value })),
+    range('스크림', wallpaper.scrim, (value) => change({ ...current, scrim: value })),
   )
-  card.append(heading, preview);if(useDefault)card.append(modes);card.append(actions, disclosure('Adjust wallpaper', fit, focal))
+  card.append(heading, preview);if(useDefault)card.append(modes);card.append(actions, disclosure('배경화면 조정', fit, focal))
   return card
 }

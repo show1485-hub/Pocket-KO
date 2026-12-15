@@ -2,7 +2,7 @@ import { normalizeAvatarFocus } from '../../domain/contacts.js'
 
 /** Same cover/position geometry as the circular preview, baked into a square asset. */
 export function avatarCropRect(width: number, height: number, focus: { x: number; y: number }) {
-  if (!(width > 0 && height > 0)) throw new Error('The photo has no usable dimensions.')
+  if (!(width > 0 && height > 0)) throw new Error('사진에 사용 가능한 크기가 없어요.')
   const position = normalizeAvatarFocus(focus)
   const size = Math.min(width, height)
   return { x: (width - size) * position.x / 100, y: (height - size) * position.y / 100, size }
@@ -17,7 +17,7 @@ export async function cropAvatarPhoto(url: string, focus: { x: number; y: number
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = Math.min(512, crop.size)
   const context = canvas.getContext('2d')
-  if (!context) throw new Error('Avatar framing is unavailable in this browser.')
+  if (!context) throw new Error('이 브라우저에서는 아바타 구도를 쓸 수 없어요.')
   context.drawImage(image, crop.x, crop.y, crop.size, crop.size, 0, 0, canvas.width, canvas.height)
   return canvas.toDataURL('image/png')
 }
