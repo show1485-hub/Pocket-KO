@@ -4,7 +4,7 @@ import { button, el } from '../shared.js'
 export function trackerMenu(anchor: HTMLButtonElement, select: (id: string) => void, dismissed: () => void): () => void {
   const menu = el('div', 'lp-tracker-menu')
   menu.id = `tracker-menu-${uuid()}`
-  menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Tracker actions')
+  menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', '트래커 동작')
   anchor.setAttribute('aria-expanded', 'true'); anchor.setAttribute('aria-controls', menu.id)
   let closed = false
   const close = (restoreFocus = false) => {
@@ -14,7 +14,7 @@ export function trackerMenu(anchor: HTMLButtonElement, select: (id: string) => v
     if (restoreFocus && anchor.isConnected) anchor.focus({ preventScroll: true })
   }
   const outside = (event: Event) => { if (!menu.contains(event.target as Node) && !anchor.contains(event.target as Node)) close() }
-  for (const [label, id] of [['Add new tracker', '__templates'], ['Settings', '__settings']]) {
+  for (const [label, id] of [['새 트래커 추가', '__templates'], ['설정', '__settings']]) {
     const item = button(label, 'lp-tracker-menu-item'); item.setAttribute('role', 'menuitem'); item.tabIndex = -1
     item.addEventListener('click', () => { close(); select(id) }); menu.append(item)
   }

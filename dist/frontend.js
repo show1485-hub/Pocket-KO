@@ -35279,13 +35279,13 @@ function choice(label, values, value) {
   return { control, field: fieldBlock(label, control) };
 }
 function trackerTemplates(host, custom = false) {
-  const { page, content } = host.page(custom ? "Custom Tracker" : "New Tracker", custom ? "Choose what to track" : "Track your story");
-  content.append(el("p", "lp-copy", "Pick a starting point. You can make it yours next."));
+  const { page, content } = host.page(custom ? "커스텀 트래커" : "새 트래커", custom ? "무엇을 추적할지 선택" : "네 스토리를 추적");
+  content.append(el("p", "lp-copy", "시작점을 고르세요. 다음에 나만의 것으로 바꿔요."));
   const grid = el("div", "lp-template-grid");
   if (!custom) {
     const card = button("", "lp-template-card"), mark = el("span", "lp-template-mark");
     mark.append(trackerIcon({ kind: "meter" }));
-    card.append(mark, el("strong", "", "Custom"), el("small", "", "Value, quantity, state, field or timer"));
+    card.append(mark, el("strong", "", "Custom"), el("small", "", "값·수량·상태·필드·타이머"));
     card.addEventListener("click", () => host.select("__custom", "config"));
     grid.append(card);
   }
@@ -35308,31 +35308,31 @@ function trackerEditor(host, current, templateIndex = 9) {
   const seed = normalizeTracker({ ...template.values, target, color: host.accent }, { roleplayNow: host.state.roleplayNow });
   const source = { ...current || seed, ...host.draft };
   let commit = () => {};
-  const { page, content } = host.page(current ? "Edit Tracker" : template.name, "Choose a target and update behavior", { label: host.saving ? "Saving…" : "Save", enabled: !host.saving, callback: () => commit() });
+  const { page, content } = host.page(current ? "트래커 편집" : template.name, "대상과 업데이트 동작 선택", { label: host.saving ? "저장 중…" : "저장", enabled: !host.saving, callback: () => commit() });
   const preview = el("div", "lp-tracker-preview");
   const error = el("p", "lp-warning");
   error.setAttribute("role", "alert");
   error.hidden = true;
   const name = el("input", "lp-input");
   name.value = source.label;
-  const kind = choice("Track", [["meter", "A value"], ["counter", "A quantity"], ["state", "A state"], ["field", "A field"], ["timer", "A timer"]], source.kind === "state" && source.freeText ? "field" : source.kind);
+  const kind = choice("추적", [["meter", "A value"], ["counter", "A quantity"], ["state", "A state"], ["field", "A field"], ["timer", "A timer"]], source.kind === "state" && source.freeText ? "field" : source.kind);
   const targets = [
     { type: "character", id: host.state.characterId, label: host.state.characterName },
     { type: "persona", id: host.state.pocketPersonaActorId, label: host.state.pocketPersona.displayName || "You" },
     ...listPocketActors(host.state).map((actor) => ({ type: "character", id: actor.actorId, label: actor.name })),
     ...listPocketActors(host.state).map((actor) => ({ type: "relationship", id: actor.actorId, label: `You & ${actor.name}` })),
-    { type: "scene", id: "", label: "Current scene" },
+    { type: "scene", id: "", label: "현재 장면" },
     { type: "world", id: "", label: "World" },
-    { type: "custom", id: "", label: "Something else" }
+    { type: "custom", id: "", label: "다른 것" }
   ].filter((entry, index, all) => all.findIndex((other) => other.type === entry.type && other.id === entry.id) === index);
   if (!targets.some((entry) => entry.type === source.target.type && entry.id === source.target.id))
     targets.unshift(source.target);
   const targetIndex = targets.findIndex((entry) => entry.type === source.target.type && entry.id === source.target.id);
-  const belongs = choice("For", targets.map((entry, index) => [String(index), entry.label]), String(targetIndex));
+  const belongs = choice("대상", targets.map((entry, index) => [String(index), entry.label]), String(targetIndex));
   const custom = el("input", "lp-input");
   custom.value = source.target.label;
-  custom.placeholder = "What are we tracking?";
-  const customField = fieldBlock("Target name", custom);
+  custom.placeholder = "무엇을 추적하나요?";
+  const customField = fieldBlock("대상 이름", custom);
   const value = el("input", "lp-input");
   value.type = "number";
   value.step = "any";
@@ -35345,22 +35345,22 @@ Recovering`;
   const fieldValue = el("textarea", "lp-textarea");
   fieldValue.maxLength = 2000;
   fieldValue.value = source.kind === "state" && source.freeText ? source.state : "";
-  const fieldValueBlock = fieldBlock("Field text", fieldValue, "Free text, updated by you or story events.");
-  const state = choice("Current state", [], source.kind === "state" ? source.state : "");
-  const mode = choice("Updates", [["manual", "By hand"], ["model", "Story events"], ["automatic", "Elapsed time"], ["jev", "Tracker judge"]], source.updateMode);
+  const fieldValueBlock = fieldBlock("필드 텍스트", fieldValue, "자유 텍스트, 너나 스토리 이벤트가 갱신.");
+  const state = choice("현재 상태", [], source.kind === "state" ? source.state : "");
+  const mode = choice("업데이트", [["manual", "수동으로"], ["model", "스토리 이벤트"], ["automatic", "경과 시간"], ["jev", "트래커 저지"]], source.updateMode);
   const modeHelp = el("p", "lp-copy lp-tracker-mode-help");
   modeHelp.setAttribute("aria-live", "polite");
   mode.field.append(modeHelp);
   const modelPrompt = el("textarea", "lp-textarea");
   modelPrompt.maxLength = 2000;
   modelPrompt.value = source.modelPrompt || "";
-  modelPrompt.placeholder = "Increase by 1 when a clue is discovered. Reset when the mystery is solved.";
-  const promptField = fieldBlock("Instruction", modelPrompt, "Tell the model when and how to update this tracker. Leave blank to use the default story rules.");
-  const jev = sectionBlock("Tracker judge", "Estimates this value from recent story messages. Uncertain answers keep the current value.");
+  modelPrompt.placeholder = "단서를 발견하면 1 증가. 미스터리가 풀리면 초기화.";
+  const promptField = fieldBlock("지시", modelPrompt, "Tell the model when and how to update this tracker. Leave blank to use the default story rules.");
+  const jev = sectionBlock("트래커 저지", "Estimates this value from recent story messages. Uncertain answers keep the current value.");
   const question = el("textarea", "lp-textarea");
   question.maxLength = 240;
   question.value = source.jev?.question || `What is the current ${source.label.toLowerCase()}?`;
-  question.placeholder = "Ask one specific question about this target.";
+  question.placeholder = "이 대상에 대해 구체적 질문 하나를 하세요.";
   const confidence = el("input", "lp-input");
   confidence.type = "number";
   confidence.min = "0";
@@ -35368,27 +35368,27 @@ Recovering`;
   confidence.step = ".05";
   confidence.value = String(source.jev?.minConfidence ?? 0.65);
   const levels = el("textarea", "lp-textarea");
-  levels.value = ((source.jev?.levels.length) ? source.jev.levels : [{ value: source.min, label: source.bands[0]?.label || "Low" }, { value: (source.min + source.max) / 2, label: source.bands[Math.floor(source.bands.length / 2)]?.label || "Moderate" }, { value: source.max, label: source.bands.at(-1)?.label || "High" }]).map((level) => `${level.value} | ${level.label}`).join(`
+  levels.value = ((source.jev?.levels.length) ? source.jev.levels : [{ value: source.min, label: source.bands[0]?.label || "낮음" }, { value: (source.min + source.max) / 2, label: source.bands[Math.floor(source.bands.length / 2)]?.label || "보통" }, { value: source.max, label: source.bands.at(-1)?.label || "높음" }]).map((level) => `${level.value} | ${level.label}`).join(`
 `);
-  const levelField = fieldBlock("Rubric", levels, "2–10 levels, low to high: value | description. Describe what each level looks like in the story.");
-  jev.body.append(fieldBlock("Question", question), levelField, fieldBlock("Minimum confidence", confidence, "0–1. TypeSafe uses provider confidence; LLM confidence is an estimate."));
+  const levelField = fieldBlock("채점 기준", levels, "2–10 levels, low to high: value | description. Describe what each level looks like in the story.");
+  jev.body.append(fieldBlock("질문", question), levelField, fieldBlock("최소 신뢰도", confidence, "0–1. TypeSafe uses provider confidence; LLM confidence is an estimate."));
   const visible = el("input");
   visible.type = "checkbox";
   visible.checked = source.visibleToModel;
-  const visibleField = controlRow("Include in model context", visible, "Story updates allow the model to change this tracker. Other modes keep it read-only.");
-  const valueField = fieldBlock("Starting value", value);
+  const visibleField = controlRow("모델 맥락에 포함", visible, "Story updates allow the model to change this tracker. Other modes keep it read-only.");
+  const valueField = fieldBlock("시작 값", value);
   const stateFields = el("div", "lp-tracker-config-fields");
-  stateFields.append(fieldBlock("Allowed states", states, "One state per line."), state.field);
-  const basic = sectionBlock("The essentials");
-  basic.body.append(fieldBlock("Name", name), belongs.field, customField, kind.field, valueField, stateFields, fieldValueBlock, mode.field, promptField, visibleField);
-  const clock = choice("Clock", [["roleplay", "Story time"], ["real", "Real time"]], source.clock);
+  stateFields.append(fieldBlock("허용 상태", states, "한 줄에 상태 하나."), state.field);
+  const basic = sectionBlock("기본 요소");
+  basic.body.append(fieldBlock("이름", name), belongs.field, customField, kind.field, valueField, stateFields, fieldValueBlock, mode.field, promptField, visibleField);
+  const clock = choice("시계", [["roleplay", "스토리 시간"], ["real", "실제 시간"]], source.clock);
   const rate = el("input", "lp-input");
   rate.type = "number";
   rate.step = "any";
   rate.value = String(source.ratePerHour);
-  const direction = choice("Direction", [["down", "Count down"], ["up", "Count up"]], source.kind === "timer" ? source.direction : "down");
-  const automatic = sectionBlock("Passing time", "Story time waits when the scene clock is uncertain.");
-  automatic.body.append(clock.field, direction.field, fieldBlock("Change per hour", rate, "Positive adds; negative subtracts. Timers use their chosen direction."));
+  const direction = choice("방향", [["down", "카운트다운"], ["up", "카운트업"]], source.kind === "timer" ? source.direction : "down");
+  const automatic = sectionBlock("흐르는 시간", "장면 시계가 불확실하면 스토리 시간은 멈춰요.");
+  automatic.body.append(clock.field, direction.field, fieldBlock("시간당 변화", rate, "양수는 더하고 음수는 빼요. 타이머는 선택한 방향을 써요."));
   const min = el("input", "lp-input");
   min.type = "number";
   min.step = "any";
@@ -35407,14 +35407,14 @@ Recovering`;
   step.type = "number";
   step.step = "any";
   step.value = String(source.kind === "counter" ? source.step : 1);
-  const stepField = fieldBlock("Step size", step);
+  const stepField = fieldBlock("단계 크기", step);
   const key = el("input", "lp-input");
   key.value = source.key;
   const color = el("input", "lp-color-input");
   color.type = "color";
   color.value = /^#[0-9a-f]{6}$/i.test(source.color) ? source.color : host.accent;
-  const presentation = choice("Display", [], source.presentation);
-  const clinical = sectionBlock("Physical condition details", "Optional story facts. Include units where relevant; unknown values stay blank.");
+  const presentation = choice("표시", [], source.presentation);
+  const clinical = sectionBlock("신체 상태 세부", "선택 스토리 사실. 필요하면 단위 포함; 모르는 값은 비워둬요.");
   const clinicalInputs = CLINICAL_FIELDS.map(([key, label]) => {
     const input = el("input", "lp-input");
     input.value = source.clinical?.[key] || "";
@@ -35422,16 +35422,16 @@ Recovering`;
     clinical.body.append(fieldBlock(label, input));
     return [key, input];
   });
-  const alignment = sectionBlock("Faction poles", "Name the two ends of this tracker’s scale.");
+  const alignment = sectionBlock("파벌 양극", "이 트래커 척도의 양 끝을 이름 지으세요.");
   const lowLabel = el("input", "lp-input");
   lowLabel.value = source.alignment?.lowLabel || "Outlaw";
   lowLabel.maxLength = 80;
   const highLabel = el("input", "lp-input");
   highLabel.value = source.alignment?.highLabel || "Paragon";
   highLabel.maxLength = 80;
-  alignment.body.append(fieldBlock("Low-end faction", lowLabel), fieldBlock("High-end faction", highLabel));
+  alignment.body.append(fieldBlock("하위 파벌", lowLabel), fieldBlock("상위 파벌", highLabel));
   const range = el("div", "lp-tracker-config-fields");
-  range.append(fieldBlock("Minimum", min), fieldBlock("Maximum", max), fieldBlock("Reset value", initial), fieldBlock("Unit", unit), stepField);
+  range.append(fieldBlock("최소", min), fieldBlock("최대", max), fieldBlock("값 초기화", initial), fieldBlock("단위", unit), stepField);
   const bandList = el("div", "lp-band-list");
   const bandRows = [];
   const addBand = (band) => {
@@ -35440,23 +35440,23 @@ Recovering`;
     low.type = "number";
     low.step = "any";
     low.value = String(band.min);
-    low.setAttribute("aria-label", "Band minimum");
+    low.setAttribute("aria-label", "밴드 최소");
     const high = el("input", "lp-input");
     high.type = "number";
     high.step = "any";
     high.value = String(band.max);
-    high.setAttribute("aria-label", "Band maximum");
+    high.setAttribute("aria-label", "밴드 최대");
     const label = el("input", "lp-input");
     label.value = band.label;
-    label.placeholder = "Band name";
-    label.setAttribute("aria-label", "Band name");
+    label.placeholder = "밴드 이름";
+    label.setAttribute("aria-label", "밴드 이름");
     const hue = el("input", "lp-color-input");
     hue.type = "color";
     hue.value = /^#[0-9a-f]{6}$/i.test(band.color) ? band.color : host.accent;
-    hue.setAttribute("aria-label", "Band color");
+    hue.setAttribute("aria-label", "밴드 색");
     const remove = button("×", "lp-button lp-button-quiet");
-    remove.setAttribute("aria-label", "Remove band");
-    const meaning = choice("Meaning", [["neutral", "Neutral"], ["good", "Favorable"], ["bad", "Warning"]], band.meaning || "neutral");
+    remove.setAttribute("aria-label", "밴드 제거");
+    const meaning = choice("의미", [["neutral", "중립"], ["good", "우호적"], ["bad", "경고"]], band.meaning || "neutral");
     meaning.field.classList.add("lp-band-meaning");
     const entry = { row, min: low, max: high, label, color: hue, meaning: meaning.control };
     bandRows.push(entry);
@@ -35470,15 +35470,15 @@ Recovering`;
   };
   for (const band of source.bands)
     addBand(band);
-  const bands = sectionBlock("Meaningful ranges", "Name what each range means. High does not always mean good.");
+  const bands = sectionBlock("의미 있는 범위", "각 범위의 의미를 적으세요. 높음이 항상 좋음은 아니에요.");
   const add = button("＋ Add a range", "lp-button lp-button-quiet");
   add.addEventListener("click", () => {
-    addBand({ min: Number(min.value), max: Number(max.value), label: "New range", color: color.value });
+    addBand({ min: Number(min.value), max: Number(max.value), label: "새 범위", color: color.value });
     remember();
   });
   bands.body.append(bandList, add);
   basic.body.insertBefore(presentation.field, mode.field);
-  const advanced = disclosure("Fine tuning", range, fieldBlock("Color", color), bands.section, fieldBlock("Stable key", key, "Used by model tools. New trackers receive a unique key."));
+  const advanced = disclosure("세부 조정", range, fieldBlock("색", color), bands.section, fieldBlock("고정 키", key, "모델 도구가 사용. 새 트래커는 고유 키를 받아요."));
   const collect = () => {
     const isField = kind.control.value === "field";
     const kindValue = isField ? "state" : kind.control.value;
@@ -35591,11 +35591,11 @@ Recovering`;
       return;
     const save = page.querySelector(".lp-nav-action:last-child");
     save.disabled = true;
-    save.textContent = "Saving…";
+    save.textContent = "저장 중…";
     host.save({ ...draft, id: current?.id, command: current ? "configure" : "create" });
   };
   if (current) {
-    const remove = button("Delete tracker", "lp-button lp-button-danger");
+    const remove = button("트래커 삭제", "lp-button lp-button-danger");
     remove.disabled = host.pending;
     remove.addEventListener("click", () => host.send("lumiphone:delete", { kind: "tracker", id: current.id }));
     content.append(remove);
@@ -35605,12 +35605,12 @@ Recovering`;
 
 // src/frontend/apps/tracker-settings.ts
 function trackerSettings(host) {
-  const { page, content } = host.page("Tracker settings", "Saved with this roleplay");
+  const { page, content } = host.page("트래커 설정", "이 롤플레이와 함께 저장됨");
   const saved = normalizeTrackerContextSettings(host.state.trackerSettings);
   const settings = normalizeTrackerContextSettings(host.draft || saved);
   const delivery = el("select", "lp-select");
   delivery.dataset.trackerContextControl = "delivery";
-  for (const [value, label] of [["injection", "Automatic live injection"], ["macros", "Macros in RP preset"]]) {
+  for (const [value, label] of [["injection", "자동 실시간 주입"], ["macros", "RP 프리셋의 매크로"]]) {
     const option = el("option", "", label);
     option.value = value;
     delivery.append(option);
@@ -35626,19 +35626,19 @@ function trackerSettings(host) {
   prompt.maxLength = TRACKER_PROMPT_LIMIT;
   prompt.value = settings.prompt;
   prompt.dataset.trackerContextControl = "prompt";
-  content.append(fieldBlock("Send tracker context using", delivery, "Choose one delivery path. Automatic injection adds the tracker prompt and live state to each RP request. Macro mode lets your preset choose where they appear."), fieldBlock("Live state context prompt", prompt, "Live tracker data and write permissions are always appended. Leave this blank for data and built-in guidance only."));
-  const reset = button("Restore default prompt", "lp-button lp-button-quiet");
+  content.append(fieldBlock("트래커 맥락 전송 방식", delivery, "Choose one delivery path. Automatic injection adds the tracker prompt and live state to each RP request. Macro mode lets your preset choose where they appear."), fieldBlock("실시간 상태 맥락 프롬프트", prompt, "Live tracker data and write permissions are always appended. Leave this blank for data and built-in guidance only."));
+  const reset = button("기본 프롬프트 복원", "lp-button lp-button-quiet");
   delivery.disabled = prompt.disabled = reset.disabled = host.pending;
   for (const control of placementControls.querySelectorAll("input,select"))
     control.disabled = host.pending;
   const macros = trackerMacroLibrary(host.state);
-  const previewLabel = el("div", "lp-eyebrow", "Live tracker context preview");
+  const previewLabel = el("div", "lp-eyebrow", "실시간 트래커 맥락 미리보기");
   previewLabel.id = `tracker-preview-${uuid()}`;
   const preview = el("pre", "lp-tracker-context-preview");
   preview.tabIndex = 0;
   preview.setAttribute("role", "region");
   preview.setAttribute("aria-labelledby", previewLabel.id);
-  const save = button(host.pending ? "Saving…" : "Save tracker settings");
+  const save = button(host.pending ? "저장 중…" : "트래커 설정 저장");
   save.disabled = host.pending;
   const update = (draft = false) => {
     const next = normalizeTrackerContextSettings({ delivery: delivery.value, prompt: prompt.value, ...placement ? { placement } : {} });
@@ -35649,7 +35649,7 @@ function trackerSettings(host) {
       preview.textContent = context;
     if (draft) {
       host.updateDraft({ ...next });
-      save.textContent = "Save tracker settings";
+      save.textContent = "트래커 설정 저장";
     }
   };
   delivery.addEventListener("change", () => update(true));
@@ -35676,7 +35676,7 @@ function trackerMenu(anchor, select, dismissed) {
   const menu = el("div", "lp-tracker-menu");
   menu.id = `tracker-menu-${uuid()}`;
   menu.setAttribute("role", "menu");
-  menu.setAttribute("aria-label", "Tracker actions");
+  menu.setAttribute("aria-label", "트래커 동작");
   anchor.setAttribute("aria-expanded", "true");
   anchor.setAttribute("aria-controls", menu.id);
   let closed = false;
@@ -35696,7 +35696,7 @@ function trackerMenu(anchor, select, dismissed) {
     if (!menu.contains(event.target) && !anchor.contains(event.target))
       close();
   };
-  for (const [label, id] of [["Add new tracker", "__templates"], ["Settings", "__settings"]]) {
+  for (const [label, id] of [["새 트래커 추가", "__templates"], ["설정", "__settings"]]) {
     const item = button(label, "lp-tracker-menu-item");
     item.setAttribute("role", "menuitem");
     item.tabIndex = -1;
@@ -35731,7 +35731,7 @@ function targetLabel(target) {
 }
 function dashboard(host) {
   let dismissMenu;
-  const { page, content } = host.page("Trackers", "Live roleplay state", { label: "⋯", ariaLabel: "Tracker actions", callback: () => {
+  const { page, content } = host.page("트래커", "실시간 롤플레이 상태", { label: "⋯", ariaLabel: "트래커 동작", callback: () => {
     if (dismissMenu) {
       dismissMenu();
       return;
@@ -35802,7 +35802,7 @@ function dashboard(host) {
   return page;
 }
 function detail(host, tracker) {
-  const { page, content } = host.page(tracker.label, targetLabel(tracker.target), { label: "⚙", callback: () => host.select(tracker.id, "config"), ariaLabel: "Tracker settings" });
+  const { page, content } = host.page(tracker.label, targetLabel(tracker.target), { label: "⚙", callback: () => host.select(tracker.id, "config"), ariaLabel: "트래커 설정" });
   const display = trackerDisplay(tracker, host.state);
   content.appendChild(display);
   if (trackerUsesRealClock(tracker)) {
@@ -35813,12 +35813,12 @@ function detail(host, tracker) {
     host.onCleanup(() => window.clearInterval(timer));
   }
   const policy = el("div", "lp-card lp-tracker-policy");
-  policy.append(el("div", "lp-row-between", ""), el("p", "lp-copy", `${tracker.visibleToModel ? "Visible" : "Hidden"} in model context · ${tracker.allowModelWrite ? "Model may write" : "Model read-only"}`));
+  policy.append(el("div", "lp-row-between", ""), el("p", "lp-copy", `${tracker.visibleToModel ? "Visible" : "Hidden"} in model context · ${tracker.allowModelWrite ? "모델 쓰기 가능" : "모델 읽기 전용"}`));
   policy.appendChild(el("p", "lp-copy", trackerUpdateDescription(tracker.updateMode)));
   if (tracker.pausedReason)
     policy.appendChild(el("p", "lp-warning", tracker.pausedReason));
   if (tracker.updateMode === "jev") {
-    const evaluate = button(host.pending ? "Reading the story…" : "Evaluate with judge", "lp-button lp-button-quiet");
+    const evaluate = button(host.pending ? "스토리 읽는 중…" : "저지로 평가", "lp-button lp-button-quiet");
     evaluate.disabled = host.pending;
     evaluate.addEventListener("click", () => host.send("lumiphone:jev_evaluate", { trackerId: tracker.id }));
     policy.append(evaluate);
@@ -35827,18 +35827,18 @@ function detail(host, tracker) {
   }
   content.appendChild(policy);
   const operations = el("section", "lp-card lp-tracker-operations");
-  operations.appendChild(el("div", "lp-eyebrow", host.pending ? "Updating…" : tracker.kind === "counter" ? "Inventory" : tracker.kind === "timer" ? "Clock controls" : tracker.kind === "state" ? "Choose a state" : "Adjust value"));
+  operations.appendChild(el("div", "lp-eyebrow", host.pending ? "업데이트 중…" : tracker.kind === "counter" ? "인벤토리" : tracker.kind === "timer" ? "시계 조작" : tracker.kind === "state" ? "상태 선택" : "값 조정"));
   operations.setAttribute("aria-busy", String(host.pending));
-  const change = (payload) => host.send("lumiphone:action", { action: "tracker", payload: { trackerId: tracker.id, reason: "Changed in Pocket", ...payload } });
+  const change = (payload) => host.send("lumiphone:action", { action: "tracker", payload: { trackerId: tracker.id, reason: "Pocket에서 변경됨", ...payload } });
   if (tracker.kind === "state" && tracker.freeText) {
     const text = el("textarea", "lp-textarea");
     text.value = tracker.state;
     text.maxLength = 2000;
-    text.setAttribute("aria-label", "Field text");
-    const save = button("Save text", "lp-button");
+    text.setAttribute("aria-label", "필드 텍스트");
+    const save = button("텍스트 저장", "lp-button");
     save.disabled = host.pending;
     save.onclick = () => change({ operation: "set_state", state: text.value });
-    const reset = button("Reset text", "lp-button lp-button-quiet");
+    const reset = button("텍스트 초기화", "lp-button lp-button-quiet");
     reset.disabled = host.pending;
     reset.onclick = () => change({ operation: "reset" });
     operations.append(text, save, reset);
@@ -35865,16 +35865,16 @@ function detail(host, tracker) {
       operations.append(steps);
     }
     if (tracker.kind === "timer" && tracker.updateMode === "automatic") {
-      const pause = button(tracker.clockPaused ? "Resume clock" : "Pause clock");
+      const pause = button(tracker.clockPaused ? "시계 재개" : "시계 일시정지");
       pause.addEventListener("click", () => change({ command: "clock", clockAction: tracker.clockPaused ? "resume" : "pause" }));
-      operations.append(pause, el("p", "lp-copy", tracker.clockPaused ? "Resume from this value, without counting the paused time." : `Runs on ${tracker.clock === "real" ? "real time" : "the story clock"}.`));
+      operations.append(pause, el("p", "lp-copy", tracker.clockPaused ? "일시정지 시간을 세지 않고 이 값에서 재개." : `Runs on ${tracker.clock === "real" ? "real time" : "the story clock"}.`));
     }
     const amount = el("input", "lp-input");
     amount.type = "number";
     amount.step = "any";
     amount.value = String(host.draft?.operationAmount ?? (tracker.kind === "counter" ? tracker.step : 1));
     amount.addEventListener("input", () => host.updateDraft({ ...host.draft, operationAmount: amount.value }));
-    amount.setAttribute("aria-label", "Tracker amount");
+    amount.setAttribute("aria-label", "트래커 수치");
     const row = el("div", "lp-tracker-operation-row");
     for (const [operation, label] of [["subtract", "−"], ["add", "+"], ["set", "Set"]]) {
       const control = button(label);
@@ -35884,11 +35884,11 @@ function detail(host, tracker) {
       });
       row.appendChild(control);
     }
-    const reset = button("Reset", "lp-button lp-button-quiet");
+    const reset = button("초기화", "lp-button lp-button-quiet");
     reset.addEventListener("click", () => change({ operation: "reset" }));
     if (tracker.kind === "counter" || tracker.kind === "timer") {
       const manual = el("details", "lp-tracker-manual");
-      manual.append(el("summary", "", "Adjust precisely"), amount, row);
+      manual.append(el("summary", "", "정밀 조정"), amount, row);
       operations.append(manual, reset);
     } else
       operations.append(amount, row, reset);
@@ -35905,7 +35905,7 @@ function detail(host, tracker) {
     history.appendChild(row);
   }
   if (!tracker.history.length)
-    history.appendChild(el("p", "lp-copy", "No changes recorded yet."));
+    history.appendChild(el("p", "lp-copy", "아직 기록된 변경이 없어요."));
   content.appendChild(history);
   return page;
 }

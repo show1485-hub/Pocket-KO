@@ -57,7 +57,7 @@ function targetLabel(target: TrackerTarget): string { return target.label || tar
 
 function dashboard(host: TrackerViewHost): HTMLDivElement {
   let dismissMenu: (() => void) | undefined
-  const { page, content } = host.page('Trackers', 'Live roleplay state', { label: '⋯', ariaLabel: 'Tracker actions', callback: () => {
+  const { page, content } = host.page('트래커', '실시간 롤플레이 상태', { label: '⋯', ariaLabel: '트래커 동작', callback: () => {
     if (dismissMenu) { dismissMenu(); return }
     dismissMenu = trackerMenu(anchor, id => host.select(id, 'config'), () => { dismissMenu = undefined })
   } })
@@ -113,7 +113,7 @@ function dashboard(host: TrackerViewHost): HTMLDivElement {
 }
 
 function detail(host: TrackerViewHost, tracker: PhoneTracker): HTMLDivElement {
-  const { page, content } = host.page(tracker.label, targetLabel(tracker.target), { label: '⚙', callback: () => host.select(tracker.id, 'config'), ariaLabel: 'Tracker settings' })
+  const { page, content } = host.page(tracker.label, targetLabel(tracker.target), { label: '⚙', callback: () => host.select(tracker.id, 'config'), ariaLabel: '트래커 설정' })
   const display = trackerDisplay(tracker, host.state)
   content.appendChild(display)
   if (trackerUsesRealClock(tracker)) {
@@ -125,24 +125,24 @@ function detail(host: TrackerViewHost, tracker: PhoneTracker): HTMLDivElement {
   const policy = el('div', 'lp-card lp-tracker-policy')
   policy.append(
     el('div', 'lp-row-between', ''),
-    el('p', 'lp-copy', `${tracker.visibleToModel ? 'Visible' : 'Hidden'} in model context · ${tracker.allowModelWrite ? 'Model may write' : 'Model read-only'}`),
+    el('p', 'lp-copy', `${tracker.visibleToModel ? 'Visible' : 'Hidden'} in model context · ${tracker.allowModelWrite ? '모델 쓰기 가능' : '모델 읽기 전용'}`),
   )
   policy.appendChild(el('p', 'lp-copy', trackerUpdateDescription(tracker.updateMode)))
   if (tracker.pausedReason) policy.appendChild(el('p', 'lp-warning', tracker.pausedReason))
   if (tracker.updateMode === 'jev') {
-    const evaluate = button(host.pending ? 'Reading the story…' : 'Evaluate with judge', 'lp-button lp-button-quiet'); evaluate.disabled = host.pending; evaluate.addEventListener('click', () => host.send('lumiphone:jev_evaluate', { trackerId: tracker.id })); policy.append(evaluate)
+    const evaluate = button(host.pending ? '스토리 읽는 중…' : '저지로 평가', 'lp-button lp-button-quiet'); evaluate.disabled = host.pending; evaluate.addEventListener('click', () => host.send('lumiphone:jev_evaluate', { trackerId: tracker.id })); policy.append(evaluate)
     if (tracker.jevResult) policy.append(el('p', tracker.jevResult.status === 'invalid' || tracker.jevResult.status === 'uncertain' ? 'lp-warning' : 'lp-copy', `${tracker.jevResult.message}${tracker.jevResult.confidence === undefined ? '' : ` · ${Math.round(tracker.jevResult.confidence * 100)}%`} · ${tracker.jevResult.evaluatedAt}`))
   }
   content.appendChild(policy)
 
   const operations = el('section', 'lp-card lp-tracker-operations')
-  operations.appendChild(el('div', 'lp-eyebrow', host.pending ? 'Updating…' : tracker.kind === 'counter' ? 'Inventory' : tracker.kind === 'timer' ? 'Clock controls' : tracker.kind === 'state' ? 'Choose a state' : 'Adjust value'))
+  operations.appendChild(el('div', 'lp-eyebrow', host.pending ? '업데이트 중…' : tracker.kind === 'counter' ? '인벤토리' : tracker.kind === 'timer' ? '시계 조작' : tracker.kind === 'state' ? '상태 선택' : '값 조정'))
   operations.setAttribute('aria-busy', String(host.pending))
-  const change = (payload: Record<string, unknown>) => host.send('lumiphone:action', { action: 'tracker', payload: { trackerId: tracker.id, reason: 'Changed in Pocket', ...payload } })
+  const change = (payload: Record<string, unknown>) => host.send('lumiphone:action', { action: 'tracker', payload: { trackerId: tracker.id, reason: 'Pocket에서 변경됨', ...payload } })
   if (tracker.kind === 'state' && tracker.freeText) {
-    const text=el('textarea','lp-textarea'); text.value=tracker.state; text.maxLength=2000; text.setAttribute('aria-label','Field text');
-    const save=button('Save text','lp-button'); save.disabled=host.pending; save.onclick=()=>change({operation:'set_state',state:text.value});
-    const reset=button('Reset text','lp-button lp-button-quiet');reset.disabled=host.pending;reset.onclick=()=>change({operation:'reset'});
+    const text=el('textarea','lp-textarea'); text.value=tracker.state; text.maxLength=2000; text.setAttribute('aria-label','필드 텍스트');
+    const save=button('텍스트 저장','lp-button'); save.disabled=host.pending; save.onclick=()=>change({operation:'set_state',state:text.value});
+    const reset=button('텍스트 초기화','lp-button lp-button-quiet');reset.disabled=host.pending;reset.onclick=()=>change({operation:'reset'});
     operations.append(text,save,reset)
   } else if (tracker.kind === 'state') {
     const choices = el('div', 'lp-state-choices')
@@ -162,23 +162,23 @@ function detail(host: TrackerViewHost, tracker: PhoneTracker): HTMLDivElement {
       operations.append(steps)
     }
     if (tracker.kind === 'timer' && tracker.updateMode === 'automatic') {
-      const pause = button(tracker.clockPaused ? 'Resume clock' : 'Pause clock')
+      const pause = button(tracker.clockPaused ? '시계 재개' : '시계 일시정지')
       pause.addEventListener('click', () => change({ command: 'clock', clockAction: tracker.clockPaused ? 'resume' : 'pause' }))
-      operations.append(pause, el('p', 'lp-copy', tracker.clockPaused ? 'Resume from this value, without counting the paused time.' : `Runs on ${tracker.clock === 'real' ? 'real time' : 'the story clock'}.`))
+      operations.append(pause, el('p', 'lp-copy', tracker.clockPaused ? '일시정지 시간을 세지 않고 이 값에서 재개.' : `Runs on ${tracker.clock === 'real' ? 'real time' : 'the story clock'}.`))
     }
     const amount = el('input', 'lp-input'); amount.type = 'number'; amount.step = 'any'; amount.value = String(host.draft?.operationAmount ?? (tracker.kind === 'counter' ? tracker.step : 1))
     amount.addEventListener('input', () => host.updateDraft({ ...host.draft, operationAmount: amount.value }))
-    amount.setAttribute('aria-label', 'Tracker amount')
+    amount.setAttribute('aria-label', '트래커 수치')
     const row = el('div', 'lp-tracker-operation-row')
     for (const [operation, label] of [['subtract', '−'], ['add', '+'], ['set', 'Set']] as const) {
       const control = button(label)
       control.addEventListener('click', () => { if (amount.value.trim() && Number.isFinite(Number(amount.value))) change({ operation, amount: Number(amount.value) }) })
       row.appendChild(control)
     }
-    const reset = button('Reset', 'lp-button lp-button-quiet')
+    const reset = button('초기화', 'lp-button lp-button-quiet')
     reset.addEventListener('click', () => change({ operation: 'reset' }))
     if (tracker.kind === 'counter' || tracker.kind === 'timer') {
-      const manual = el('details', 'lp-tracker-manual'); manual.append(el('summary', '', 'Adjust precisely'), amount, row); operations.append(manual, reset)
+      const manual = el('details', 'lp-tracker-manual'); manual.append(el('summary', '', '정밀 조정'), amount, row); operations.append(manual, reset)
     } else operations.append(amount, row, reset)
   }
   if (host.pending) for (const control of operations.querySelectorAll<HTMLButtonElement | HTMLInputElement>('button,input')) control.disabled = true
@@ -195,7 +195,7 @@ function detail(host: TrackerViewHost, tracker: PhoneTracker): HTMLDivElement {
     )
     history.appendChild(row)
   }
-  if (!tracker.history.length) history.appendChild(el('p', 'lp-copy', 'No changes recorded yet.'))
+  if (!tracker.history.length) history.appendChild(el('p', 'lp-copy', '아직 기록된 변경이 없어요.'))
   content.appendChild(history)
   return page
 }
