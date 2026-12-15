@@ -1,0 +1,1952 @@
+/* Normalize the Pocket-owned mount wrappers too; a transformed parent distorts the whole device. */
+.pocket-artifact-stack[data-pocket-ui="true"],
+.pocket-inline-anchor[data-pocket-host="true"],
+.pocket-receipt-host[data-pocket-host="true"] {
+  all: revert;
+  font: 400 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: normal;
+  color: #f5f2fb;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  position: static;
+  transform: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.pocket-inline-anchor[data-pocket-host="true"] { margin: 12px 0; }
+.pocket-receipt-host[data-pocket-host="true"] { margin: 8px 0 2px; max-width: min(100%, 460px); }
+.pocket-artifact-stack[data-pocket-ui="true"]::before,
+.pocket-artifact-stack[data-pocket-ui="true"]::after,
+.pocket-inline-anchor[data-pocket-host="true"]::before,
+.pocket-inline-anchor[data-pocket-host="true"]::after,
+.pocket-receipt-host[data-pocket-host="true"]::before,
+.pocket-receipt-host[data-pocket-host="true"]::after { content: none; }
+.pocket-artifact-stack[data-pocket-ui="true"] > .pocket-inline-frame[data-pocket-ui="true"] { margin-inline: auto; }
+
+/* Pocket owns its inline UI; host prose/theme rules must not become phone chrome. */
+.pocket-inline-frame[data-pocket-ui="true"] {
+  all: revert;
+  display: block;
+  isolation: isolate;
+  color-scheme: dark;
+  font: 400 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--pk-screen-text, #f7f5fb);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  text-shadow: none;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  --pk-accent: var(--pocket-inline-accent, #8b7dff);
+  --pk-outgoing: var(--pocket-inline-accent, #6a5ce0);
+  --pk-on-accent: #ffffff;
+  --pk-bezel-a: #44404c;
+  --pk-bezel-b: #16141b;
+  --pk-bezel-border: rgba(255, 255, 255, .14);
+  --pk-screen-bg: #111016;
+  --pk-screen-text: #f7f5fb;
+  --pk-screen-muted: #9b95a8;
+  --pk-surface: rgba(29, 26, 36, .88);
+  --pk-surface-solid: #1e1b26;
+  --pk-surface-2: #2b2735;
+  --pk-bubble-in: #272330;
+  --pk-bubble-in-text: #f3eff9;
+  --pk-border: rgba(255, 255, 255, .09);
+  --pk-border-strong: rgba(255, 255, 255, .15);
+  --pk-glass: rgba(31, 28, 40, .74);
+  --pk-glass-highlight: rgba(255, 255, 255, .09);
+  --pk-wallpaper-1: #1a1630;
+  --pk-wallpaper-2: #123a4a;
+  --pk-chat-1: #13111c;
+  --pk-chat-2: #0a090e;
+  --pk-island: #050507;
+  --pk-status-color: rgba(255, 255, 255, .92);
+  --pk-home-bar: rgba(255, 255, 255, .58);
+  --pk-shadow: 0 18px 44px rgba(0, 0, 0, .38), 0 4px 14px rgba(0, 0, 0, .24);
+  --pk-live: #3ce086;
+  --pk-missed: #ff697e;
+  --pk-danger: #d94c5f;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"][data-theme="porcelain"] {
+  color-scheme: light;
+  --pk-bezel-a: #e3deda;
+  --pk-bezel-b: #b9b2ab;
+  --pk-bezel-border: rgba(255, 255, 255, .72);
+  --pk-screen-bg: #f4f2ef;
+  --pk-screen-text: #1f1c25;
+  --pk-screen-muted: #6c6674;
+  --pk-surface: rgba(255, 255, 255, .88);
+  --pk-surface-solid: #ffffff;
+  --pk-surface-2: #e7e2dc;
+  --pk-bubble-in: #ffffff;
+  --pk-bubble-in-text: #221f29;
+  --pk-border: rgba(35, 28, 46, .1);
+  --pk-border-strong: rgba(35, 28, 46, .16);
+  --pk-glass: rgba(255, 255, 255, .78);
+  --pk-glass-highlight: rgba(255, 255, 255, .85);
+  --pk-wallpaper-1: #e5dfd9;
+  --pk-wallpaper-2: #c6d4e6;
+  --pk-chat-1: #eae5f7;
+  --pk-chat-2: #f7f5f2;
+  --pk-island: #16141a;
+  --pk-status-color: rgba(28, 24, 34, .9);
+  --pk-home-bar: rgba(28, 24, 34, .36);
+  --pk-shadow: 0 16px 38px rgba(10, 8, 18, .24), 0 4px 12px rgba(0, 0, 0, .14);
+  --pk-live: #159b52;
+  --pk-missed: #d63651;
+  --pk-danger: #d63651;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"][data-theme="rose"] {
+  --pk-bezel-a: #543e46;
+  --pk-bezel-b: #1e1518;
+  --pk-bezel-border: rgba(255, 206, 173, .18);
+  --pk-screen-bg: #171216;
+  --pk-screen-text: #fff5ec;
+  --pk-screen-muted: #cbb1a7;
+  --pk-surface: rgba(41, 30, 37, .9);
+  --pk-surface-solid: #281e25;
+  --pk-surface-2: #3b2c33;
+  --pk-bubble-in: #34262e;
+  --pk-bubble-in-text: #fff4ea;
+  --pk-border: rgba(255, 201, 160, .14);
+  --pk-border-strong: rgba(255, 201, 160, .24);
+  --pk-glass: rgba(48, 34, 42, .74);
+  --pk-glass-highlight: rgba(255, 224, 200, .1);
+  --pk-wallpaper-1: #5a4663;
+  --pk-wallpaper-2: #8a5648;
+  --pk-chat-1: #2f2128;
+  --pk-chat-2: #171216;
+  --pk-island: #080608;
+  --pk-status-color: rgba(255, 245, 236, .92);
+  --pk-home-bar: rgba(255, 245, 236, .48);
+  --pk-live: #76e3a8;
+  --pk-missed: #ff7c8e;
+  --pk-danger: #d95264;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"][data-theme="forest"] {
+  --pk-bezel-a: #2c473a;
+  --pk-bezel-b: #080f0b;
+  --pk-bezel-border: rgba(187, 255, 224, .16);
+  --pk-screen-bg: #0a130e;
+  --pk-screen-text: #f0fff7;
+  --pk-screen-muted: #93b3a2;
+  --pk-surface: rgba(18, 35, 27, .9);
+  --pk-surface-solid: #12241b;
+  --pk-surface-2: #1c382b;
+  --pk-bubble-in: #183024;
+  --pk-bubble-in-text: #eefcf5;
+  --pk-border: rgba(190, 255, 222, .11);
+  --pk-border-strong: rgba(190, 255, 222, .2);
+  --pk-glass: rgba(20, 42, 32, .74);
+  --pk-glass-highlight: rgba(204, 255, 224, .08);
+  --pk-wallpaper-1: #133829;
+  --pk-wallpaper-2: #1c5b43;
+  --pk-chat-1: #0c2117;
+  --pk-chat-2: #060d09;
+  --pk-island: #030705;
+  --pk-status-color: rgba(240, 255, 247, .92);
+  --pk-home-bar: rgba(240, 255, 247, .45);
+  --pk-live: #63d8a4;
+  --pk-missed: #ff7a8f;
+  --pk-danger: #d64e62;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"][data-theme="pink"] {
+  color-scheme: light;
+  --pk-bezel-a: #ff9dd2;
+  --pk-bezel-b: #df69a8;
+  --pk-bezel-border: rgba(255, 255, 255, .65);
+  --pk-screen-bg: #fff2f8;
+  --pk-screen-text: #3a122c;
+  --pk-screen-muted: #7d4c68;
+  --pk-surface: rgba(255, 255, 255, .88);
+  --pk-surface-solid: #ffffff;
+  --pk-surface-2: #fbdced;
+  --pk-bubble-in: #ffffff;
+  --pk-bubble-in-text: #3a122c;
+  --pk-border: rgba(74, 20, 54, .11);
+  --pk-border-strong: rgba(74, 20, 54, .18);
+  --pk-glass: rgba(255, 244, 250, .82);
+  --pk-glass-highlight: rgba(255, 255, 255, .9);
+  --pk-wallpaper-1: #ffabd7;
+  --pk-wallpaper-2: #ffd9ec;
+  --pk-chat-1: #ffe2f1;
+  --pk-chat-2: #fff6fa;
+  --pk-island: #281020;
+  --pk-status-color: rgba(58, 18, 44, .9);
+  --pk-home-bar: rgba(58, 18, 44, .34);
+  --pk-shadow: 0 18px 40px rgba(32, 8, 24, .22);
+  --pk-live: #159b52;
+  --pk-missed: #cf2850;
+  --pk-danger: #cf2850;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] :where(div, span, strong, button, input, textarea, img, time, p, i) {
+  all: revert;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-style: normal;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  text-shadow: none;
+  text-align: inherit;
+  white-space: normal;
+  overflow-wrap: inherit;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"],
+.pocket-inline-frame[data-pocket-ui="true"] *,
+.pocket-inline-frame[data-pocket-ui="true"] *::before,
+.pocket-inline-frame[data-pocket-ui="true"] *::after {
+  box-sizing: border-box;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"]::before,
+.pocket-inline-frame[data-pocket-ui="true"]::after,
+.pocket-inline-frame[data-pocket-ui="true"] *::before,
+.pocket-inline-frame[data-pocket-ui="true"] *::after {
+  all: revert;
+  content: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] :where(button, input, textarea) {
+  appearance: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] :where(svg) {
+  display: inline-block;
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  filter: none;
+  text-transform: none;
+  letter-spacing: inherit;
+  text-shadow: none;
+  transform: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--pk-accent) 72%, white 12%);
+  outline-offset: 2px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"][data-appearance="cards"] {
+  width: min(100%, 440px);
+  color: var(--pk-screen-text);
+  border-radius: 17px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+  overflow: hidden;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"][data-appearance="cards"] .pk-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 17px;
+  background: var(--pk-screen-bg);
+  border: 1px solid var(--pk-border-strong);
+  color: var(--pk-screen-text);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-screen[data-wallpaper="lock"] {
+  background:
+    radial-gradient(circle at 82% 12%, color-mix(in srgb, var(--pk-accent) 28%, transparent), transparent 45%),
+    radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--pk-wallpaper-2) 60%, transparent), transparent 55%),
+    linear-gradient(150deg, var(--pk-wallpaper-1) 0%, var(--pk-screen-bg) 78%);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-screen[data-wallpaper="chat"] {
+  background:
+    radial-gradient(circle at 75% 0%, color-mix(in srgb, var(--pk-accent) 12%, transparent), transparent 42%),
+    linear-gradient(175deg, var(--pk-chat-1) 0%, var(--pk-chat-2) 100%);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-inline-artifact,
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-inline-batch {
+  width: 100%;
+  min-width: 0;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] button.pocket-inline-artifact {
+  cursor: pointer;
+}
+
+/* Shared avatars & micro app tiles */
+.pocket-inline-frame[data-pocket-ui="true"] .pk-avatar-wrap {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-inline-avatar,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 760;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--av-color, var(--pk-accent)) 84%, #fff), color-mix(in srgb, var(--av-color, var(--pk-accent)) 62%, #14111c));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 10px rgba(0, 0, 0, .18);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-inline-avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-inline-avatar img,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-app-corner-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #4ee580, #12aa4b);
+  color: #fff;
+  border: 1.5px solid var(--pk-surface-solid);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .28);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-app-corner-badge svg {
+  width: 9px;
+  height: 9px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-app-corner-badge[data-app="phone"] {
+  background: linear-gradient(145deg, #4ae188, #149d52);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-app-corner-badge[data-app="missed"] {
+  background: linear-gradient(145deg, #ff7086, #cc2f48);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-app-tile {
+  width: 16px;
+  height: 16px;
+  border-radius: 4.5px;
+  display: inline-grid;
+  place-items: center;
+  background: linear-gradient(145deg, #4ae188, #149d52);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+  flex: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-app-tile svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* Lock-screen notification strip (received & observed scene cards) */
+.pocket-inline-frame[data-pocket-ui="true"] .pk-lock-body {
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-lock-device-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px 6px;
+  background: color-mix(in srgb, var(--pk-surface) 70%, transparent);
+  border-bottom: 1px solid var(--pk-border);
+  font-size: 11px;
+  color: var(--pk-screen-muted);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-lock-owner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pk-glass);
+  border: 1px solid var(--pk-border);
+  color: var(--pk-screen-text);
+  font-size: 10.5px;
+  font-weight: 650;
+  backdrop-filter: blur(10px);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-lock-owner-pill svg {
+  width: 10px;
+  height: 10px;
+  opacity: .78;
+  flex: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-lock-clock-mini {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--pk-screen-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-notif-card {
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] button.pk-notif-card:hover {
+  background: color-mix(in srgb, var(--pk-accent) 7%, transparent);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-notif-main {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-notif-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-notif-open-sender {
+  order: 1;
+  min-width: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-notif-sender {
+  order: 1;
+  font-size: 13px;
+  font-weight: 740;
+  color: var(--pk-screen-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-notif-meta {
+  order: 2;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--pk-screen-muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-notif-text {
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: color-mix(in srgb, var(--pk-screen-text) 90%, transparent);
+  overflow-wrap: anywhere;
+}
+
+/* Cropped Messages Viewport (sent & batch scene cards) */
+.pocket-inline-frame[data-pocket-ui="true"] .pk-app-nav {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--pk-surface) 92%, transparent);
+  border-bottom: 1px solid var(--pk-border);
+  backdrop-filter: blur(16px);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-app-nav-button {
+  cursor: pointer;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--pk-accent);
+  padding: 0;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-nav-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-nav-btn.is-action {
+  background: var(--pk-surface-2);
+  width: 26px;
+  height: 26px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-nav-btn.is-action svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-nav-identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-nav-identity .pocket-inline-avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-group-stack {
+  position: relative;
+  width: 32px;
+  height: 26px;
+  flex: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-group-stack .pocket-inline-avatar,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-group-stack .pocket-phone-avatar {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  font-size: 9px;
+  border: 1.5px solid var(--pk-surface-solid);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-group-stack .pocket-inline-avatar:first-child,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-group-stack .pocket-phone-avatar:first-child {
+  left: 0;
+  top: 0;
+  z-index: 2;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-group-stack .pocket-inline-avatar:last-child,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-group-stack .pocket-phone-avatar:last-child {
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-nav-titles {
+  min-width: 0;
+  display: grid;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-nav-name {
+  font-size: 12.5px;
+  font-weight: 740;
+  line-height: 1.2;
+  color: var(--pk-screen-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-nav-sub {
+  font-size: 9.5px;
+  font-weight: 560;
+  color: var(--pk-screen-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-sent-card,
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-inline-chat-transcript {
+  display: flex;
+  flex-direction: column;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-thread-canvas {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  width: 100%;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row[data-direction="sent"] {
+  justify-content: flex-end;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row[data-continuation="false"]:not(:first-child) {
+  margin-top: 4px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row[data-continuation="true"] .pocket-inline-avatar {
+  visibility: hidden;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row .pocket-inline-avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 82%;
+  min-width: 0;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row[data-direction="sent"] .pk-msg-col {
+  align-items: flex-end;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-sender {
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 4px;
+  color: var(--speaker-accent, var(--pk-screen-muted));
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-bubble {
+  padding: 8px 11px;
+  font-size: 12.5px;
+  line-height: 1.42;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--pk-bubble-in);
+  color: var(--pk-bubble-in-text);
+  border: 1px solid var(--pk-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+  overflow-wrap: anywhere;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row[data-continuation="true"] .pk-bubble {
+  border-radius: 6px 16px 16px 16px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row[data-direction="sent"] .pk-bubble {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--pk-outgoing, var(--pk-accent)) 92%, #fff 8%), var(--pk-outgoing, var(--pk-accent)));
+  color: #ffffff;
+  border-color: transparent;
+  border-radius: 16px 16px 5px 16px;
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--pk-accent) 26%, transparent), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row[data-direction="sent"][data-continuation="true"] .pk-bubble {
+  border-radius: 16px 6px 16px 16px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-delivery-receipt {
+  align-self: flex-end;
+  font-size: 9.5px;
+  font-weight: 660;
+  color: var(--pk-screen-muted);
+  margin: 1px 3px 0;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-inline-batch {
+  display: flex;
+  flex-direction: column;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-thread-more-btn {
+  align-self: center;
+  margin: 2px auto 10px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border-strong);
+  color: var(--pk-accent);
+  font-size: 10.5px;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-thread-more-btn:hover {
+  background: var(--pk-surface-2);
+}
+
+/* Inline Audio Pill (shared across scene cards & full phone inserts) */
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-pill {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  min-width: min(176px, 100%);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-play {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pk-outgoing, var(--pk-accent));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-play:disabled {
+  opacity: .58;
+  cursor: default;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row[data-direction="sent"] .pk-voice-play,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-message[data-direction="sent"] .pk-voice-play {
+  background: rgba(255, 255, 255, .24);
+  color: #ffffff;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-play svg {
+  width: 11px;
+  height: 11px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-wave {
+  flex: 1 1 auto;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-wave i {
+  display: block;
+  flex: 0 0 3px;
+  width: 3px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: .38;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-pill.is-playing .pk-voice-wave i {
+  opacity: .94;
+  animation: pk-voice-pulse .7s ease-in-out infinite alternate;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-pill.is-playing .pk-voice-wave i:nth-child(odd) {
+  animation-delay: .15s;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-pill.is-playing .pk-voice-wave i:nth-child(3n) {
+  animation-delay: .3s;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-dur {
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: .78;
+  flex: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-status {
+  font-size: 10px;
+  font-weight: 620;
+  color: var(--pk-missed);
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--pk-missed) 12%, transparent);
+  width: max-content;
+  max-width: 100%;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-status:empty {
+  display: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-transcript-toggle {
+  padding: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 660;
+  color: inherit;
+  opacity: .78;
+  text-align: left;
+  width: max-content;
+  cursor: pointer;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-transcript-toggle:hover {
+  opacity: 1;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-transcript-toggle svg {
+  width: 11px;
+  height: 11px;
+  opacity: .85;
+  flex: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-transcript {
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 12px;
+  line-height: 1.44;
+  opacity: .94;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-transcript p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Live Activity Standby Call Card (scene cards) & shared Call Screen tokens */
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-screen {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-screen[data-call-status="connected"] {
+  background:
+    radial-gradient(circle at 22% 24%, color-mix(in srgb, var(--pk-live) 20%, transparent), transparent 48%),
+    radial-gradient(circle at 82% 76%, color-mix(in srgb, var(--pk-accent) 22%, transparent), transparent 52%),
+    linear-gradient(155deg, color-mix(in srgb, var(--pk-wallpaper-1) 85%, var(--pk-screen-bg)), var(--pk-screen-bg) 82%);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-screen[data-call-status="missed"] {
+  background:
+    radial-gradient(circle at 18% 28%, color-mix(in srgb, var(--pk-missed) 22%, transparent), transparent 50%),
+    linear-gradient(155deg, color-mix(in srgb, var(--pk-missed) 9%, var(--pk-screen-bg)), var(--pk-screen-bg) 80%);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-screen[data-call-status="ended"] {
+  background:
+    radial-gradient(circle at 75% 15%, color-mix(in srgb, var(--pk-accent) 12%, transparent), transparent 48%),
+    linear-gradient(160deg, var(--pk-surface-solid), var(--pk-screen-bg));
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-card {
+  padding: 11px 13px;
+  display: grid;
+  gap: 10px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 680;
+  color: var(--pk-screen-muted);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-body .pocket-inline-avatar {
+  width: 42px;
+  height: 42px;
+  font-size: 15px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-info {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-callkit-name {
+  font-size: 14px;
+  font-weight: 760;
+  color: var(--pk-screen-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-sub {
+  font-size: 11px;
+  color: var(--pk-screen-muted);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-track {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-track i {
+  display: block;
+  width: 2.5px;
+  border-radius: 99px;
+  background: var(--pk-screen-muted);
+  opacity: .35;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-screen[data-call-status="connected"] .pk-standby-track i {
+  background: var(--pk-live);
+  opacity: .9;
+  animation: pk-eq .85s ease-in-out infinite alternate;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-screen[data-call-status="connected"] .pk-standby-track i:nth-child(even) {
+  animation-delay: .2s;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-screen[data-call-status="missed"] .pk-standby-track i {
+  background: var(--pk-missed);
+  opacity: .55;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-standby-chips {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-avatar-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-screen[data-call-status="connected"] .pk-call-avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--pk-live) 55%, transparent);
+  animation: pk-ring-pulse 1.8s ease-out infinite;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-screen[data-call-status="missed"] .pk-call-avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--pk-missed) 58%, transparent);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-eq i {
+  display: block;
+  width: 2px;
+  border-radius: 99px;
+  background: var(--pk-live);
+  animation: pk-eq .78s ease-in-out infinite alternate;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-eq i:nth-child(1) { height: 5px; animation-delay: 0s; }
+.pocket-inline-frame[data-pocket-ui="true"] .pk-eq i:nth-child(2) { height: 11px; animation-delay: .14s; }
+.pocket-inline-frame[data-pocket-ui="true"] .pk-eq i:nth-child(3) { height: 7px; animation-delay: .28s; }
+.pocket-inline-frame[data-pocket-ui="true"] .pk-eq i:nth-child(4) { height: 12px; animation-delay: .1s; }
+.pocket-inline-frame[data-pocket-ui="true"] .pk-eq i:nth-child(5) { height: 6px; animation-delay: .22s; }
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 680;
+  background: var(--pk-glass);
+  border: 1px solid var(--pk-border);
+  color: var(--pk-screen-text);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-chip svg {
+  width: 10px;
+  height: 10px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-chip.is-live {
+  color: var(--pk-live);
+  background: color-mix(in srgb, var(--pk-live) 13%, var(--pk-glass));
+  border-color: color-mix(in srgb, var(--pk-live) 34%, transparent);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-chip.is-missed {
+  color: var(--pk-missed);
+  background: color-mix(in srgb, var(--pk-missed) 14%, var(--pk-glass));
+  border-color: color-mix(in srgb, var(--pk-missed) 34%, transparent);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-hud-dock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-btn {
+  border: 1px solid var(--pk-border-strong);
+  background: var(--pk-glass);
+  color: var(--pk-screen-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 660;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] button.pk-call-btn {
+  cursor: pointer;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] button.pk-call-btn:hover {
+  border-color: var(--pk-accent);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-btn.is-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-btn.is-pill {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-btn.is-active {
+  background: var(--pk-screen-text);
+  color: var(--pk-screen-bg);
+  border-color: transparent;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-btn.is-danger {
+  background: linear-gradient(145deg, #e05264, #b53245);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(181, 50, 69, .35);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-call-btn.is-answer {
+  background: linear-gradient(145deg, #27c771, #139650);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(19, 150, 80, .3);
+}
+
+/* Full-phone renderer */
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device {
+  box-sizing: border-box;
+  width: min(360px, 92vw);
+  aspect-ratio: 9 / 18.4;
+  padding: 5px;
+  color: var(--pk-screen-text);
+  background: linear-gradient(145deg, var(--pk-bezel-a) 0%, var(--pk-bezel-b) 55%, var(--pk-bezel-a) 100%);
+  border: 1px solid var(--pk-bezel-border);
+  border-radius: 42px;
+  box-shadow: var(--pk-shadow), inset 0 1px 0 rgba(255, 255, 255, .18);
+  overflow: hidden;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--pk-screen-text);
+  background: var(--pk-screen-bg);
+  border-radius: 36px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-status {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  flex: 0 0 35px;
+  padding: 0 17px;
+  color: var(--pk-status-color);
+  font-size: 10px;
+  font-weight: 720;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-status-time {
+  justify-self: start;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-island {
+  min-width: 76px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--pk-island);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 1px 2px rgba(0, 0, 0, .2);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-island[data-call="connected"] {
+  min-width: 92px;
+  background: #060908;
+  border: 1px solid rgba(60, 224, 134, .35);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-island[data-call="missed"] {
+  min-width: 84px;
+  border: 1px solid rgba(255, 105, 126, .35);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-island-dot {
+  width: 4px;
+  height: 4px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #1c284f;
+  box-shadow: inset 0 0 0 1px #2f4585;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-island-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+  height: 9px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-island-wave i {
+  display: block;
+  width: 1.5px;
+  border-radius: 99px;
+  background: #3ce086;
+  animation: pk-eq .9s ease-in-out infinite alternate;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-island-wave i:nth-child(1) { height: 4px; animation-delay: 0s; }
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-island-wave i:nth-child(2) { height: 8px; animation-delay: .18s; }
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-island-wave i:nth-child(3) { height: 5px; animation-delay: .35s; }
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-indicators {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 5px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-indicators svg {
+  width: 13px;
+  height: 13px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-indicators svg:last-child {
+  width: 18px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-home-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  width: 92px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--pk-home-bar);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+}
+
+/* Lock screen */
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-lock {
+  background:
+    radial-gradient(circle at 68% 8%, color-mix(in srgb, var(--pk-accent) 28%, transparent), transparent 34%),
+    radial-gradient(circle at 18% 44%, color-mix(in srgb, var(--pk-wallpaper-2) 55%, transparent), transparent 44%),
+    linear-gradient(155deg, var(--pk-wallpaper-1) 0%, var(--pk-screen-bg) 82%);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-lock[data-custom-wallpaper="true"] {
+  color: #ffffff;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-lock[data-custom-wallpaper="true"] .pocket-phone-status,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-lock[data-custom-wallpaper="true"] .pocket-phone-clock {
+  color: #ffffff;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-lock[data-custom-wallpaper="true"] .pocket-phone-lock-label,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-lock[data-custom-wallpaper="true"] .pocket-phone-lock-caption {
+  color: rgba(255, 255, 255, .78);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-lock-hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 36px 18px 22px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-lock-label {
+  color: var(--pk-screen-muted);
+  font-size: 11px;
+  font-weight: 580;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-clock {
+  color: var(--pk-screen-text);
+  font-size: 54px;
+  font-weight: 280;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-clock[data-precision="approximate"],
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-clock[data-precision="unknown"] {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-lock-caption {
+  color: var(--pk-screen-muted);
+  font-size: 12px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-notification {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: calc(100% - 26px);
+  margin: 0 13px;
+  padding: 12px 13px;
+  color: var(--pk-screen-text);
+  text-align: left;
+  font: inherit;
+  background: var(--pk-glass);
+  border: 1px solid var(--pk-border-strong);
+  border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .18), inset 0 1px 0 var(--pk-glass-highlight);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device button.pocket-phone-notification {
+  cursor: pointer;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-notification-app {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pk-screen-muted);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-notification-app svg {
+  width: 14px;
+  height: 14px;
+  color: var(--pk-accent);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-notif-time {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--pk-screen-muted);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-notif-open-chip {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--pk-border-strong);
+  background: var(--pk-surface);
+  color: var(--pk-accent);
+  font-size: 9.5px;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-notification-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-notification-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-notification-sender {
+  font-size: 13px;
+  font-weight: 760;
+  color: var(--pk-screen-text);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-notification-copy {
+  display: -webkit-box;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--pk-screen-text) 90%, transparent);
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+/* Open chat inside Full Phone */
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-chat {
+  background:
+    radial-gradient(circle at 75% 0%, color-mix(in srgb, var(--pk-accent) 12%, transparent), transparent 42%),
+    linear-gradient(175deg, var(--pk-chat-1) 0%, var(--pk-chat-2) 100%);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-app-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  align-items: center;
+  flex: 0 0 60px;
+  width: 100%;
+  padding: 6px 10px;
+  color: var(--pk-screen-text);
+  text-align: center;
+  font: inherit;
+  background: color-mix(in srgb, var(--pk-surface) 92%, transparent);
+  border-bottom: 1px solid var(--pk-border);
+  backdrop-filter: blur(16px);
+  cursor: pointer;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-header-back,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-header-action {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--pk-accent);
+  border-radius: 50%;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-header-back svg,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-header-action svg {
+  width: 19px;
+  height: 19px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-header-action {
+  background: var(--pk-surface-2);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-header-identity {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  justify-self: center;
+  column-gap: 8px;
+  min-width: 0;
+  text-align: left;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-header-identity .pocket-phone-avatar,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-header-identity .pk-group-stack {
+  grid-row: 1 / 3;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-conversation-title {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 760;
+  line-height: 1.2;
+  color: var(--pk-screen-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-subtitle {
+  color: var(--pk-screen-muted);
+  font-size: 9.5px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-thread {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 12px 18px;
+  scrollbar-color: var(--pk-border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-thread::-webkit-scrollbar {
+  width: 5px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-thread::-webkit-scrollbar-thumb {
+  background: var(--pk-border-strong);
+  border-radius: 999px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-thread::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-message {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-message[data-continuation="false"] {
+  margin-top: 4px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-message[data-direction="sent"] {
+  justify-content: flex-end;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-message[data-continuation="true"] .pocket-phone-avatar {
+  visibility: hidden;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-message .pocket-phone-avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 10px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-message-content {
+  display: flex;
+  max-width: 78%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-sender {
+  margin-left: 4px;
+  color: var(--speaker-accent, var(--pk-screen-muted));
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-bubble {
+  display: block;
+  padding: 9px 12px;
+  color: var(--pk-bubble-in-text);
+  font-size: 12px;
+  line-height: 1.42;
+  background: var(--pk-bubble-in);
+  border: 1px solid var(--pk-border);
+  border-radius: 6px 15px 15px 15px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .1);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-message[data-direction="sent"] .pocket-phone-bubble {
+  color: #ffffff;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--pk-outgoing, var(--pk-accent)) 92%, #fff 8%), var(--pk-outgoing, var(--pk-accent)));
+  border-color: transparent;
+  border-radius: 15px 15px 5px 15px;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--pk-accent) 26%, transparent), inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-delivery {
+  align-self: flex-end;
+  margin: -3px 3px 0 0;
+  color: var(--pk-screen-muted);
+  font-size: 8.5px;
+  font-weight: 680;
+  text-transform: uppercase;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-composer {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 30px;
+  align-items: center;
+  flex: 0 0 58px;
+  gap: 7px;
+  padding: 7px 10px 18px;
+  background: color-mix(in srgb, var(--pk-surface) 88%, transparent);
+  border-top: 1px solid var(--pk-border);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-composer-action,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-composer-send {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--pk-screen-muted);
+  background: var(--pk-surface-2);
+  border: 1px solid var(--pk-border);
+  border-radius: 50%;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-composer-send {
+  color: #ffffff;
+  background: var(--pk-outgoing, var(--pk-accent));
+  border-color: transparent;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-composer-action svg,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-composer-send svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-composer-field {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 30px;
+  padding: 0 11px;
+  color: var(--pk-screen-muted);
+  font-size: 11px;
+  background: var(--pk-screen-bg);
+  border: 1px solid var(--pk-border-strong);
+  border-radius: 999px;
+}
+
+/* Full Phone Call Screen: iOS Contact Poster + Adapted Live Activity Dock */
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 12px 0;
+  flex: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-call-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  flex: none;
+  padding: 4px;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-call-header .pocket-phone-header-back {
+  width: 22px;
+  height: 22px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-call-header .pocket-phone-app-label {
+  color: var(--pk-accent);
+  font-size: 11.5px;
+  font-weight: 660;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-call {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 14px 22px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 8px 0;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 660;
+  color: var(--pk-screen-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-call[data-call-status="connected"] .pk-ios-kicker {
+  color: var(--pk-live);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-call[data-call-status="missed"] .pk-ios-kicker {
+  color: var(--pk-missed);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-name {
+  font-size: 27px;
+  font-weight: 780;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  color: var(--pk-screen-text);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-portrait {
+  margin: 14px 0 8px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-portrait::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--caller-glow, var(--pk-accent)) 32%, transparent), transparent 68%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-portrait .pk-call-avatar-ring {
+  position: relative;
+  z-index: 1;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-portrait .pocket-phone-avatar {
+  width: 102px;
+  height: 102px;
+  font-size: 34px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-dock {
+  margin-top: auto;
+  padding: 11px 12px 12px;
+  border-radius: 22px;
+  background: var(--pk-glass);
+  border: 1px solid var(--pk-border-strong);
+  backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .2), inset 0 1px 0 var(--pk-glass-highlight);
+  display: grid;
+  gap: 11px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--pk-border);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pk-ios-activity-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 680;
+  color: var(--pk-screen-muted);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-call-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  justify-items: center;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-call-controls[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-call-control {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  font-weight: 620;
+  color: var(--pk-screen-muted);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-call-control .pk-call-btn.is-circle {
+  width: 42px;
+  height: 42px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-call-control .pk-call-btn.is-circle svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Between-turn connectors stay compact even when prose artifacts use Full Phone. */
+.pocket-receipt-host[data-pocket-host="true"][data-pocket-connector="true"] {
+  width: 100%;
+  max-width: none;
+  margin: 8px 0;
+}
+
+.pocket-receipt-host[data-pocket-host="true"][data-pocket-connector="true"][hidden] {
+  display: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"][data-appearance="connector"] {
+  width: 100%;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-connector {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--pk-border);
+  border-radius: 12px;
+  background: var(--pocket-inline-surface, var(--pk-surface-solid));
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0002;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-connector-heading {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  text-align: left;
+  color: var(--pocket-inline-text, var(--pk-screen-text));
+  font-size: 11px;
+  font-weight: 650;
+  border-bottom: 1px solid var(--pk-border);
+  cursor: pointer;
+  opacity: .8;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-connector-row {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-connector-row + .pocket-connector-row {
+  border-top: 1px solid var(--pk-border);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-connector-row[data-direction="sent"] {
+  text-align: right;
+  border-right: 2px solid var(--pk-accent);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-connector-sender {
+  font-size: 10px;
+  font-weight: 650;
+  opacity: .65;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-connector-copy {
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-connector-row:hover {
+  background: color-mix(in srgb, var(--pocket-inline-text, #fff) 4%, transparent);
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-connector-row:focus-visible,
+.pocket-inline-frame[data-pocket-ui="true"] .pocket-connector-heading:focus-visible {
+  outline: 2px solid var(--pk-accent);
+  outline-offset: -3px;
+}
+
+/* Sequence notifications & playback */
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-notifications {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  flex: 1;
+  padding: 0 0 12px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-playback {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-top: auto;
+  padding: 8px 14px 10px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-lock .pocket-phone-playback {
+  padding: 8px 14px 24px;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"] .pk-msg-row[hidden],
+.pocket-inline-frame[data-pocket-ui="true"] .pk-voice-transcript[hidden],
+.pocket-inline-frame[data-pocket-ui="true"] [hidden] {
+  display: none;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device .pocket-phone-playback button {
+  color: var(--pk-screen-text);
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border-strong);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device[data-playback="playing"] .pocket-phone-step {
+  animation: pocket-phone-arrival .35s ease-out var(--pocket-step-delay, 0s) both;
+}
+
+@keyframes pocket-phone-arrival {
+  from { opacity: 0; visibility: hidden; transform: translateY(-8px); }
+  to { opacity: 1; visibility: visible; transform: translateY(0); }
+}
+
+@keyframes pk-eq {
+  from { transform: scaleY(.35); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes pk-ring-pulse {
+  0% { transform: scale(.96); opacity: .75; }
+  70% { transform: scale(1.13); opacity: 0; }
+  100% { transform: scale(1.13); opacity: 0; }
+}
+
+@keyframes pk-voice-pulse {
+  from { transform: scaleY(.65); }
+  to { transform: scaleY(1.15); }
+}
+
+.pocket-inline-frame[data-pocket-ui="true"][data-reduced-motion="true"] *,
+.pocket-inline-frame[data-pocket-ui="true"][data-reduced-motion="true"] *::before,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device[data-reduced-motion="true"] *,
+.pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device[data-reduced-motion="true"] *::before {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pocket-inline-frame[data-pocket-ui="true"] *,
+  .pocket-inline-frame[data-pocket-ui="true"] *::before {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .pocket-inline-frame[data-pocket-ui="true"][data-appearance="cards"] {
+    width: 100%;
+  }
+
+  .pocket-inline-frame[data-pocket-ui="true"].pocket-phone-device {
+    width: min(340px, 94vw);
+  }
+}
