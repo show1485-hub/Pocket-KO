@@ -30145,13 +30145,13 @@ function stickerCollection(options) {
   const root = el("div", "st-collection"), search = el("input", "st-collection-search"), rail = el("div", "st-pack-rail"), grid = el("div", "st-collection-grid"), items = libraryStickers(options.library), packs = libraryPacks(options.library);
   let active = packs.some((p) => p.id === options.pack) ? options.pack : "all";
   search.type = "search";
-  search.placeholder = options.verb === "Insert" ? "Find an emote" : "Find a sticker";
-  search.setAttribute("aria-label", options.verb === "Insert" ? "Find an emote" : "Find a sticker");
+  search.placeholder = options.verb === "삽입" ? "이모트 찾기" : "스티커 찾기";
+  search.setAttribute("aria-label", options.verb === "삽입" ? "이모트 찾기" : "스티커 찾기");
   search.value = options.query || "";
   rail.setAttribute("role", "group");
-  rail.setAttribute("aria-label", "Sticker packs");
+  rail.setAttribute("aria-label", "스티커 팩");
   grid.setAttribute("role", "group");
-  grid.setAttribute("aria-label", options.verb === "Insert" ? "Emotes" : "Stickers");
+  grid.setAttribute("aria-label", options.verb === "삽입" ? "이모트" : "스티커");
   const draw = () => {
     options.remember?.(active, search.value);
     grid.replaceChildren();
@@ -30160,7 +30160,7 @@ function stickerCollection(options) {
     const filtered = items.filter((s) => inStickerPack(s, active) && `${s.name || ""} ${s.description} ${s.caption}`.toLowerCase().includes(search.value.toLowerCase()));
     for (const sticker of filtered) {
       const b = button("", "st-chat-sticker");
-      b.setAttribute("aria-label", `${options.verb} ${options.verb === "Insert" ? "emote" : "sticker"} ${stickerLabel(sticker)}${sticker.packId ? " (" + packs.find((p) => p.id === sticker.packId)?.name + ")" : ""}`);
+      b.setAttribute("aria-label", `${options.verb} ${options.verb === "삽입" ? "emote" : "sticker"} ${stickerLabel(sticker)}${sticker.packId ? " (" + packs.find((p) => p.id === sticker.packId)?.name + ")" : ""}`);
       b.title = stickerLabel(sticker);
       b.disabled = Boolean(options.busy);
       const image = el("img");
@@ -30172,7 +30172,7 @@ function stickerCollection(options) {
       grid.append(b);
     }
     if (!filtered.length)
-      grid.append(el("p", "st-collection-empty", search.value ? "No matches in this pack." : "This pack is waiting for stickers."));
+      grid.append(el("p", "st-collection-empty", search.value ? "이 팩에 일치 항목이 없어요." : "이 팩은 스티커를 기다리고 있어요."));
   };
   for (const pack of packs) {
     const b = button(pack.name, "st-pack-chip");
@@ -30316,7 +30316,7 @@ function quiz(h, root, value) {
 // src/frontend/apps/sticker-library-app.ts
 function renderStickerLibrary(h, root, back) {
   const data = nativeFor(h.state), stickers = libraryStickers(data), panel = h.ui.panels.stickers || "library";
-  const packOptions = [["mine", "My stickers"], ...data.stickerPacks.map((p) => [p.id, p.name])];
+  const packOptions = [["mine", "내 스티커"], ...data.stickerPacks.map((p) => [p.id, p.name])];
   const drafts = h.ui.drafts;
   if (drafts["created-pack-name"]) {
     const created = data.stickerPacks.filter((p) => p.name === drafts["created-pack-name"]).at(-1);
@@ -30326,16 +30326,16 @@ function renderStickerLibrary(h, root, back) {
     delete drafts["created-pack-field"];
   }
   const packPicker = (key) => {
-    const row = el("div", "st-pack-destination"), add = textButton("New pack", () => {
+    const row = el("div", "st-pack-destination"), add = textButton("새 팩", () => {
       drafts["pack-return"] = panel;
       drafts["pack-target-field"] = key;
       drafts["pack-id"] = "";
       drafts["pack-name"] = "";
       go(h, "pack-edit");
     }, "na-button");
-    add.setAttribute("aria-label", "Create a sticker pack");
+    add.setAttribute("aria-label", "스티커 팩 만들기");
     add.disabled = h.busy;
-    row.append(select4(h, key, "Save to pack", packOptions), add);
+    row.append(select4(h, key, "팩에 저장", packOptions), add);
     return row;
   };
   if (panel === "review" && h.ui.stickerPreview) {
@@ -30345,11 +30345,11 @@ function renderStickerLibrary(h, root, back) {
     if (!packOptions.some(([id]) => id === drafts["review-sticker-pack"]))
       drafts["review-sticker-pack"] = "mine";
     root.classList.add("na-editor");
-    root.append(header("Review generated sticker", subBack(h, "create")));
-    const name = input2(h, "review-sticker-name", "Sticker name");
+    root.append(header("생성된 스티커 검토", subBack(h, "create")));
+    const name = input2(h, "review-sticker-name", "스티커 이름");
     name.querySelector("input").required = true;
     name.querySelector("input").maxLength = 70;
-    const details = form(h, "Make it yours", [name, textarea(h, "review-sticker-description", "Sticker description"), input2(h, "review-sticker-caption", "Short caption (optional)"), packPicker("review-sticker-pack")], "Accept sticker", (values) => h.action("stickers", "accept", { previewId: p.id, name: values["review-sticker-name"], description: values["review-sticker-description"], caption: values["review-sticker-caption"], packId: values["review-sticker-pack"] }, () => {
+    const details = form(h, "나만의 것으로", [name, textarea(h, "review-sticker-description", "스티커 설명"), input2(h, "review-sticker-caption", "짧은 캡션 (선택)"), packPicker("review-sticker-pack")], "스티커 수락", (values) => h.action("stickers", "accept", { previewId: p.id, name: values["review-sticker-name"], description: values["review-sticker-description"], caption: values["review-sticker-caption"], packId: values["review-sticker-pack"] }, () => {
       drafts["sticker-pack"] = drafts["review-sticker-pack"];
       drafts["sticker-search"] = "";
       go(h, "library");
@@ -30357,18 +30357,18 @@ function renderStickerLibrary(h, root, back) {
     body.append(image, details);
     const reviewForm = details.querySelector("form"), accept = reviewForm.querySelector("button[type=submit]"), formId = "sticker-review-" + uuid();
     reviewForm.id = formId;
-    reviewForm.setAttribute("aria-label", "Sticker review details");
+    reviewForm.setAttribute("aria-label", "스티커 검토 상세");
     accept.setAttribute("form", formId);
     const footer = el("div", "st-review-footer");
     footer.setAttribute("role", "group");
-    footer.setAttribute("aria-label", "Sticker review actions");
-    const actions = el("div", "st-review-actions"), retry = textButton("Retry generation", () => {
+    footer.setAttribute("aria-label", "스티커 검토 동작");
+    const actions = el("div", "st-review-actions"), retry = textButton("생성 다시 시도", () => {
       drafts["sticker-name"] = drafts["review-sticker-name"];
       drafts["sticker-description"] = drafts["review-sticker-description"];
       drafts["sticker-caption"] = drafts["review-sticker-caption"];
       drafts["sticker-destination"] = drafts["review-sticker-pack"];
       h.action("stickers", "generate", { name: drafts["sticker-name"], description: drafts["sticker-description"], caption: drafts["sticker-caption"], packId: drafts["sticker-destination"] });
-    }), discard = textButton("Discard sticker", () => h.action("stickers", "discard", { previewId: p.id }, () => go(h, "create")), "na-button na-danger");
+    }), discard = textButton("스티커 버리기", () => h.action("stickers", "discard", { previewId: p.id }, () => go(h, "create")), "na-button na-danger");
     retry.disabled = discard.disabled = h.busy;
     actions.append(retry, discard);
     footer.append(accept, actions);
@@ -30389,15 +30389,15 @@ function renderStickerLibrary(h, root, back) {
   if (panel === "edit") {
     const d = h.ui.drafts, existing = d["edit-sticker-id"], body = scroll(), image = el("img", "st-edit-image");
     image.src = d["edit-sticker-image-url"] || "";
-    image.alt = d["edit-sticker-description"] || "Sticker preview";
+    image.alt = d["edit-sticker-description"] || "스티커 미리보기";
     root.classList.add("na-editor");
-    root.append(header(existing ? "Edit sticker" : "Review sticker", subBack(h, existing ? "preview" : "create")));
+    root.append(header(existing ? "스티커 편집" : "스티커 검토", subBack(h, existing ? "preview" : "create")));
     if (!packOptions.some(([id]) => id === d["edit-sticker-pack"]))
       d["edit-sticker-pack"] = "mine";
-    const name = input2(h, "edit-sticker-name", "Sticker name");
+    const name = input2(h, "edit-sticker-name", "스티커 이름");
     name.querySelector("input").required = true;
     name.querySelector("input").maxLength = 70;
-    body.append(image, form(h, "Sticker details", [name, textarea(h, "edit-sticker-description", "Sticker description"), input2(h, "edit-sticker-caption", "Short caption (optional)"), packPicker("edit-sticker-pack")], "Save sticker", (values) => h.action("stickers", existing ? "edit" : "save", { id: existing, imageId: d["edit-sticker-image-id"], name: values["edit-sticker-name"], description: values["edit-sticker-description"] || values["edit-sticker-name"], caption: values["edit-sticker-caption"], packId: values["edit-sticker-pack"] }, () => {
+    body.append(image, form(h, "스티커 상세", [name, textarea(h, "edit-sticker-description", "스티커 설명"), input2(h, "edit-sticker-caption", "짧은 캡션 (선택)"), packPicker("edit-sticker-pack")], "스티커 저장", (values) => h.action("stickers", existing ? "edit" : "save", { id: existing, imageId: d["edit-sticker-image-id"], name: values["edit-sticker-name"], description: values["edit-sticker-description"] || values["edit-sticker-name"], caption: values["edit-sticker-caption"], packId: values["edit-sticker-pack"] }, () => {
       h.ui.drafts["sticker-search"] = "";
       h.ui.drafts["sticker-pack"] = values["edit-sticker-pack"];
       go(h, "library");
@@ -30407,7 +30407,7 @@ function renderStickerLibrary(h, root, back) {
   }
   if (panel === "pack-edit") {
     root.classList.add("na-editor");
-    root.append(header(h.ui.drafts["pack-id"] ? "Rename pack" : "New pack", subBack(h, "packs")), scroll(form(h, "Make it yours", [input2(h, "pack-name", "Pack name")], "Save pack", (d) => h.action("stickers", "pack_save", { id: h.ui.drafts["pack-id"], name: d["pack-name"] }, () => {
+    root.append(header(h.ui.drafts["pack-id"] ? "팩 이름 변경" : "새 팩", subBack(h, "packs")), scroll(form(h, "나만의 것으로", [input2(h, "pack-name", "팩 이름")], "팩 저장", (d) => h.action("stickers", "pack_save", { id: h.ui.drafts["pack-id"], name: d["pack-name"] }, () => {
       const target = h.ui.drafts["pack-return"];
       if (target && !h.ui.drafts["pack-id"]) {
         h.ui.drafts["created-pack-name"] = h.ui.drafts["pack-name"];
@@ -30420,14 +30420,14 @@ function renderStickerLibrary(h, root, back) {
     return;
   }
   if (panel === "packs") {
-    root.append(header("Sticker packs", subBack(h, "library"), tool("Create sticker pack", "add", () => {
+    root.append(header("스티커 팩", subBack(h, "library"), tool("스티커 팩 만들기", "add", () => {
       h.ui.drafts["pack-return"] = "";
       h.ui.drafts["pack-id"] = "";
       h.ui.drafts["pack-name"] = "";
       go(h, "pack-edit");
     })));
     const body = scroll(), custom = el("div", "st-custom-packs");
-    body.append(el("h2", "st-pack-section", "Your collections"));
+    body.append(el("h2", "st-pack-section", "내 컬렉션"));
     for (const pack of data.stickerPacks) {
       const tile = el("section", "st-custom-pack"), cover = data.stickers.find((s) => s.packId === pack.id);
       if (cover) {
@@ -30453,7 +30453,7 @@ function renderStickerLibrary(h, root, back) {
         h.ui.drafts["pack-name"] = "";
         go(h, "pack-edit");
       }, "na-button"));
-    body.append(custom, el("p", "st-pack-help", "Removing a collection moves its stickers to My stickers."), el("h2", "st-pack-section", "Ready to collect"));
+    body.append(custom, el("p", "st-pack-help", "컬렉션을 제거하면 스티커가 내 스티커로 옮겨져요."), el("h2", "st-pack-section", "모을 준비 완료"));
     const catalog = el("div", "st-pack-catalog");
     for (const pack of BUILTIN_STICKER_PACKS) {
       const installed = data.installedStickerPacks.includes(pack.id), tile = el("section", "st-catalog-pack"), art = el("div", "st-pack-art");
@@ -30464,8 +30464,8 @@ function renderStickerLibrary(h, root, back) {
         image.loading = "lazy";
         art.append(image);
       }
-      const add = textButton(installed ? "Remove" : "Add pack", () => h.action("stickers", installed ? "pack_remove" : "pack_install", { id: pack.id }), "na-button" + (installed ? "" : " na-primary"));
-      add.setAttribute("aria-label", `${installed ? "Remove" : "Add"} pack ${pack.name}`);
+      const add = textButton(installed ? "제거" : "팩 추가", () => h.action("stickers", installed ? "pack_remove" : "pack_install", { id: pack.id }), "na-button" + (installed ? "" : " na-primary"));
+      add.setAttribute("aria-label", `${installed ? "제거" : "추가"} pack ${pack.name}`);
       add.disabled = h.busy;
       tile.append(art, el("h3", "", pack.name), el("small", "", `${pack.items.length} stickers${pack.items.some((s) => s.animated) ? " · animated" : ""}`), add);
       catalog.append(tile);
@@ -30480,16 +30480,16 @@ function renderStickerLibrary(h, root, back) {
       if (progress?.url) {
         const image = el("img");
         image.src = progress.url;
-        image.alt = "Sticker generation preview";
+        image.alt = "스티커 생성 미리보기";
         frame.append(image);
       } else
         frame.append(icon2("image"));
-      frame.append(el("figcaption", "", h.status || "Generating sticker…"));
+      frame.append(el("figcaption", "", h.status || "스티커 생성 중…"));
       if (progress?.totalSteps && progress.totalSteps > 0) {
         const meter = el("progress");
         meter.max = progress.totalSteps;
         meter.value = progress.step || 0;
-        meter.setAttribute("aria-label", "Sticker generation progress");
+        meter.setAttribute("aria-label", "스티커 생성 진행");
         frame.append(meter);
       }
       root.classList.add("st-generating");
@@ -30497,42 +30497,42 @@ function renderStickerLibrary(h, root, back) {
       return;
     }
     root.classList.add("na-editor");
-    root.append(header("Add stickers", subBack(h, "library")));
+    root.append(header("스티커 추가", subBack(h, "library")));
     const body = scroll(), sources = el("div", "st-add-sources"), pack = () => h.ui.drafts["sticker-destination"] || "mine";
     if (!packOptions.some(([id]) => id === h.ui.drafts["sticker-destination"]))
       h.ui.drafts["sticker-destination"] = packOptions.some(([id]) => id === h.ui.drafts["sticker-pack"]) ? h.ui.drafts["sticker-pack"] : "mine";
     body.append(packPicker("sticker-destination"));
-    for (const [title, copy, name, run, disabled] of [["Gallery", "Use a saved image", "image", () => h.gallery(h.ui.drafts["sticker-description"] || "", h.ui.drafts["sticker-caption"] || "", pack(), h.ui.drafts["sticker-name"] || ""), !h.images], ["Upload", "PNG, WebP, GIF or JPEG", "receive", () => h.upload(h.ui.drafts["sticker-description"] || "", h.ui.drafts["sticker-caption"] || "", pack(), h.ui.drafts["sticker-name"] || ""), !h.images]]) {
+    for (const [title, copy, name, run, disabled] of [["갤러리", "저장된 이미지 사용", "image", () => h.gallery(h.ui.drafts["sticker-description"] || "", h.ui.drafts["sticker-caption"] || "", pack(), h.ui.drafts["sticker-name"] || ""), !h.images], ["업로드", "PNG, WebP, GIF or JPEG", "receive", () => h.upload(h.ui.drafts["sticker-description"] || "", h.ui.drafts["sticker-caption"] || "", pack(), h.ui.drafts["sticker-name"] || ""), !h.images]]) {
       const b = tool(title, name, run, "st-source-tile");
       b.append(el("strong", "", title), el("small", "", copy));
       b.disabled = disabled || h.busy;
       sources.append(b);
     }
-    body.append(sources, el("h2", "st-create-heading", "Make a new sticker"), input2(h, "sticker-name", "Sticker name (optional)"), textarea(h, "sticker-description", "Sticker description"), input2(h, "sticker-caption", "Short caption (optional)"));
-    const generate = textButton("Generate a chibi sticker", () => h.action("stickers", "generate", { name: h.ui.drafts["sticker-name"], description: h.ui.drafts["sticker-description"], caption: h.ui.drafts["sticker-caption"], packId: pack() }), "na-button na-primary");
+    body.append(sources, el("h2", "st-create-heading", "새 스티커 만들기"), input2(h, "sticker-name", "스티커 이름 (선택)"), textarea(h, "sticker-description", "스티커 설명"), input2(h, "sticker-caption", "짧은 캡션 (선택)"));
+    const generate = textButton("치비 스티커 생성", () => h.action("stickers", "generate", { name: h.ui.drafts["sticker-name"], description: h.ui.drafts["sticker-description"], caption: h.ui.drafts["sticker-caption"], packId: pack() }), "na-button na-primary");
     generate.disabled = !h.imageGeneration || h.busy;
     body.append(generate);
     if (h.ui.stickerPreview)
-      body.append(textButton("Review generated sticker", () => go(h, "review")));
+      body.append(textButton("생성된 스티커 검토", () => go(h, "review")));
     root.append(body);
     return;
   }
-  const managing = h.ui.drafts["sticker-manage"] === "yes", selected = new Set((h.ui.drafts["sticker-selected"] || "").split("|").filter(Boolean)), top = header("Stickers", back, tool(managing ? "Finish editing stickers" : "Edit stickers", managing ? "close" : "edit", () => {
+  const managing = h.ui.drafts["sticker-manage"] === "yes", selected = new Set((h.ui.drafts["sticker-selected"] || "").split("|").filter(Boolean)), top = header("스티커", back, tool(managing ? "스티커 편집 완료" : "스티커 편집", managing ? "close" : "edit", () => {
     h.ui.drafts["sticker-manage"] = managing ? "no" : "yes";
     h.ui.drafts["sticker-selected"] = "";
     h.render();
-  }), tool("Manage sticker packs", "tabs", () => go(h, "packs")), tool("Add stickers", "add", () => go(h, "create")));
+  }), tool("스티커 팩 관리", "tabs", () => go(h, "packs")), tool("스티커 추가", "add", () => go(h, "create")));
   root.append(top);
   const search = el("div", "st-search"), query = el("input");
   query.type = "search";
-  query.placeholder = "Find a sticker";
-  query.setAttribute("aria-label", "Find a sticker");
+  query.placeholder = "스티커 찾기";
+  query.setAttribute("aria-label", "스티커 찾기");
   query.value = h.ui.drafts["sticker-search"] || "";
   search.append(icon2("search"), query);
   root.append(search);
   const packs = libraryPacks(data), rail = el("div", "st-pack-rail");
   rail.setAttribute("role", "group");
-  rail.setAttribute("aria-label", "Sticker packs");
+  rail.setAttribute("aria-label", "스티커 팩");
   const active = packs.some((p) => p.id === h.ui.drafts["sticker-pack"]) ? h.ui.drafts["sticker-pack"] : "all";
   for (const pack of packs) {
     const b = textButton(pack.name, () => {
@@ -30550,7 +30550,7 @@ function renderStickerLibrary(h, root, back) {
   });
   const body = scroll(), grid = el("div", "st-library-grid");
   grid.setAttribute("role", "group");
-  grid.setAttribute("aria-label", "Sticker library");
+  grid.setAttribute("aria-label", "스티커 라이브러리");
   const show = () => {
     grid.replaceChildren();
     const filtered = stickers.filter((s) => inStickerPack(s, active) && `${s.name || ""} ${s.description} ${s.caption}`.toLowerCase().includes(query.value.toLowerCase()));
@@ -30572,7 +30572,7 @@ function renderStickerLibrary(h, root, back) {
       image.src = stickerImageUrl(sticker);
       image.alt = "";
       image.loading = "lazy";
-      b.setAttribute("aria-label", `${managing ? "Select" : "Preview"} sticker ${stickerLabel(sticker)}${sticker.packId ? " (" + packs.find((p) => p.id === sticker.packId)?.name + ")" : ""}`);
+      b.setAttribute("aria-label", `${managing ? "선택" : "미리보기"} sticker ${stickerLabel(sticker)}${sticker.packId ? " (" + packs.find((p) => p.id === sticker.packId)?.name + ")" : ""}`);
       b.title = stickerLabel(sticker);
       b.disabled = managing && Boolean(sticker.builtinId);
       if (managing) {
@@ -30584,7 +30584,7 @@ function renderStickerLibrary(h, root, back) {
       grid.append(b);
     }
     if (!filtered.length)
-      grid.append(empty2(stickers.length ? "No matching stickers" : "Your sticker drawer", "Add your own stickers or browse ready-made packs.", "stickers"));
+      grid.append(empty2(stickers.length ? "일치하는 스티커 없음" : "내 스티커 서랍", "내 스티커를 추가하거나 기성 팩을 둘러보세요.", "stickers"));
   };
   query.oninput = () => {
     h.ui.drafts["sticker-search"] = query.value;
@@ -30596,13 +30596,13 @@ function renderStickerLibrary(h, root, back) {
     const sticker = stickers.find((s) => s.id === h.ui.selected.stickers);
     if (sticker) {
       const preview = el("section", "st-preview");
-      preview.setAttribute("aria-label", "Sticker preview");
+      preview.setAttribute("aria-label", "스티커 미리보기");
       const image = el("img");
       image.src = stickerImageUrl(sticker);
       image.alt = sticker.description;
-      preview.append(tool("Close sticker preview", "close", () => go(h, "library")), image, el("p", "", stickerLabel(sticker)), el("small", "", "Use this sticker from a conversation’s attachment menu."));
+      preview.append(tool("스티커 미리보기 닫기", "close", () => go(h, "library")), image, el("p", "", stickerLabel(sticker)), el("small", "", "대화의 첨부 메뉴에서 이 스티커를 사용하세요."));
       if (!sticker.builtinId)
-        preview.append(textButton("Edit sticker", () => edit(sticker), "na-button na-primary"));
+        preview.append(textButton("스티커 편집", () => edit(sticker), "na-button na-primary"));
       body.prepend(preview);
     }
   }
@@ -30610,12 +30610,12 @@ function renderStickerLibrary(h, root, back) {
   const footer = el("footer", "st-library-footer");
   footer.append(el("span", "", managing ? `${selected.size} selected` : `${stickers.length} sticker${stickers.length === 1 ? "" : "s"}`));
   if (managing) {
-    const actions = el("div", "st-selection-actions"), destination = select4(h, "sticker-move", "Move to pack", packOptions), move = textButton("Move selected", () => h.action("stickers", "move", { ids: [...selected], packId: h.ui.drafts["sticker-move"] || "mine" }, () => {
+    const actions = el("div", "st-selection-actions"), destination = select4(h, "sticker-move", "팩으로 이동", packOptions), move = textButton("선택 이동", () => h.action("stickers", "move", { ids: [...selected], packId: h.ui.drafts["sticker-move"] || "mine" }, () => {
       h.ui.drafts["sticker-selected"] = "";
       h.render();
     }), "na-button");
     move.disabled = !selected.size || h.busy;
-    const remove = textButton("Delete selected", () => h.action("stickers", "delete_many", { ids: [...selected] }, () => {
+    const remove = textButton("선택 삭제", () => h.action("stickers", "delete_many", { ids: [...selected] }, () => {
       h.ui.drafts["sticker-selected"] = "";
       h.render();
     }), "na-button na-danger");
@@ -30623,16 +30623,16 @@ function renderStickerLibrary(h, root, back) {
     actions.append(destination, move, remove);
     footer.append(actions);
   } else
-    footer.append(textButton("Browse packs", () => go(h, "packs"), "na-text-button"));
+    footer.append(textButton("팩 둘러보기", () => go(h, "packs"), "na-text-button"));
   root.append(footer);
 }
 function stickerTray(options) {
   const tray = el("section", "st-chat-tray");
-  tray.setAttribute("aria-label", "Stickers");
+  tray.setAttribute("aria-label", "스티커");
   const head = el("header");
-  head.append(el("strong", "", "Stickers"), tool("Manage sticker library", "add", options.manage), tool("Close stickers", "close", options.close));
+  head.append(el("strong", "", "스티커"), tool("스티커 라이브러리 관리", "add", options.manage), tool("스티커 닫기", "close", options.close));
   tray.append(head);
-  const collection = stickerCollection({ ...options, verb: "Send", choose: (s) => options.send(s.id) });
+  const collection = stickerCollection({ ...options, verb: "보내기", choose: (s) => options.send(s.id) });
   tray.append(collection.root);
   tray.onkeydown = (e) => {
     if (e.key === "Escape") {
@@ -30648,7 +30648,7 @@ function stickerTray(options) {
 function renderBank(h, root, back) {
   const wallet = nativeFor(h.state).wallet, panel = h.ui.panels.bank || "home", money = (n) => formatMoney(n, wallet.currency);
   const navigate = (view, id) => go(h, view, id), send = (action, data, view = "home") => h.action("bank", action, data, () => navigate(view));
-  const nav = () => bottomNav(h, [["home", "Home", "wallet"], ["activity", "Activity", "chart"], ["plans", "Plans", "calendar"], ["settings", "Settings", "settings"]], panel);
+  const nav = () => bottomNav(h, [["home", "Home", "wallet"], ["activity", "활동", "chart"], ["plans", "플랜", "calendar"], ["settings", "설정", "settings"]], panel);
   const card = () => {
     const face = el("div", "bk-debit-card"), top = el("div", "bk-card-top");
     top.append(el("strong", "", "pocket"), icon2("wallet"));
@@ -30669,7 +30669,7 @@ function renderBank(h, root, back) {
       list.append(row);
     }
     if (!wallet.transactions.length)
-      list.append(empty2("A fresh start", "Your payments and incoming money will appear here.", "wallet"));
+      list.append(empty2("A fresh start", "결제와 들어온 돈이 여기 표시돼요.", "wallet"));
     return list;
   };
   const editor = (title, ...children) => {
@@ -30677,12 +30677,12 @@ function renderBank(h, root, back) {
     root.classList.add("na-editor");
   };
   if (["add", "pay", "transfer"].includes(panel)) {
-    const incoming = panel === "add", transfer = panel === "transfer", title = incoming ? "Add money" : transfer ? "Send money" : "Record a payment";
-    const amount = input2(h, "bank-amount", "Amount", "number"), label = input2(h, "bank-label", transfer ? "To" : "Description"), category = select4(h, "bank-category", "Category", ["Food", "Travel", "Home", "Shopping", "Gift", "Salary", "Transfer", "Other"].map((c) => [c, c]), incoming ? "Salary" : transfer ? "Transfer" : "Food");
+    const incoming = panel === "add", transfer = panel === "transfer", title = incoming ? "입금" : transfer ? "송금" : "결제 기록";
+    const amount = input2(h, "bank-amount", "금액", "number"), label = input2(h, "bank-label", transfer ? "받는 곳" : "설명"), category = select4(h, "bank-category", "카테고리", ["Food", "Travel", "Home", "Shopping", "Gift", "Salary", "Transfer", "Other"].map((c) => [c, c]), incoming ? "Salary" : transfer ? "Transfer" : "Food");
     amount.classList.add("bk-amount-field");
     const available = el("div", "bk-available");
-    available.append(el("span", "", "Available balance"), el("strong", "", money(wallet.balance)));
-    editor(title, available, form(h, title, [amount, label, category, ...!incoming ? [input2(h, "bank-payer", "Paid by", "text", "You")] : []], incoming ? "Add to balance" : transfer ? "Send money" : "Save payment", (d) => send("transaction", { amount: Math.abs(Number(d["bank-amount"])) * (incoming ? 1 : -1), label: transfer ? `Transfer to ${d["bank-label"]}` : d["bank-label"], category: d["bank-category"], payer: d["bank-payer"] || "You" })));
+    available.append(el("span", "", "사용 가능 잔액"), el("strong", "", money(wallet.balance)));
+    editor(title, available, form(h, title, [amount, label, category, ...!incoming ? [input2(h, "bank-payer", "결제 수단", "text", "나")] : []], incoming ? "잔액에 추가" : transfer ? "송금" : "결제 저장", (d) => send("transaction", { amount: Math.abs(Number(d["bank-amount"])) * (incoming ? 1 : -1), label: transfer ? `Transfer to ${d["bank-label"]}` : d["bank-label"], category: d["bank-category"], payer: d["bank-payer"] || "나" })));
     return;
   }
   if (panel === "transaction") {
@@ -30692,48 +30692,48 @@ function renderBank(h, root, back) {
       return;
     }
     const detail = el("div", "bk-receipt");
-    detail.append(avatar(tx.category, "bk-receipt-icon"), el("h2", "", tx.label), el("strong", "bk-receipt-amount", money(tx.amount)), el("span", "", tx.at.slice(0, 10) || "Story date not set"));
+    detail.append(avatar(tx.category, "bk-receipt-icon"), el("h2", "", tx.label), el("strong", "bk-receipt-amount", money(tx.amount)), el("span", "", tx.at.slice(0, 10) || "스토리 날짜 미설정"));
     const fields = el("dl", "bk-receipt-fields");
-    for (const [a, b] of [["Category", tx.category], ["Paid by", tx.payer], ["Account", wallet.currency]])
+    for (const [a, b] of [["카테고리", tx.category], ["결제 수단", tx.payer], ["계좌", wallet.currency]])
       fields.append(el("dt", "", a), el("dd", "", b));
     detail.append(fields);
     if (!["Loan", "Bill", "Stream"].includes(tx.category))
-      detail.append(textButton("Undo this transaction", () => send("transaction_delete", { id: tx.id }), "na-button na-danger"));
-    editor("Transaction", detail);
+      detail.append(textButton("이 거래 취소", () => send("transaction_delete", { id: tx.id }), "na-button na-danger"));
+    editor("거래", detail);
     return;
   }
   if (panel === "settings") {
-    root.append(header("Wallet settings", back));
+    root.append(header("지갑 설정", back));
     const body = scroll();
     body.classList.add("bk-settings");
     const linked = h.state.trackers.find((t) => t.id === wallet.trackerId), sync = el("section", "bk-sync");
-    sync.append(el("h2", "", "Money tracker"), el("p", "", linked ? `${linked.label} shares this wallet’s balance. Bank payments and counter changes stay in sync.` : "Connect an existing money counter so it shares this balance."));
+    sync.append(el("h2", "", "머니 트래커"), el("p", "", linked ? `${linked.label} shares this wallet’s balance. Bank payments and counter changes stay in sync.` : "기존 머니 카운터를 연결해 이 잔액을 공유하세요."));
     if (linked)
-      sync.append(textButton("Disconnect tracker", () => send("tracker_unlink", {}, "settings")));
+      sync.append(textButton("트래커 연결 해제", () => send("tracker_unlink", {}, "settings")));
     else {
       const targets = h.state.trackers.filter((t) => t.kind === "counter" || t.kind === "meter");
       if (targets.length) {
-        const choice = select4(h, "bank-tracker", "Money tracker", targets.map((t) => [t.id, `${t.label} · ${t.value} ${t.unit}`]));
+        const choice = select4(h, "bank-tracker", "머니 트래커", targets.map((t) => [t.id, `${t.label} · ${t.value} ${t.unit}`]));
         const actions = el("div", "bk-sync-choices");
-        actions.append(textButton("Use tracker balance", () => send("tracker_link", { trackerId: h.ui.drafts["bank-tracker"] || targets[0].id, source: "tracker" }, "settings")), textButton("Use bank balance", () => send("tracker_link", { trackerId: h.ui.drafts["bank-tracker"] || targets[0].id, source: "bank" }, "settings")));
+        actions.append(textButton("트래커 잔액 사용", () => send("tracker_link", { trackerId: h.ui.drafts["bank-tracker"] || targets[0].id, source: "tracker" }, "settings")), textButton("은행 잔액 사용", () => send("tracker_link", { trackerId: h.ui.drafts["bank-tracker"] || targets[0].id, source: "bank" }, "settings")));
         sync.append(choice, actions);
       } else
-        sync.append(el("small", "", "Create a numeric counter or meter in Trackers to connect it here."));
+        sync.append(el("small", "", "여기 연결하려면 트래커에서 숫자 카운터나 미터를 만드세요."));
     }
-    body.append(sync, form(h, "Adjust balance", [input2(h, "amount", "Balance", "number", String(wallet.balance))], "Save balance", (d) => send("balance", d, "settings")));
+    body.append(sync, form(h, "잔액 조정", [input2(h, "amount", "잔액", "number", String(wallet.balance))], "잔액 저장", (d) => send("balance", d, "settings")));
     const currencies = typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("currency") : ["USD", "EUR", "GBP", "JPY", "BRL", "PYG"];
     if (!currencies.includes(wallet.currency))
       currencies.unshift(wallet.currency);
-    body.append(form(h, "Currency", [select4(h, "currency", "Currency", currencies.map((c) => [c, c]), wallet.currency), input2(h, "factor", "Conversion factor (optional)", "number")], "Change currency", (d) => send("currency", d, "settings")), form(h, "Custom currency", [input2(h, "customCurrency", "Currency name or symbol"), input2(h, "customFactor", "Conversion factor (optional)", "number")], "Use custom currency", (d) => send("currency", { currency: d.customCurrency, factor: d.customFactor }, "settings")));
+    body.append(form(h, "통화", [select4(h, "currency", "통화", currencies.map((c) => [c, c]), wallet.currency), input2(h, "factor", "환산 계수 (선택)", "number")], "통화 변경", (d) => send("currency", d, "settings")), form(h, "커스텀 통화", [input2(h, "customCurrency", "통화 이름 또는 기호"), input2(h, "customFactor", "환산 계수 (선택)", "number")], "커스텀 통화 사용", (d) => send("currency", { currency: d.customCurrency, factor: d.customFactor }, "settings")));
     root.append(body, nav());
     root.classList.add("na-editor");
     return;
   }
   if (panel === "loan_add" || panel === "bill_add") {
     if (panel === "loan_add")
-      editor("New loan", form(h, "Loan details", [input2(h, "name", "Loan name"), input2(h, "amount", "Principal", "number"), input2(h, "months", "Term in months", "number", "12"), input2(h, "annualRate", "Annual interest (%)", "number", "0")], "Add loan", (d) => send("loan_add", d, "plans")));
+      editor("새 대출", form(h, "대출 상세", [input2(h, "name", "대출 이름"), input2(h, "amount", "원금", "number"), input2(h, "months", "기간(개월)", "number", "12"), input2(h, "annualRate", "연 이자 (%)", "number", "0")], "대출 추가", (d) => send("loan_add", d, "plans")));
     else
-      editor("New bill", form(h, "Bill details", [input2(h, "name", "Bill name"), input2(h, "amount", "Amount", "number"), input2(h, "day", "Day of month", "number", "1"), select4(h, "repeat", "Repeats", [["monthly", "Every month"], ["once", "One time"]], "monthly"), input2(h, "date", "Date for one-time bill", "date")], "Add bill", (d) => send("bill_add", d, "plans")));
+      editor("새 청구서", form(h, "청구서 상세", [input2(h, "name", "청구서 이름"), input2(h, "amount", "금액", "number"), input2(h, "day", "매월 일자", "number", "1"), select4(h, "repeat", "반복", [["monthly", "매월"], ["once", "일회성"]], "monthly"), input2(h, "date", "일회성 청구서 날짜", "date")], "청구서 추가", (d) => send("bill_add", d, "plans")));
     return;
   }
   if (panel === "loan") {
@@ -30743,18 +30743,18 @@ function renderBank(h, root, back) {
       return;
     }
     const summary = el("section", "bk-loan-detail");
-    summary.append(el("span", "", "Remaining balance"), el("strong", "", money(loan.remaining)), el("p", "", `${money(loan.payment)} per month · ${(loan.annualRate * 100).toFixed(1)}% annual interest`));
+    summary.append(el("span", "", "남은 잔액"), el("strong", "", money(loan.remaining)), el("p", "", `${money(loan.payment)} per month · ${(loan.annualRate * 100).toFixed(1)}% annual interest`));
     const progress = el("progress");
     progress.max = loan.principal;
     progress.value = loan.principal - loan.remaining;
-    progress.setAttribute("aria-label", "Loan repaid");
-    summary.append(progress, textButton("Pay installment", () => send("loan_pay", { id: loan.id, mode: "installment" }, "plans"), "na-button na-primary"), textButton("Pay in full", () => send("loan_pay", { id: loan.id, mode: "full" }, "plans")));
-    editor(loan.name, summary, form(h, "Early payment", [input2(h, "early-amount", "Payment amount", "number"), input2(h, "early-payer", "Paid by", "text", "You")], "Make early payment", (d) => send("loan_pay", { id: loan.id, mode: "early", amount: d["early-amount"], payer: d["early-payer"] }, "plans")));
+    progress.setAttribute("aria-label", "대출 상환 완료");
+    summary.append(progress, textButton("할부 결제", () => send("loan_pay", { id: loan.id, mode: "installment" }, "plans"), "na-button na-primary"), textButton("전액 결제", () => send("loan_pay", { id: loan.id, mode: "full" }, "plans")));
+    editor(loan.name, summary, form(h, "조기 상환", [input2(h, "early-amount", "결제 금액", "number"), input2(h, "early-payer", "결제 수단", "text", "나")], "조기 상환하기", (d) => send("loan_pay", { id: loan.id, mode: "early", amount: d["early-amount"], payer: d["early-payer"] }, "plans")));
     return;
   }
   if (panel === "plans") {
     const bills = h.ui.drafts["bank-plan-kind"] === "bills", switcher = el("div", "bk-plan-switch");
-    for (const [id, label] of [["loans", "Loans"], ["bills", "Bills"]]) {
+    for (const [id, label] of [["loans", "대출"], ["bills", "청구서"]]) {
       const b = textButton(label, () => {
         h.ui.drafts["bank-plan-kind"] = id;
         h.render();
@@ -30762,7 +30762,7 @@ function renderBank(h, root, back) {
       b.setAttribute("aria-pressed", String(bills === (id === "bills")));
       switcher.append(b);
     }
-    root.append(header("Upcoming payments", back, tool(bills ? "Add bill" : "Add loan", "add", () => navigate(bills ? "bill_add" : "loan_add"))));
+    root.append(header("예정 결제", back, tool(bills ? "청구서 추가" : "대출 추가", "add", () => navigate(bills ? "bill_add" : "loan_add"))));
     const body = scroll(switcher), list = el("div", "bk-obligations");
     if (!bills)
       for (const loan of wallet.loans) {
@@ -30774,25 +30774,25 @@ function renderBank(h, root, back) {
       for (const bill of wallet.bills) {
         const paid = bill.paid.includes(bill.repeat === "once" ? bill.date : nativeStoryDate(h.state).slice(0, 7)), tile = el("section", "bk-obligation");
         tile.append(icon2("calendar"), el("strong", "", bill.name), el("span", "", money(bill.amount)), el("small", "", bill.repeat === "once" ? bill.date : `Day ${bill.day} · monthly`));
-        const pay = textButton(paid ? "Paid" : "Pay bill", () => send("bill_pay", { id: bill.id }, "plans"), "na-button na-small");
+        const pay = textButton(paid ? "완납" : "청구서 결제", () => send("bill_pay", { id: bill.id }, "plans"), "na-button na-small");
         pay.disabled = paid || h.busy;
-        pay.setAttribute("aria-label", `${paid ? "Paid" : "Pay bill"} ${bill.name}`);
+        pay.setAttribute("aria-label", `${paid ? "완납" : "청구서 결제"} ${bill.name}`);
         tile.append(pay, tool(`Remove bill ${bill.name}`, "trash", () => send("bill_delete", { id: bill.id }, "plans")));
         list.append(tile);
       }
     if (!list.childElementCount)
-      list.append(empty2(bills ? "No bills on the horizon" : "A little breathing room", bills ? "Add a bill to keep track of recurring payments." : "Your active loans will appear here.", "calendar"));
+      list.append(empty2(bills ? "예정된 청구서 없음" : "A little breathing room", bills ? "반복 결제를 관리하려면 청구서를 추가하세요." : "진행 중인 대출이 여기 표시돼요.", "calendar"));
     body.append(list);
     root.append(body, nav());
     return;
   }
   if (panel === "activity") {
-    root.append(header("Activity", back));
+    root.append(header("활동", back));
     const body = scroll(), spending = wallet.transactions.filter((t) => t.amount < 0 && !t.external), categories = new Map;
     for (const t of spending)
       categories.set(t.category, (categories.get(t.category) || 0) + Math.abs(t.amount));
     const total = spending.reduce((n, t) => n - t.amount, 0), chart = el("section", "bk-spending");
-    chart.append(el("span", "", "Total spending"), el("strong", "", money(total)));
+    chart.append(el("span", "", "총 지출"), el("strong", "", money(total)));
     const bars = el("div", "bk-category-bars");
     for (const [category, value] of [...categories].sort((a, b) => b[1] - a[1]).slice(0, 5)) {
       const row = el("div");
@@ -30803,30 +30803,30 @@ function renderBank(h, root, back) {
       bars.append(row);
     }
     chart.append(bars);
-    body.append(chart, el("h2", "bk-section-title", "Transactions"), transactionRows(100));
+    body.append(chart, el("h2", "bk-section-title", "거래 내역"), transactionRows(100));
     root.append(body, nav());
     return;
   }
-  root.append(header("pocket bank", back, tool("Wallet settings", "settings", () => navigate("settings"))));
+  root.append(header("pocket bank", back, tool("지갑 설정", "settings", () => navigate("settings"))));
   const body = scroll(), balance = el("section", "bk-balance");
-  balance.append(el("span", "", "Available balance"), el("strong", "lp-wallet-balance", money(wallet.balance)));
+  balance.append(el("span", "", "사용 가능 잔액"), el("strong", "lp-wallet-balance", money(wallet.balance)));
   body.append(balance, card());
   const actions = el("div", "bk-quick-actions");
-  for (const [id, label, name] of [["add", "Add money", "add"], ["pay", "Pay", "wallet"], ["transfer", "Send money", "send"], ["activity", "Insights", "chart"]]) {
+  for (const [id, label, name] of [["add", "입금", "add"], ["pay", "결제", "wallet"], ["transfer", "송금", "send"], ["activity", "인사이트", "chart"]]) {
     const b = tool(label, name, () => navigate(id), "bk-quick-action");
     b.append(el("span", "", label));
     actions.append(b);
   }
   body.append(actions);
   const stats = el("div", "bk-stats"), spent = wallet.transactions.filter((t) => t.amount < 0 && !t.external).reduce((n, t) => n - t.amount, 0), income = wallet.transactions.filter((t) => t.amount > 0).reduce((n, t) => n + t.amount, 0);
-  for (const [label, value] of [["Money in", income], ["Money out", spent]]) {
+  for (const [label, value] of [["수입", income], ["지출", spent]]) {
     const stat = textButton("", () => navigate("activity"), "bk-stat");
     stat.append(el("small", "", label), el("strong", "", money(value)));
     stats.append(stat);
   }
   body.append(stats);
   const recent = el("div", "bk-section-head");
-  recent.append(el("h2", "", "Recent activity"), textButton("See all", () => navigate("activity"), "na-text-button"));
+  recent.append(el("h2", "", "최근 활동"), textButton("모두 보기", () => navigate("activity"), "na-text-button"));
   body.append(recent, transactionRows(5));
   root.append(body, nav());
 }
@@ -43103,28 +43103,28 @@ function storeBanner(kind) {
 
 // src/frontend/apps/app-store.ts
 var POCKET_APP_DESCRIPTIONS = {
-  bank: ["For life’s little expenses", "A fictional wallet with currencies, transactions, loans and bills."],
-  birthdays: ["A little reason to celebrate", "Keep birthdays, find dates in saved contact briefs, and add celebrations to Timeline."],
-  browser: ["A window into your world", "Fictional pages, tabs, bookmarks and playful quizzes generated for your scene."],
-  maps: ["Somewhere new to go", "Discover fictional places, save favourites and make plans."],
-  twitch: ["Your corner of the internet", "Watch fictional streams or go live, chat and send gifts from your Pocket wallet."],
-  stickers: ["Say it with a little sticker", "Upload, generate and collect stickers to send in Pocket conversations."],
-  dating: ["Find a little chemistry", "Discover people, build profiles and connections, and make plans in your fictional world."],
-  spotify: ["Send a song", "Share your current Spotify track and selected lyrics through SpotifyControls."],
-  sharing: ["Show a little context", "Preview and share selected Pocket excerpts and photo descriptions with a conversation."],
-  twitter: ["A little bird told you", "Quick posts, replies, quotes, and voices from across your world."],
-  discord: ["Find your people", "Your own servers, channels, and conversations with the community."],
-  instagram: ["Little moments, shared", "Photos, captions, and comments from your cast and beyond."],
-  tumblr: ["Your very own corner", "Text posts, tags, art, and reblog trails. Make a little noise."],
-  messages: ["Stay in touch", "Direct messages, group chats, and voice messages."],
-  contacts: ["Your people", "Keep your cast and their details close."],
-  camera: ["Capture the moment", "Turn a moment in your story into a picture."],
-  gallery: ["Little memories", "Your photos, character images, and wallpapers."],
-  notes: ["Keep a little note", "A private journal, or memories to share with the story."],
-  weather: ["A world outside", "The weather where your story takes place."],
-  calendar: ["Make some plans", "Story time, invitations, and what happens next."],
-  trackers: ["Watch things change", "Health, relationships, countdowns, and your own trackers."],
-  settings: ["Make it yours", "Themes, wallpapers, connections, and Pocket preferences."]
+  bank: ["소소한 지출을 위해", "A fictional wallet with currencies, transactions, loans and bills."],
+  birthdays: ["A little reason to celebrate", "생일을 챙기고, 저장된 연락처 브리프에서 날짜를 찾고, 타임라인에 기념일을 추가해요."],
+  browser: ["A window into your world", "네 장면에 맞춘 가상의 페이지·탭·북마크와 재미난 퀴즈."],
+  maps: ["새로 갈 곳", "가상의 장소를 둘러보고, 즐겨찾기하고, 계획을 세워요."],
+  twitch: ["인터넷 속 나만의 공간", "가상 스트림을 보거나 방송하고, 채팅하고, Pocket 지갑에서 선물을 보내요."],
+  stickers: ["작은 스티커로 말하기", "Pocket 대화에서 보낼 스티커를 올리고 생성하고 모아요."],
+  dating: ["작은 설렘을 찾다", "Discover people, build profiles and connections, and make plans in your fictional world."],
+  spotify: ["노래 보내기", "SpotifyControls로 현재 Spotify 트랙과 선택한 가사를 공유해요."],
+  sharing: ["맥락을 조금 보여주기", "선택한 Pocket 발췌와 사진 설명을 대화에 미리보고 공유해요."],
+  twitter: ["A little bird told you", "네 세계 곳곳의 빠른 게시물·답글·인용·목소리."],
+  discord: ["네 사람들을 찾다", "너만의 서버·채널과 커뮤니티와의 대화."],
+  instagram: ["작은 순간을 나누다", "네 캐스트와 그 너머의 사진·캡션·댓글."],
+  tumblr: ["너만의 공간", "텍스트 게시물·태그·아트·리블로그. 작은 소란을 일으켜요."],
+  messages: ["계속 연락하기", "다이렉트 메시지, 그룹 채팅, 음성 메시지."],
+  contacts: ["네 사람들", "네 캐스트와 그 정보를 가까이."],
+  camera: ["순간을 담다", "스토리 속 한 순간을 그림으로."],
+  gallery: ["작은 추억들", "네 사진·캐릭터 이미지·배경화면."],
+  notes: ["작은 메모 남기기", "A private journal, or memories to share with the story."],
+  weather: ["A world outside", "네 스토리가 펼쳐지는 곳의 날씨."],
+  calendar: ["계획을 세우다", "스토리 시간·초대, 그리고 다음 이야기."],
+  trackers: ["변화를 지켜보기", "건강·관계·카운트다운, 그리고 나만의 트래커."],
+  settings: ["나만의 것으로", "테마·배경화면·연결, 그리고 Pocket 설정."]
 };
 var storeViewUpdates = new WeakMap;
 function updateAppStore(page, layout) {
@@ -43143,9 +43143,9 @@ function renderAppStore(host) {
   const searchIcon = el("span", "lp-store-search-icon");
   searchIcon.setAttribute("aria-hidden", "true");
   searchIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
-  searchLabel.append(el("span", "lp-sr-only", "Search Pocket apps"), searchIcon, search);
+  searchLabel.append(el("span", "lp-sr-only", "Pocket 앱 검색"), searchIcon, search);
   search.type = "search";
-  search.placeholder = "Search Pocket apps";
+  search.placeholder = "Pocket 앱 검색";
   search.value = ui.query || "";
   search.dataset.storeFocus = "search";
   search.disabled = Boolean(ui.pending);
@@ -43156,11 +43156,11 @@ function renderAppStore(host) {
   content.append(error);
   const filters = el("div", "lp-store-filters");
   filters.setAttribute("role", "group");
-  filters.setAttribute("aria-label", "Filter Pocket apps");
+  filters.setAttribute("aria-label", "Pocket 앱 필터");
   content.append(filters);
   const discovery = el("div", "lp-store-discovery");
   const intro = el("header", "lp-store-intro");
-  intro.append(el("span", "lp-store-eyebrow", "DISCOVER"), el("h2", "", "Made for your pocket."));
+  intro.append(el("span", "lp-store-eyebrow", "DISCOVER"), el("h2", "", "네 주머니를 위해."));
   discovery.append(intro);
   const rails = [];
   let scrollRestored = false;
@@ -43175,7 +43175,7 @@ function renderAppStore(host) {
     rail.setAttribute("aria-label", `${title} app cards`);
     rail.dataset.storeFocus = `rail:${key}`;
     const previous = button("‹", "lp-store-rail-control"), next = button("›", "lp-store-rail-control");
-    for (const [control, direction] of [[previous, "Previous"], [next, "Next"]]) {
+    for (const [control, direction] of [[previous, "이전"], [next, "다음"]]) {
       control.setAttribute("aria-label", `${direction} ${title.toLowerCase()} apps`);
       control.setAttribute("aria-controls", id);
       control.dataset.storeFocus = `${key}:${direction}`;
@@ -43237,7 +43237,7 @@ function renderAppStore(host) {
     const action = button("", "lp-store-get");
     action.dataset.storeFocus = focusKey;
     const update = () => {
-      const verb = pocketAppInstalled(layout, app) ? "Open" : "Get";
+      const verb = pocketAppInstalled(layout, app) ? "열기" : "받기";
       action.textContent = verb;
       action.setAttribute("aria-label", `${verb} ${meta.label}${context ? ` from ${context}` : ""}`);
       action.disabled = Boolean(ui.pending);
@@ -43256,8 +43256,8 @@ function renderAppStore(host) {
     };
     return action;
   };
-  const spotlight = collection("Spotlight", "spotlight");
-  for (const [app, kicker, title] of [["camera", "MAKE A MEMORY", "Stories, in focus."], ["weather", "OUTSIDE YOUR WINDOW", "A world with weather."], ["trackers", "FOLLOW THE STORY", "Every little change."]]) {
+  const spotlight = collection("스포트라이트", "spotlight");
+  for (const [app, kicker, title] of [["camera", "MAKE A MEMORY", "스토리에 집중."], ["weather", "OUTSIDE YOUR WINDOW", "A world with weather."], ["trackers", "FOLLOW THE STORY", "사소한 변화 하나하나."]]) {
     const card = el("article", "lp-store-feature"), art = storeBanner(app), headline = el("div", "lp-store-feature-headline");
     art.dataset.bannerApp = app;
     headline.append(el("span", "lp-store-eyebrow", kicker), el("h3", "", title));
@@ -43265,11 +43265,11 @@ function renderAppStore(host) {
     const caption = el("div", "lp-store-feature-caption"), icon = el("span", `lp-store-app-icon lp-icon-${app}`), copy = el("div");
     icon.append(launcherIcon(app));
     copy.append(el("h3", "", LAUNCHER_APPS.find((meta) => meta.app === app).label), el("span", "", POCKET_APP_DESCRIPTIONS[app][0]));
-    caption.append(icon, copy, primaryAction(app, "Spotlight", `spotlight:${app}`));
+    caption.append(icon, copy, primaryAction(app, "스포트라이트", `spotlight:${app}`));
     card.append(art, caption);
     spotlight.append(card);
   }
-  const everyday = collection("Everyday favorites", "everyday");
+  const everyday = collection("매일 쓰는 즐겨찾기", "everyday");
   for (const app of ["messages", "notes", "gallery"]) {
     const meta = LAUNCHER_APPS.find((meta) => meta.app === app);
     const tile = button("", "lp-store-tile"), art = el("span", `lp-store-app-icon lp-icon-${meta.icon}`);
@@ -43279,8 +43279,8 @@ function renderAppStore(host) {
     tile.append(art, el("strong", "", meta.label), el("span", "lp-store-tile-tagline", POCKET_APP_DESCRIPTIONS[app][0]), action);
     const update = () => {
       const installed = pocketAppInstalled(layout, app);
-      tile.setAttribute("aria-label", `${installed ? "Open" : "Get"} ${meta.label} from Everyday favorites`);
-      action.textContent = installed ? "Open ↗" : "Get +";
+      tile.setAttribute("aria-label", `${installed ? "열기" : "받기"} ${meta.label} from Everyday favorites`);
+      action.textContent = installed ? "열기 ↗" : "받기 +";
       tile.disabled = Boolean(ui.pending);
     };
     installControls.push(update);
@@ -43295,8 +43295,8 @@ function renderAppStore(host) {
     everyday.append(tile);
   }
   content.append(discovery);
-  const list = el("div", "lp-store-list"), empty = el("p", "lp-copy", "No matching apps.");
-  const catalogHeading = el("h2", "lp-store-catalog-title", "All Pocket apps");
+  const list = el("div", "lp-store-list"), empty = el("p", "lp-copy", "일치하는 앱이 없어요.");
+  const catalogHeading = el("h2", "lp-store-catalog-title", "모든 Pocket 앱");
   const filterButtons = [];
   const entries = LAUNCHER_APPS.filter((meta) => meta.app !== "appstore").map((meta) => {
     const system = POCKET_SYSTEM_APPS.includes(meta.app);
@@ -43307,9 +43307,9 @@ function renderAppStore(host) {
     const actions = el("div", "lp-store-actions"), primary = primaryAction(meta.app);
     actions.append(primary);
     if (system)
-      actions.append(el("span", "lp-store-system", "System app"));
+      actions.append(el("span", "lp-store-system", "시스템 앱"));
     else {
-      const remove = button("Remove", "lp-store-remove");
+      const remove = button("제거", "lp-store-remove");
       remove.setAttribute("aria-label", `Remove ${meta.label} from this phone`);
       remove.disabled = Boolean(ui.pending);
       remove.onclick = () => {
@@ -43339,9 +43339,9 @@ function renderAppStore(host) {
     empty.hidden = entries.some((entry) => !entry.card.hidden);
     discovery.hidden = Boolean(ui.query?.trim() || ui.filter && ui.filter !== "all");
     soon.hidden = discovery.hidden;
-    catalogHeading.textContent = ui.query?.trim() ? "Search results" : ui.filter === "installed" ? "On your phone" : ui.filter === "available" ? "Available apps" : "All Pocket apps";
+    catalogHeading.textContent = ui.query?.trim() ? "검색 결과" : ui.filter === "installed" ? "내 폰에" : ui.filter === "available" ? "사용 가능한 앱" : "모든 Pocket 앱";
   };
-  for (const [value, name] of [["all", "All apps"], ["installed", "On your phone"], ["available", "Available"]]) {
+  for (const [value, name] of [["all", "모든 앱"], ["installed", "내 폰에"], ["available", "사용 가능"]]) {
     const filter = button(name, "lp-store-filter");
     filter.dataset.storeFocus = `filter:${value}`;
     filter.disabled = Boolean(ui.pending);
@@ -43362,17 +43362,17 @@ function renderAppStore(host) {
   };
   content.append(catalogHeading, list, empty);
   const soon = el("section", "lp-store-soon");
-  soon.setAttribute("aria-label", "Socials for your pocket");
-  soon.append(storeBanner("social"), el("span", "lp-store-eyebrow", "A LITTLE MORE WORLD"), el("strong", "", "Socials are here."), el("p", "", "Your cast, your communities, and people you haven’t met yet."));
+  soon.setAttribute("aria-label", "네 주머니 속 소셜");
+  soon.append(storeBanner("social"), el("span", "lp-store-eyebrow", "A LITTLE MORE WORLD"), el("strong", "", "소셜이 여기 있어요."), el("p", "", "네 캐스트, 커뮤니티, 그리고 아직 못 만난 사람들."));
   for (const app of ["twitter", "discord", "instagram", "tumblr"]) {
     const row = el("div", "lp-store-feature-caption"), art = el("span", `lp-store-app-icon lp-icon-${app}`), copy = el("div");
     art.append(launcherIcon(app));
     copy.append(el("h3", "", LAUNCHER_APPS.find((meta) => meta.app === app).label), el("span", "", POCKET_APP_DESCRIPTIONS[app][0]));
-    row.append(art, copy, primaryAction(app, "Socials", `socials:${app}`));
+    row.append(art, copy, primaryAction(app, "소셜", `socials:${app}`));
     soon.append(row);
   }
   discovery.insertBefore(soon, everyday.parentElement);
-  const note = el("p", "lp-store-note", "Removing an app hides it from this phone. Your saved data and layout stay safe.");
+  const note = el("p", "lp-store-note", "앱을 제거하면 이 폰에서 숨겨져요. 저장된 데이터와 레이아웃은 그대로예요.");
   content.append(note);
   const update = (next) => {
     const top = page.scrollTop;
