@@ -209,7 +209,7 @@ function avatarColor(identity) {
 // src/frontend/components/lumistry-user-photo.ts
 function personaPhotoSheet(options) {
   const box = el("div", "lp-stack");
-  box.append(el("p", "lp-copy", "Send a described photo, or choose an image. Your match reads the visible description you write."));
+  box.append(el("p", "lp-copy", "설명을 적은 사진을 보내거나 이미지를 고르세요. 상대는 당신이 쓴, 보이는 설명을 읽어요."));
   const description = el("textarea", "lp-textarea");
   description.rows = 4;
   description.maxLength = 1500;
@@ -18212,7 +18212,7 @@ function renderMyInterests(d, world, guide, save, discard, busy = false, advance
   root.dataset.preferenceLibrary = "interests";
   root.append(el("h2", "lp-title", "내 관심사"), el("p", "lp-copy", "당신 Persona의 비공개 취향과 경계이며, 모든 매치의 요구사항이 아니에요. 무엇이든 미지정으로 둬도 돼요. 이 선택은 공개 카드 텍스트나 Discover 필터가 되지 않아요. 관심은 동의가 아니에요."));
   const privacy = el("details", "lumistry-wl-item");
-  privacy.append(el("summary", "", "저장하면 무엇이 바뀌나요?"), el("p", "lp-copy", "Saving changes only this Persona’s private interests in this chat, not filters, world facts, other people or history. Relevant items may enter model/provider context. “Private in character” means do not disclose it in character; it is still sent to the provider."));
+  privacy.append(el("summary", "", "저장하면 무엇이 바뀌나요?"), el("p", "lp-copy", "저장은 이 채팅에서 이 Persona의 비공개 관심사만 바꿔요. 필터·세계 사실·다른 사람·기록은 아니에요. 관련 항목은 모델/제공자 컨텍스트에 들어갈 수 있어요. “캐릭터 내 비공개”는 캐릭터 내에서 공개하지 말라는 뜻이며, 제공자에는 여전히 전달돼요."));
   root.append(privacy);
   const bar = el("div", "lumistry-save-bar"), status = el("span", "lp-copy"), saveButton = button("저장", "lp-button lp-button-primary"), discardButton = button("변경 버리기", "lp-button");
   status.setAttribute("role", "status");
@@ -22495,7 +22495,7 @@ var names = { affection: "애정", trust: "신뢰", chemistry: "케미", closene
 var seen = new Map;
 function lovePreferenceControls(value, change) {
   const box = el("section", "lp-stack lumistry-love-controls");
-  box.append(el("strong", "", "Love-O-Meter"), el("p", "lp-copy", "Player insight into fictional feelings. Pace affects future assessments; it never rewrites history."));
+  box.append(el("strong", "", "Love-O-Meter"), el("p", "lp-copy", "허구의 감정에 대한 플레이어 통찰이에요. 속도는 이후 평가에 영향을 주지만, 기록을 다시 쓰지는 않아요."));
   const label = el("label", "lp-label", "감정 속도"), pace = el("select", "lp-select");
   pace.setAttribute("aria-label", "감정 속도");
   for (const [v, title] of [["slow", "슬로우 번"], ["responsive", "반응적"], ["dramatic", "극적"]]) {
@@ -22524,7 +22524,7 @@ function lovePreferenceControls(value, change) {
     l.append(input, document.createTextNode(title));
     box.append(l);
   }
-  box.append(el("p", "lp-copy", "Choose none to pause emotional tracking. Explicit relationship agreements can still count. In-person updates require native hiding and verified participation by both people; otherwise they stay off. The current native scene roster does not verify the Persona’s participation."));
+  box.append(el("p", "lp-copy", "감정 추적을 일시정지하려면 없음을 고르세요. 명시적 관계 합의는 여전히 반영될 수 있어요. 대면 업데이트는 네이티브 숨김과 양쪽 모두의 검증된 참여가 필요해요; 아니면 꺼진 채 유지돼요. 현재 네이티브 장면 로스터는 Persona의 참여를 검증하지 않아요."));
   return box;
 }
 function renderLoveMeter(state, profileId, action, busy = false, visible = true) {
@@ -22577,7 +22577,7 @@ function renderLoveMeter(state, profileId, action, busy = false, visible = true)
   more.append(el("summary", "", "감정·합의·기록"));
   for (const k of LOVE_DIMENSIONS.slice(1))
     more.append(bar(k));
-  more.append(el("p", "lp-copy", "Game values, not scientific measurements. Independent dimensions. High feelings never establish consent, love, exclusivity, a date or physical access."), el("p", "", a.label ? (a.ended ? "종료됨: " : "합의된 라벨: ") + a.label : "합의된 관계 라벨이 없어요."), el("p", "", `Exclusivity: ${a.exclusivity === "exclusive" ? "mutually exclusive" : a.exclusivity === "nonexclusive" ? "mutually non-exclusive" : a.exclusivity === "withdrawn" ? "withdrawn" : "unspecified"}.`));
+  more.append(el("p", "lp-copy", "게임 수치일 뿐, 과학적 측정이 아니에요. 독립적인 차원이에요. 높은 감정이 동의·사랑·독점·데이트·신체 접근을 확립하지 않아요."), el("p", "", a.label ? (a.ended ? "종료됨: " : "합의된 라벨: ") + a.label : "합의된 관계 라벨이 없어요."), el("p", "", `Exclusivity: ${a.exclusivity === "exclusive" ? "mutually exclusive" : a.exclusivity === "nonexclusive" ? "mutually non-exclusive" : a.exclusivity === "withdrawn" ? "withdrawn" : "unspecified"}.`));
   if (a.proposal)
     more.append(el("p", "lp-copy", "A relationship proposal is awaiting agreement."));
   if (i?.journal.length) {
@@ -22873,7 +22873,7 @@ function renderSimpleFilters(h, d, controls) {
           draw();
         }));
       if (start + 24 < filtered.length)
-        pager.append(act("Next choices", () => {
+        pager.append(act("다음 선택", () => {
           picker.page++;
           draw();
         }));
@@ -24034,7 +24034,7 @@ function renderSimplePlay(h, d) {
   const changed = () => {
     h.ui.contentEdited = true;
   };
-  box.append(el("h2", "lp-title", "내가 원하는 방식"), el("p", "lp-copy", "Choose the feel of new writing. Your Persona’s interests and other people’s choices stay separate."), select("톤", generation.experience.tone, [["grounded", "현실적"], ["balanced", "균형"], ["chaotic", "혼돈"]], (value) => {
+  box.append(el("h2", "lp-title", "내가 원하는 방식"), el("p", "lp-copy", "새 서술의 분위기를 고르세요. 당신 Persona의 관심사와 다른 사람들의 선택은 별개로 유지돼요."), select("톤", generation.experience.tone, [["grounded", "현실적"], ["balanced", "균형"], ["chaotic", "혼돈"]], (value) => {
     const tone = value;
     generation.experience = { ...normalizeExperience(generation.experience), tone, ...EXPERIENCE_PRESETS[tone] };
   }), select("서술 수위", p.text, [["inherit", "현재 설정 유지"], ["nonsexual", "비성적"], ["suggestive", "플러팅과 암시적"], ["explicit", "적절할 때 노골적"]], (v) => {
@@ -32138,7 +32138,7 @@ async function synthesizeVoiceMessage(connectionId, text, signal, options) {
     body: JSON.stringify({ connectionId, text, voice: options?.voice || undefined, model: options?.model || undefined })
   });
   if (!response.ok)
-    throw new Error("The selected TTS connection could not generate audio. Check it in Lumiverse Connections.");
+    throw new Error("선택한 TTS 연결이 오디오를 생성할 수 없었어요. Lumiverse 연결에서 확인하세요.");
   const blob = await response.blob();
   if (!blob.size || !/^audio\//i.test(blob.type))
     throw new Error("TTS 연결이 재생 가능한 오디오를 반환하지 않았어요.");
@@ -33017,7 +33017,7 @@ function trackerMacros(host) {
 function identityProfileControls(profiles, kind, contactId, send, readProfile) {
   const panel = el("section", "lp-card lp-settings-section lp-identity-library");
   panel.dataset.profileKind = kind;
-  panel.append(el("strong", "", "재사용 전화 프로필"), el("p", "lp-copy", "Save stable identity and texting style for other chats. Scene state and phone history stay here."));
+  panel.append(el("strong", "", "재사용 전화 프로필"), el("p", "lp-copy", "다른 채팅용으로 안정적 정체성과 문자 스타일을 저장하세요. 장면 상태와 전화 기록은 여기 남아요."));
   const options = profiles.filter((entry) => entry.kind === kind);
   const select = el("select", "lp-select");
   select.setAttribute("aria-label", `Saved ${kind} profile`);
@@ -35093,7 +35093,7 @@ function trackerDisplayValue(tracker) {
 function trackerUpdateDescription(mode) {
   return {
     manual: "직접 조정할 때만 바뀌어요.",
-    model: "The story model can update it through Pocket tools or tags when something happens. No elapsed-time drift.",
+    model: "무언가 일어나면 이야기 모델이 Pocket 도구나 태그로 업데이트할 수 있어요. 경과 시간에 따른 변동은 없어요.",
     automatic: "선택한 시계가 진행됨에 따라 고정 속도로 바뀌어요. 모델 판단은 없어요.",
     jev: "트래커 판정이 최근 이야기 메시지에서 추정해요; 불확실한 답은 현재 값을 유지해요."
   }[mode];
@@ -36283,7 +36283,7 @@ function referenceAttachment(host, reference) {
   const head = el("div", "lp-reference-head");
   head.append(mark, copy, actions);
   node.appendChild(head);
-  node.appendChild(el("p", "lp-reference-safety", reference.status === "injected" ? "Pocket이 이걸 맥락으로만 제공했어요; 참가자의 장면 존재는 바뀌지 않았어요." : reference.status === "failed" ? reference.error || "참조는 다시 첨부할 수 있게 남아 있어요." : "Pocket will wait for your RP message. This does not move any participant into the scene."));
+  node.appendChild(el("p", "lp-reference-safety", reference.status === "injected" ? "Pocket이 이걸 맥락으로만 제공했어요; 참가자의 장면 존재는 바뀌지 않았어요." : reference.status === "failed" ? reference.error || "참조는 다시 첨부할 수 있게 남아 있어요." : "Pocket은 당신의 RP 메시지를 기다려요. 이건 어떤 참가자도 장면으로 이동시키지 않아요."));
   const diagnostics = el("details", "lp-reference-diagnostics");
   const body = el("div", "lp-handoff-diagnostics");
   for (const row of [
@@ -37493,7 +37493,7 @@ function groupEditor2(host, bank, importing = false) {
   if (!importing)
     content.append(fieldBlock("이름", name));
   else
-    content.append(el("p", "lp-copy", "Import stable profiles and photos. Presence, relationships, messages, and tracker values stay in their original chats."));
+    content.append(el("p", "lp-copy", "안정적 프로필과 사진을 가져와요. 존재감·관계·메시지·트래커 값은 원래 채팅에 남아요."));
   content.append(count, actions, choices, save);
   if (!available.length)
     content.append(el("p", "lp-copy", bank ? "먼저 NPC 프로필 몇 개를 Bank에 저장하세요." : "먼저 연락처를 추가하세요."));
@@ -41956,7 +41956,7 @@ function renderSessionManager(directory, drafts, busy, error, actions, filter = 
   const root = el("section", "pocket-session-manager");
   const title = el("h2", "", "세션 관리");
   title.tabIndex = -1;
-  root.append(title, el("p", "pocket-portal-intro", "Rename your worlds or remove sessions you no longer need. Copied roleplay chats stay separate."));
+  root.append(title, el("p", "pocket-portal-intro", "세계 이름을 바꾸거나 더 이상 필요 없는 세션을 제거하세요. 복사된 롤플레이 채팅은 별개로 유지돼요."));
   const refresh = button("세션 새로고침", "pocket-portal-action");
   refresh.disabled = busy;
   refresh.onclick = actions.refresh;
@@ -42354,7 +42354,7 @@ function launcherWeatherWidget(weather, variant = "card") {
 // src/frontend/components/launcher-clock.ts
 function launcherClockWidget(state) {
   const card = el("div", "lp-launcher-clock-card");
-  const time = state.roleplayClockSource === "narrative" && state.roleplayClockPrecision !== "exact" ? clockLabel(state.roleplayClockLabel) || "Story time" : formatTime(state.roleplayNow);
+  const time = state.roleplayClockSource === "narrative" && state.roleplayClockPrecision !== "exact" ? clockLabel(state.roleplayClockLabel) || "이야기 시간" : formatTime(state.roleplayNow);
   card.dataset.clockKind = state.roleplayClockSource === "narrative" && state.roleplayClockPrecision !== "exact" ? "label" : "time";
   card.append(el("p", "lp-launcher-clock-date", formatDate(state.roleplayNow, false)), el("strong", "lp-launcher-clock-time", time));
   return card;
@@ -43109,7 +43109,7 @@ var POCKET_APP_DESCRIPTIONS = {
   maps: ["새로 갈 곳", "가상의 장소를 둘러보고, 즐겨찾기하고, 계획을 세워요."],
   twitch: ["인터넷 속 나만의 공간", "가상 스트림을 보거나 방송하고, 채팅하고, Pocket 지갑에서 선물을 보내요."],
   stickers: ["작은 스티커로 말하기", "Pocket 대화에서 보낼 스티커를 올리고 생성하고 모아요."],
-  dating: ["작은 설렘을 찾다", "Discover people, build profiles and connections, and make plans in your fictional world."],
+  dating: ["작은 설렘을 찾다", "사람을 발견하고, 프로필과 관계를 만들고, 허구의 세계에서 계획을 세우세요."],
   spotify: ["노래 보내기", "SpotifyControls로 현재 Spotify 트랙과 선택한 가사를 공유해요."],
   sharing: ["맥락을 조금 보여주기", "선택한 Pocket 발췌와 사진 설명을 대화에 미리보고 공유해요."],
   twitter: ["A little bird told you", "네 세계 곳곳의 빠른 게시물·답글·인용·목소리."],

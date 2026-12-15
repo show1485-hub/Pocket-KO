@@ -4,7 +4,7 @@ import { button, el } from '../shared.js'
 export function identityProfileControls(profiles: IdentityProfile[], kind: IdentityProfile['kind'], contactId: string | undefined, send: (type: string, payload?: Record<string, unknown>) => unknown, readProfile?: () => Record<string, unknown>): HTMLElement {
   const panel = el('section', 'lp-card lp-settings-section lp-identity-library')
   panel.dataset.profileKind = kind
-  panel.append(el('strong', '', '재사용 전화 프로필'), el('p', 'lp-copy', 'Save stable identity and texting style for other chats. Scene state and phone history stay here.'))
+  panel.append(el('strong', '', '재사용 전화 프로필'), el('p', 'lp-copy', '다른 채팅용으로 안정적 정체성과 문자 스타일을 저장하세요. 장면 상태와 전화 기록은 여기 남아요.'))
   const options = profiles.filter(entry => entry.kind === kind)
   const select = el('select', 'lp-select'); select.setAttribute('aria-label', `Saved ${kind} profile`)
   select.append(new Option(options.length ? '저장된 프로필 선택' : '아직 저장된 프로필이 없어요', ''))

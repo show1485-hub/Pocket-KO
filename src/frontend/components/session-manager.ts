@@ -5,7 +5,7 @@ import type {FreeformDirectory} from '../../domain/freeform.js'
 export function renderSessionManager(directory:FreeformDirectory|null, drafts:Map<string,string>, busy:boolean, error:string, actions:{rename(id:string,name:string):void; remove(id:string):void; refresh():void}, filter:{personaId:string;query:string}={personaId:'',query:''}):HTMLElement {
   const root=el('section','pocket-session-manager')
   const title=el('h2','','세션 관리');title.tabIndex=-1
-  root.append(title,el('p','pocket-portal-intro','Rename your worlds or remove sessions you no longer need. Copied roleplay chats stay separate.'))
+  root.append(title,el('p','pocket-portal-intro','세계 이름을 바꾸거나 더 이상 필요 없는 세션을 제거하세요. 복사된 롤플레이 채팅은 별개로 유지돼요.'))
   const refresh=button('세션 새로고침','pocket-portal-action');refresh.disabled=busy;refresh.onclick=actions.refresh;root.append(refresh)
   const list=el('div','pocket-session-manager');root.append(list)
   const picker=personaPicker(directory?.personas || [],filter.personaId,filter.query,id=>{filter.personaId=id;render()},query=>{filter.query=query},true);root.insertBefore(picker.root,list)

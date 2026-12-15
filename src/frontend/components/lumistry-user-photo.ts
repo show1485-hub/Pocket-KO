@@ -5,7 +5,7 @@ export interface PersonaPhotoChoice {imageId?:string;url?:string;description?:st
 /** A native modal's content. Sending waits for acknowledgement so errors retain the draft. */
 export function personaPhotoSheet(options:{profile?:DatingProfile;selected?:PersonaPhotoChoice;galleryAvailable?:boolean;gallery(draft:PersonaPhotoChoice):void;send(photo:Record<string,unknown>,comment:string,complete:(error?:string)=>void):void;dismiss():void}) {
  const box=el('div','lp-stack');
- box.append(el('p','lp-copy','Send a described photo, or choose an image. Your match reads the visible description you write.'));
+ box.append(el('p','lp-copy','설명을 적은 사진을 보내거나 이미지를 고르세요. 상대는 당신이 쓴, 보이는 설명을 읽어요.'));
  const description=el('textarea','lp-textarea');description.rows=4;description.maxLength=1500;description.placeholder='사진에 무엇이 보이나요?';description.setAttribute('aria-label','사진 설명');
  const comment=el('textarea','lp-textarea');comment.rows=2;comment.maxLength=12000;comment.placeholder='선택 메시지';comment.setAttribute('aria-label','사진 메시지');
  const includesSelf=el('input');includesSelf.type='checkbox';includesSelf.checked=true;const selfLabel=el('label','lp-row');selfLabel.append(includesSelf,el('span','','이 사진은 나를 보여줘요'));

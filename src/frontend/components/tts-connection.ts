@@ -34,7 +34,7 @@ export async function synthesizeVoiceMessage(connectionId: string, text: string,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ connectionId, text, voice: options?.voice || undefined, model: options?.model || undefined }),
   })
-  if (!response.ok) throw new Error('The selected TTS connection could not generate audio. Check it in Lumiverse Connections.')
+  if (!response.ok) throw new Error('선택한 TTS 연결이 오디오를 생성할 수 없었어요. Lumiverse 연결에서 확인하세요.')
   const blob = await response.blob()
   if (!blob.size || !/^audio\//i.test(blob.type)) throw new Error('TTS 연결이 재생 가능한 오디오를 반환하지 않았어요.')
   return blob

@@ -24,7 +24,7 @@ export function trackerDisplayValue(tracker: PhoneTracker): string {
 export function trackerUpdateDescription(mode: PhoneTracker['updateMode']): string {
   return {
     manual: '직접 조정할 때만 바뀌어요.',
-    model: 'The story model can update it through Pocket tools or tags when something happens. No elapsed-time drift.',
+    model: '무언가 일어나면 이야기 모델이 Pocket 도구나 태그로 업데이트할 수 있어요. 경과 시간에 따른 변동은 없어요.',
     automatic: '선택한 시계가 진행됨에 따라 고정 속도로 바뀌어요. 모델 판단은 없어요.',
     jev: '트래커 판정이 최근 이야기 메시지에서 추정해요; 불확실한 답은 현재 값을 유지해요.',
   }[mode]

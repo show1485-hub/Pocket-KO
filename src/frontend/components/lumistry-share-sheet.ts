@@ -14,7 +14,7 @@ export function lumistryShareSheet(options: {
 }): HTMLDivElement {
   const { state } = options
   const content = el('div', 'lp-stack')
-  content.append(el('p', 'lp-copy', 'Choose what to show your friend. Photos share their saved descriptions. Preview contains exactly the captured excerpt, up to six items.'))
+  content.append(el('p', 'lp-copy', '친구에게 보여줄 것을 고르세요. 사진은 저장된 설명을 공유해요. 미리보기에는 캡처한 발췌가 정확히, 최대 6개까지 담겨요.'))
   const mode = el('select', 'lp-select')
   for (const [value, label] of [['screenshot', '대화 스크린샷'], ['message_photos', '채팅 사진'], ['profile_photos', '프로필 사진']]) {
     const option = el('option', '', label); option.value = value; mode.append(option)

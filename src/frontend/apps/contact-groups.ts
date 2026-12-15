@@ -43,7 +43,7 @@ function groupEditor(host: ContactsViewHost, bank: boolean, importing = false) {
     host.saveCollection(importing ? 'lumiphone:npc_cast_import' : bank ? 'lumiphone:npc_cast_save' : 'lumiphone:contact_group_save', { groupId: group?.id, name: name.value.trim(), memberIds })
   })
   if (!importing) content.append(fieldBlock('이름', name))
-  else content.append(el('p', 'lp-copy', 'Import stable profiles and photos. Presence, relationships, messages, and tracker values stay in their original chats.'))
+  else content.append(el('p', 'lp-copy', '안정적 프로필과 사진을 가져와요. 존재감·관계·메시지·트래커 값은 원래 채팅에 남아요.'))
   content.append(count, actions, choices, save)
   if (!available.length) content.append(el('p', 'lp-copy', bank ? '먼저 NPC 프로필 몇 개를 Bank에 저장하세요.' : '먼저 연락처를 추가하세요.'))
   remember()

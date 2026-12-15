@@ -386,7 +386,7 @@ function referenceAttachment(host: MessagesViewHost, reference: PocketContextRef
   node.appendChild(el('p', 'lp-reference-safety', reference.status === 'injected'
     ? 'Pocket이 이걸 맥락으로만 제공했어요; 참가자의 장면 존재는 바뀌지 않았어요.'
     : reference.status === 'failed' ? reference.error || '참조는 다시 첨부할 수 있게 남아 있어요.'
-      : 'Pocket will wait for your RP message. This does not move any participant into the scene.'))
+      : 'Pocket은 당신의 RP 메시지를 기다려요. 이건 어떤 참가자도 장면으로 이동시키지 않아요.'))
   const diagnostics = el('details', 'lp-reference-diagnostics')
   const body = el('div', 'lp-handoff-diagnostics')
   for (const row of [
