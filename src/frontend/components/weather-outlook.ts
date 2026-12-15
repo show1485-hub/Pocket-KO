@@ -37,16 +37,16 @@ export function weatherGlyph(condition: string): HTMLElement {
 
 export function weatherOutlook(weather: RoleplayWeather, now: string, offset = 0): HTMLElement {
   const panel = el('section', 'lp-weather-week')
-  panel.setAttribute('aria-label', 'Seven-day story forecast')
+  panel.setAttribute('aria-label', '7일 스토리 예보')
   const head = el('header', 'lp-weather-week-head')
   const heading = el('div', 'lp-weather-week-heading')
-  heading.append(el('span', 'lp-eyebrow', 'Story forecast'), el('h3', 'lp-title', 'The week ahead'))
+  heading.append(el('span', 'lp-eyebrow', '스토리 예보'), el('h3', 'lp-title', '다가올 한 주'))
   head.append(heading, el('span', 'lp-weather-week-badge', `7 days · °${weather.unit}`))
   panel.append(head)
   const outlook = usableWeatherOutlook(weather, now, offset)
   if (!outlook) {
     const empty = el('div', 'lp-weather-empty')
-    empty.append(weatherGlyph(weather.condition), el('span', '', weather.outlook ? 'The story date, location or unit changed. Refresh the outlook for this scene.' : 'Build a seven-day outlook from this scene’s weather.'))
+    empty.append(weatherGlyph(weather.condition), el('span', '', weather.outlook ? '스토리 날짜·위치·단위가 바뀌었어요. 이 장면의 전망을 새로고침하세요.' : '이 장면의 날씨로 7일 전망을 만들어요.'))
     panel.append(empty)
     return panel
   }
@@ -56,7 +56,7 @@ export function weatherOutlook(weather: RoleplayWeather, now: string, offset = 0
     row.dataset.condition = weatherConditionKind(day.condition)
     if (i === 0) row.dataset.today = 'true'
     const date = new Date(day.date + 'T12:00:00Z')
-    const dayName = el('strong', 'lp-weather-day-name', i === 0 ? 'Today' : date.toLocaleDateString(undefined, { weekday: 'short', timeZone: 'UTC' }))
+    const dayName = el('strong', 'lp-weather-day-name', i === 0 ? '오늘' : date.toLocaleDateString(undefined, { weekday: 'short', timeZone: 'UTC' }))
     const body = el('div', 'lp-weather-day-copy')
     body.append(el('strong', 'lp-weather-day-condition', day.condition), el('small', 'lp-copy', day.details))
     const range = el('div', 'lp-weather-day-range'), rail = el('span', 'lp-weather-range-rail'), fill = el('span')

@@ -6,7 +6,7 @@ export function launcherWeatherWidget(weather: RoleplayWeather, variant: 'card' 
   const card = el('div', 'lp-launcher-weather-card')
   card.dataset.variant = variant
   card.dataset.condition = weatherConditionKind(weather.condition)
-  card.append(el('h3', '', 'Weather'))
+  card.append(el('h3', '', '날씨'))
   if (weather.location) card.append(el('p', 'lp-launcher-weather-location', weather.location))
   const reading = el('div', 'lp-launcher-weather-reading')
   reading.append(el('strong', 'lp-launcher-weather-temp', `${weather.temperature}°${weather.unit}`), weatherGlyph(weather.condition))

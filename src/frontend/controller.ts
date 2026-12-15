@@ -3975,7 +3975,7 @@ class PocketController {
     const state = this.state!
     const selected = state.notes.find((item) => item.id === this.selectedNoteId)
     if (this.selectedNoteId === '__new__' || selected) return this.renderNoteEditor(selected || null)
-    const { page, content } = this.page('Notes', `${state.notes.length} journal entries`, { label: 'New', callback: () => this.openPocket({ app: 'notes', noteId: '__new__' }) })
+    const { page, content } = this.page('노트', `${state.notes.length} journal entries`, { label: '새로', callback: () => this.openPocket({ app: 'notes', noteId: '__new__' }) })
     const sorted = [...state.notes].sort((a, b) => Number(b.pinned) - Number(a.pinned) || Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
     for (const note of sorted) {
       const card = button('', 'lp-card lp-note-card')
@@ -3983,31 +3983,31 @@ class PocketController {
       card.dataset.pinned = String(note.pinned)
       const head = el('div', 'lp-row-between')
       head.append(el('h3', 'lp-title', note.title), el('span', 'lp-copy', formatDate(note.updatedAt)))
-      const preview = el('p', 'lp-copy lp-note-preview', note.body || 'Empty note')
+      const preview = el('p', 'lp-copy lp-note-preview', note.body || '빈 노트')
       card.append(head, preview)
       card.appendChild(el('span', 'lp-eyebrow', [note.pinned ? '◆ Pinned' : '', note.author, note.mood].filter(Boolean).join(' · ')))
       card.addEventListener('click', () => this.openPocket({ app: 'notes', noteId: note.id }))
       content.appendChild(card)
     }
-    if (!state.notes.length) content.appendChild(this.empty('notes', 'The journal is blank', 'You or the character can write the first entry.'))
+    if (!state.notes.length) content.appendChild(this.empty('notes', '저널이 비어 있어요', '너나 캐릭터가 첫 항목을 쓸 수 있어요.'))
     return page
   }
 
   private renderNoteEditor(note: PhoneNote | null): HTMLDivElement {
-    const { page, content } = this.page(note ? 'Edit Note' : 'New Note', note?.mood || 'Character journal', { label: 'Save', callback: () => save() })
+    const { page, content } = this.page(note ? '노트 편집' : '새 노트', note?.mood || '캐릭터 저널', { label: '저장', callback: () => save() })
     const title = el('input', 'lp-input')
-    title.placeholder = 'Title'
+    title.placeholder = '제목'
     title.value = note?.title || ''
     const mood = el('input', 'lp-input')
-    mood.placeholder = 'Mood or tag'
+    mood.placeholder = '기분 또는 태그'
     mood.value = note?.mood || ''
     const body = el('textarea', 'lp-textarea')
     content.classList.add('lp-note-editor'); title.classList.add('lp-note-title'); body.classList.add('lp-note-body')
-    title.setAttribute('aria-label', 'Title'); mood.setAttribute('aria-label', 'Mood or tag'); body.setAttribute('aria-label', 'Journal entry')
-    body.placeholder = 'Write a memory, thought, or journal entry…'
+    title.setAttribute('aria-label', '제목'); mood.setAttribute('aria-label', '기분 또는 태그'); body.setAttribute('aria-label', '저널 항목')
+    body.placeholder = '기억·생각·저널을 적으세요…'
     body.value = note?.body || ''
     const pinRow = el('label', 'lp-row-between lp-card')
-    pinRow.append(el('span', 'lp-title', 'Pin for model memory'))
+    pinRow.append(el('span', 'lp-title', '모델 메모리에 고정'))
     const pinned = el('input')
     pinned.type = 'checkbox'
     pinned.checked = note?.pinned || false
@@ -4018,7 +4018,7 @@ class PocketController {
     }
     content.append(title, mood, body, pinRow)
     if (note) {
-      const remove = button('Delete note', 'lp-button lp-button-danger')
+      const remove = button('노트 삭제', 'lp-button lp-button-danger')
       remove.addEventListener('click', () => {
         this.send('lumiphone:delete', { kind: 'note', id: note.id })
         this.back()
@@ -4038,7 +4038,7 @@ class PocketController {
 
   private renderWeather(editing = false): HTMLDivElement {
     const weather = this.state!.weather
-    const { page, content } = this.page('Weather', weather.location, { label: editing ? 'Save' : 'Edit', callback: () => {
+    const { page, content } = this.page('날씨', weather.location, { label: editing ? '저장' : '편집', callback: () => {
       if (editing) save()
       else {
         const editor = this.renderWeather(true)
@@ -4056,9 +4056,9 @@ class PocketController {
     hero.append(top, weatherGlyph(weather.condition), temp, bottom)
     hero.dataset.condition = weatherConditionKind(weather.condition)
     const fields = el('div', 'lp-fields')
-    const location = this.field('Location', weather.location)
-    const condition = this.field('Condition', weather.condition)
-    const temperature = this.field('Temperature', String(weather.temperature), 'number')
+    const location = this.field('위치', weather.location)
+    const condition = this.field('상태', weather.condition)
+    const temperature = this.field('온도', String(weather.temperature), 'number')
     const unit = el('select', 'lp-select')
     for (const value of ['C', 'F']) {
       const option = el('option', '', `°${value}`)
@@ -4066,16 +4066,16 @@ class PocketController {
       option.selected = weather.unit === value
       unit.appendChild(option)
     }
-    const unitLabel = el('label', 'lp-label', 'Unit')
+    const unitLabel = el('label', 'lp-label', '단위')
     unitLabel.appendChild(unit)
-    const high = this.field('High', String(weather.high), 'number')
-    const low = this.field('Low', String(weather.low), 'number')
+    const high = this.field('최고', String(weather.high), 'number')
+    const low = this.field('최저', String(weather.low), 'number')
     fields.append(location.label, condition.label, temperature.label, unitLabel, high.label, low.label)
     const details = el('textarea', 'lp-textarea')
-    details.placeholder = 'Atmosphere and roleplay weather details…'
+    details.placeholder = '분위기와 롤플레이 날씨 세부…'
     details.value = weather.details
-    if (editing) content.append(hero, fields, fieldBlock('Atmosphere', details))
-    else content.append(hero, el('p', 'lp-weather-note', weather.details || 'Enjoy the day.'), weatherOutlook(weather, this.state!.roleplayNow, this.state!.roleplayTimezoneOffsetMinutes), this.appReviewControl('weather-week', weather.outlook ? 'Refresh story outlook' : 'Build story outlook', 'lumiphone:weather_week'))
+    if (editing) content.append(hero, fields, fieldBlock('분위기', details))
+    else content.append(hero, el('p', 'lp-weather-note', weather.details || '좋은 하루 보내세요.'), weatherOutlook(weather, this.state!.roleplayNow, this.state!.roleplayTimezoneOffsetMinutes), this.appReviewControl('weather-week', weather.outlook ? '스토리 전망 새로고침' : '스토리 전망 만들기', 'lumiphone:weather_week'))
     const save = () => { this.send('lumiphone:action', { action: 'weather', payload: {
       location: inputValue(location.input), condition: inputValue(condition.input), temperature: Number(temperature.input.value), unit: unit.value,
       high: Number(high.input.value), low: Number(low.input.value), details: details.value,
@@ -4087,38 +4087,38 @@ class PocketController {
     const state = this.state!
     const selected = state.events.find((item) => item.id === this.selectedEventId)
     if (this.selectedEventId === '__new__' || selected) return this.renderEventEditor(selected || null)
-    const { page, content } = this.page('Timeline', formatDate(state.roleplayNow, true), { label: 'Add', callback: () => this.openPocket({ app: 'calendar', eventId: '__new__' }) })
+    const { page, content } = this.page('타임라인', formatDate(state.roleplayNow, true), { label: '추가', callback: () => this.openPocket({ app: 'calendar', eventId: '__new__' }) })
     const nowCard = el('div', 'lp-card')
     const nowField = el('input', 'lp-input')
-    nowField.setAttribute('aria-label', isFreeformChat(state.chatId) ? 'Session time' : 'Roleplay time')
+    nowField.setAttribute('aria-label', isFreeformChat(state.chatId) ? '세션 시간' : '롤플레이 시간')
     nowField.type = 'datetime-local'
     nowField.value = dateTimeLocal(state.roleplayNow)
-    const setNow = button(isFreeformChat(state.chatId) ? 'Set session time' : 'Set roleplay now', 'lp-button')
+    const setNow = button(isFreeformChat(state.chatId) ? '세션 시간 설정' : '롤플레이 현재로 설정', 'lp-button')
     setNow.addEventListener('click', () => {
       const parsed = new Date(nowField.value)
       if (!Number.isNaN(parsed.getTime())) this.send('lumiphone:save_roleplay_time', { roleplayNow: parsed.toISOString(), timezoneOffsetMinutes: new Date().getTimezoneOffset() })
     })
-    const clockSource = state.roleplayClockSource === 'manual' ? 'Manual'
-      : state.roleplayClockSource === 'narrative' ? 'Narrative'
-        : 'Legacy / fallback'
+    const clockSource = state.roleplayClockSource === 'manual' ? '수동'
+      : state.roleplayClockSource === 'narrative' ? '서사'
+        : '레거시 / 폴백'
     const clockPrecision = state.roleplayClockPrecision && state.roleplayClockPrecision !== 'unknown' ? ` · ${state.roleplayClockPrecision}` : ''
     const clockLabel = state.roleplayClockLabel ? ` · ${state.roleplayClockLabel}` : ''
     nowCard.append(
-      el('div', 'lp-eyebrow', isFreeformChat(state.chatId) ? 'Session clock' : 'Roleplay clock'),
+      el('div', 'lp-eyebrow', isFreeformChat(state.chatId) ? '세션 시계' : '롤플레이 시계'),
       nowField,
       el('p', 'lp-copy', `${clockSource}${clockPrecision}${clockLabel}`),
       setNow,
     )
-    content.appendChild(disclosure((isFreeformChat(state.chatId) ? 'Session clock ' : 'Story clock ') + '· ' + formatTime(state.roleplayNow), nowCard))
+    content.appendChild(disclosure((isFreeformChat(state.chatId) ? '세션 시계 ' : '스토리 시계 ') + '· ' + formatTime(state.roleplayNow), nowCard))
     const overview = el('div', 'lp-timeline-overview')
     overview.append(el('strong', '', String(state.events.filter(event => !event.completed).length)), el('span', 'lp-copy', 'open beats'), el('strong', '', String(state.events.filter(event => event.completed).length)), el('span', 'lp-copy', 'resolved'))
     content.append(overview)
-    if (!isFreeformChat(state.chatId)) content.append(this.appReviewControl('timeline-review', 'Review recent story', 'lumiphone:timeline_review'))
+    if (!isFreeformChat(state.chatId)) content.append(this.appReviewControl('timeline-review', '최근 스토리 검토', 'lumiphone:timeline_review'))
     const timeline = el('div', 'lp-timeline')
     const events = [...state.events].sort((a, b) => Number(a.completed) - Number(b.completed) || (a.completed ? Date.parse(b.start) - Date.parse(a.start) : Date.parse(a.start) - Date.parse(b.start)))
     let section = ''
     for (const event of events) {
-      const nextSection = event.completed ? 'Resolved' : isFreeformChat(state.chatId) ? 'In this session' : 'In the story'
+      const nextSection = event.completed ? '확정됨' : isFreeformChat(state.chatId) ? '이 세션에서' : '스토리 속'
       if (section !== nextSection) { section = nextSection; timeline.append(el('h3', 'lp-timeline-section', section)) }
       const row = el('div', 'lp-event')
       row.dataset.completed = String(event.completed)
@@ -4139,11 +4139,11 @@ class PocketController {
   }
 
   private renderEventEditor(event: CalendarEvent | null): HTMLDivElement {
-    const { page, content } = this.page(event ? 'Edit Event' : 'New Event', isFreeformChat(this.state?.chatId) ? 'Session timeline' : 'Roleplay timeline', { label: 'Save', callback: () => save() })
+    const { page, content } = this.page(event ? 'Edit Event' : 'New Event', isFreeformChat(this.state?.chatId) ? 'Session timeline' : 'Roleplay timeline', { label: '저장', callback: () => save() })
     page.dataset.pocketEventEditor='true'
     const schedulerSeed = !event || this.pendingEventSuggestion?.suggestion.updateEventId === event.id ? this.pendingEventSuggestion : null
     const suggestion = schedulerSeed?.suggestion || null
-    const title = this.field('Title', suggestion?.title || event?.title || '')
+    const title = this.field('제목', suggestion?.title || event?.title || '')
     const lane = this.field('Timeline lane', event?.lane || (suggestion ? 'Plans' : 'Main timeline'))
     const whenKindLabel = el('label', 'lp-label', 'Time precision')
     const whenKind = el('select', 'lp-select')

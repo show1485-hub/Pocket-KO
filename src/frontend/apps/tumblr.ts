@@ -11,9 +11,9 @@ export interface TumblrSession {
 
 export function tumblrHub(selected: 'activity' | 'messages', body: HTMLElement, change: (tab: 'activity' | 'messages') => void): HTMLElement {
   const hub = el('section', 'lp-tumblr-hub'), tabs = el('div', 'lp-tumblr-hub-tabs')
-  hub.setAttribute('aria-label', 'Tumblr activity and messages'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Tumblr inbox')
+  hub.setAttribute('aria-label', 'Tumblr 활동과 메시지'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Tumblr 받은함')
   const controls: HTMLButtonElement[] = []
-  for (const [value, label] of [['activity', 'Activity'], ['messages', 'Messages']] as const) {
+  for (const [value, label] of [['activity', '활동'], ['messages', '메시지']] as const) {
     const tab = button(label, 'lp-tumblr-hub-pill'), panel = el('section', 'lp-tumblr-hub-panel')
     tab.id = requestId('tumblr_tab'); panel.id = requestId('tumblr_panel')
     tab.setAttribute('role', 'tab'); tab.setAttribute('aria-selected', String(value === selected)); tab.setAttribute('aria-controls', panel.id); tab.tabIndex = value === selected ? 0 : -1
@@ -38,7 +38,7 @@ export function tumblrActivity(options: {
   avatar(account: SocialAccount): HTMLElement; time(post: SocialPost): string; open(post: SocialPost, focus?: string): void; resolveAccount?(id: string): SocialAccount | undefined
 }): HTMLElement {
   const { posts, owner, followed } = options, list = el('section', 'lp-tumblr-activity')
-  list.setAttribute('aria-label', 'Tumblr activity'); list.append(el('h2', '', 'All activity'))
+  list.setAttribute('aria-label', 'Tumblr 활동'); list.append(el('h2', '', '모든 활동'))
   const byId = new Map(posts.map(post => [post.id, post])), owned = (post?: SocialPost) => Boolean(post && (post.authoredBy === owner || post.account.actorId === owner))
   const relatedToOwner = (post: SocialPost) => {
     let parent = byId.get(post.replyTo || post.reblogOf || '')
@@ -56,14 +56,14 @@ export function tumblrActivity(options: {
     row.append(options.avatar(actor), copy, preview); list.append(row)
   }
   for (const post of [...posts].reverse().slice(0, 200)) {
-    if (!owned(post) && relatedToOwner(post)) add(post, post.account, post.reblogOf ? 'Reblogged your post' : 'Replied to your post', post.text || post.tags.map(tag => '#' + tag).join(' '))
-    else if (!owned(post) && !post.replyTo && followed.includes(post.account.id)) add(post, post.account, 'Made a new post', post.text || post.title || post.photo || '')
+    if (!owned(post) && relatedToOwner(post)) add(post, post.account, post.reblogOf ? '내 게시물을 리블로그함' : '내 게시물에 답함', post.text || post.tags.map(tag => '#' + tag).join(' '))
+    else if (!owned(post) && !post.replyTo && followed.includes(post.account.id)) add(post, post.account, '새 게시물 작성', post.text || post.title || post.photo || '')
     if (owned(post)) for (const actorId of post.likedBy.filter(id => id !== owner).slice(-20)) {
       const actor = posts.find(item => item.account.id === actorId || item.account.actorId === actorId)?.account || options.resolveAccount?.(actorId)
-      if (actor) add(post, actor, 'Liked your post', post.text || post.title || post.photo || '')
+      if (actor) add(post, actor, '내 게시물을 좋아함', post.text || post.title || post.photo || '')
     }
   }
-  if (list.children.length === 1) list.append(el('p', 'lp-tumblr-view-empty', 'Replies, reblogs, likes, and new posts from blogs you follow will appear here.'))
+  if (list.children.length === 1) list.append(el('p', 'lp-tumblr-view-empty', '팔로우하는 블로그의 답글·리블로그·좋아요·새 게시물이 여기 표시돼요.'))
   return list
 }
 
@@ -71,16 +71,16 @@ export function tumblrSearch(options: {
   posts: readonly SocialPost[]; ui: TumblrSession; open(post: SocialPost, focus?: string): void; renderPost(post: SocialPost): HTMLElement
 }): HTMLElement {
   const { posts, ui } = options, screen = el('section', 'lp-tumblr-explore'), hero = el('header', 'lp-tumblr-explore-hero')
-  screen.setAttribute('aria-label', 'Explore Tumblr'); hero.append(el('h2', '', 'Explore'))
-  const form = el('form', 'lp-tumblr-search-form'), label = el('label'), input = el('input'), submit = button('Search', 'lp-tumblr-search-submit')
-  form.setAttribute('role', 'search'); form.setAttribute('aria-label', 'Search Tumblr posts')
-  input.type = 'search'; input.placeholder = 'Search Tumblr'; input.value = ui.tumblrSearch || ''; input.maxLength = 180; input.autocomplete = 'off'; input.dataset.socialFocus = 'Tumblr search'
-  label.append(el('span', 'lp-social-visually-hidden', 'Search Tumblr posts'), socialIcon('search'), input); submit.type = 'submit'; form.append(label, submit); hero.append(form); screen.append(hero)
+  screen.setAttribute('aria-label', 'Tumblr 탐색'); hero.append(el('h2', '', '탐색'))
+  const form = el('form', 'lp-tumblr-search-form'), label = el('label'), input = el('input'), submit = button('검색', 'lp-tumblr-search-submit')
+  form.setAttribute('role', 'search'); form.setAttribute('aria-label', 'Tumblr 게시물 검색')
+  input.type = 'search'; input.placeholder = 'Tumblr 검색'; input.value = ui.tumblrSearch || ''; input.maxLength = 180; input.autocomplete = 'off'; input.dataset.socialFocus = 'Tumblr 검색'
+  label.append(el('span', 'lp-social-visually-hidden', 'Tumblr 게시물 검색'), socialIcon('search'), input); submit.type = 'submit'; form.append(label, submit); hero.append(form); screen.append(hero)
   const results = el('section', 'lp-tumblr-search-results'); results.id = requestId('tumblr_search_results'); input.setAttribute('aria-controls', results.id); screen.append(results)
   const roots = new Map(posts.map(post => [post.id, post]))
   const root = (post: SocialPost) => { for (let count = 0; post.replyTo && count < 40; count++) { const parent = roots.get(post.replyTo); if (!parent) break; post = parent }; return post }
   const thumbnail = (post: SocialPost, context = 'feed') => {
-    const node = button('', 'lp-tumblr-explore-tile'); node.dataset.socialFocus = `Tumblr explore ${encodeURIComponent(context)} ${post.id}`; node.setAttribute('aria-label', `Open post by ${post.account.handle}: ${(post.title || post.text || post.photo || 'Photo post').slice(0, 70)}${context === 'feed' ? '' : ` in #${context}`}`); node.onclick = () => options.open(post, node.dataset.socialFocus)
+    const node = button('', 'lp-tumblr-explore-tile'); node.dataset.socialFocus = `Tumblr explore ${encodeURIComponent(context)} ${post.id}`; node.setAttribute('aria-label', `Open post by ${post.account.handle}: ${(post.title || post.text || post.photo || '사진 게시물').slice(0, 70)}${context === 'feed' ? '' : ` in #${context}`}`); node.onclick = () => options.open(post, node.dataset.socialFocus)
     if (post.imageUrl) { const image = el('img'); image.src = post.imageUrl; image.alt = ''; image.loading = 'lazy'; node.append(image) }
     else node.append(el('span', 'lp-tumblr-tile-text', post.text.slice(0, 110) || post.photo?.slice(0, 110) || post.title || 'A little post'))
     node.append(el('small', '', post.account.handle)); return node
@@ -93,9 +93,9 @@ export function tumblrSearch(options: {
       for (const post of [...posts].reverse()) if ([post.text, post.title, post.photo, post.account.name, post.account.handle, ...post.tags].filter(Boolean).join(' ').toLocaleLowerCase().includes(query)) { const parent = root(post); matching.set(parent.id, parent) }
       results.append(el('h3', 'lp-tumblr-search-heading', `${matching.size} ${matching.size === 1 ? 'post' : 'posts'} found`))
       for (const post of matching.values()) results.append(options.renderPost(post))
-      if (!matching.size) results.append(el('p', 'lp-tumblr-view-empty', 'No posts match this search yet.'))
+      if (!matching.size) results.append(el('p', 'lp-tumblr-view-empty', '이 검색에 맞는 게시물이 아직 없어요.'))
     } else {
-      results.append(el('h3', 'lp-tumblr-search-heading', 'Trending in your feed'))
+      results.append(el('h3', 'lp-tumblr-search-heading', '피드에서 인기'))
       const tags = new Map<string, SocialPost[]>()
       for (const post of [...posts].reverse()) for (const tag of post.tags) { const entries = tags.get(tag) || []; if (!entries.some(entry => entry.id === root(post).id)) entries.push(root(post)); tags.set(tag, entries) }
       for (const [index, [tag, entries]] of [...tags].sort((a, b) => b[1].length - a[1].length).slice(0, 8).entries()) {
@@ -109,7 +109,7 @@ export function tumblrSearch(options: {
         const rail = el('div', 'lp-tumblr-explore-rail')
         for (const post of [...posts].reverse().filter(post => !post.replyTo).slice(0, 8)) rail.append(thumbnail(post))
         results.append(rail)
-        if (!posts.length) results.append(el('p', 'lp-tumblr-view-empty', 'Your generated posts and tags will show up here.'))
+        if (!posts.length) results.append(el('p', 'lp-tumblr-view-empty', '생성된 게시물과 태그가 여기 표시돼요.'))
       }
     }
   }

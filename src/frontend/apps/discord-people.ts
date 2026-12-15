@@ -8,12 +8,12 @@ export function discordServerPicture(options: { name: string; url?: string; ui: 
   const row = el('div', 'lp-discord-picture-editor'), preview = el('div', 'lp-discord-picture-preview')
   if (options.url) { const image = el('img'); image.src = options.url; image.alt = options.name + ' server picture'; preview.append(image) }
   else preview.append(socialIcon('camera'))
-  const copy = el('div'), change = button(options.url ? 'Change picture' : 'Upload picture', 'lp-discord-soft-button')
-  change.setAttribute('aria-label', 'Upload server picture for ' + options.name); change.disabled = Boolean(options.ui.pending || options.ui.imageBusy); change.onclick = options.upload
+  const copy = el('div'), change = button(options.url ? '사진 변경' : '사진 업로드', 'lp-discord-soft-button')
+  change.setAttribute('aria-label', '서버 사진 업로드 대상: ' + options.name); change.disabled = Boolean(options.ui.pending || options.ui.imageBusy); change.onclick = options.upload
   copy.append(el('strong', '', options.name), change)
   if (options.ui.imageBusy) {
-    const progress = el('span', 'lp-discord-picture-progress', options.ui.imageProgress || 'Uploading picture…'); progress.setAttribute('role', 'status'); copy.append(progress)
-    if (options.cancel) { const cancel = button('Cancel upload', 'lp-discord-text-button'); cancel.onclick = options.cancel; copy.append(cancel) }
+    const progress = el('span', 'lp-discord-picture-progress', options.ui.imageProgress || '사진 업로드 중…'); progress.setAttribute('role', 'status'); copy.append(progress)
+    if (options.cancel) { const cancel = button('업로드 취소', 'lp-discord-text-button'); cancel.onclick = options.cancel; copy.append(cancel) }
   }
   row.append(preview, copy); return row
 }
@@ -24,11 +24,11 @@ export function discordPeople(options: {
   render(): void; request(input: SocialMutation): void; generate?(): void; upload?(): void; cancelUpload?(): void
 }): HTMLElement {
   const { server, ui, contacts, bank, casts } = options, page = el('section', 'lp-discord-people lp-discord-member-manager')
-  page.setAttribute('aria-label', 'People in ' + server.name)
+  page.setAttribute('aria-label', '소속 사람: ' + server.name)
   page.append(discordServerPicture({ name: server.name, url: server.imageUrl, ui, upload: () => options.upload?.(), cancel: options.cancelUpload }))
-  const tabs = el('div', 'lp-discord-member-tabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Server people views')
+  const tabs = el('div', 'lp-discord-member-tabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '서버 사람 보기')
   const selected = ui.peopleViews?.[server.id] || 'members'
-  for (const [view, label] of [['members', 'Members'], ['add', 'Add people']] as const) {
+  for (const [view, label] of [['members', '멤버'], ['add', '사람 추가']] as const) {
     const control = button(label + (view === 'members' ? ' · ' + (server.participants?.length || 0) : ''), 'lp-discord-member-tab')
     control.setAttribute('aria-label', label + ' in ' + server.name); control.setAttribute('aria-pressed', String(view === selected)); control.dataset.socialFocus = view + ':' + server.id
     control.onclick = () => {
@@ -50,8 +50,8 @@ export function discordPeople(options: {
     return { group, inner }
   }
   if (selected === 'members') {
-    const heading = el('div', 'lp-discord-members-heading'); heading.append(el('h2', '', 'Server members'))
-    const generate = action('Generate people', 'Generate people for ' + server.name, () => options.generate?.()); generate.disabled ||= !options.generate
+    const heading = el('div', 'lp-discord-members-heading'); heading.append(el('h2', '', '서버 멤버'))
+    const generate = action('사람 생성', '사람 생성 대상: ' + server.name, () => options.generate?.()); generate.disabled ||= !options.generate
     heading.append(generate); body.append(heading)
     const list = el('ul', 'lp-discord-people-list'); list.setAttribute('aria-label', server.name + ' members')
     for (const person of server.participants || []) {
@@ -61,43 +61,43 @@ export function discordPeople(options: {
       copy.append(el('strong', '', person.name), el('small', '', '@' + person.handle))
       const chevron = el('span', 'lp-discord-member-chevron', '›'); chevron.setAttribute('aria-hidden','true')
       summary.replaceChildren(options.avatar(person.name, person.actorId, person.avatarUrl), copy, chevron)
-      member.inner.append(el('p', '', person.bio || 'No bio yet.')); item.append(member.group); list.append(item)
+      member.inner.append(el('p', '', person.bio || '아직 소개가 없어요.')); item.append(member.group); list.append(item)
     }
     body.append(list)
     if (!server.participants?.length) body.append(el('p', 'lp-discord-member-empty', 'A quiet server, for now. Add a cast, invite someone, or generate a few new faces.'))
     return page
   }
-  body.append(el('h2', '', 'Bring your people'), el('p', 'lp-discord-picker-hint', 'Add a whole cast in one click, or choose individual people.'))
-  const castSection = disclosure('casts', 'Portable casts', casts.length, true)
+  body.append(el('h2', '', '네 사람들을 데려오세요'), el('p', 'lp-discord-picker-hint', '한 번에 캐스트 전체를 추가하거나, 개별 인물을 고르세요.'))
+  const castSection = disclosure('casts', '포터블 캐스트', casts.length, true)
   for (const cast of casts) {
     const entries = bank.filter(entry => cast.memberIds.includes(entry.id)), added = entries.filter(entry => server.participants?.some(person => person.bankId === entry.id)).length
     const card = el('div', 'lp-discord-cast-card'), preview = el('div', 'lp-discord-cast-avatars'), copy = el('div', 'lp-discord-cast-copy')
     for (const entry of entries.slice(0, 3)) preview.append(options.avatar(entry.name, undefined, entry.avatarUrl))
     copy.append(el('strong', '', cast.name), el('small', '', entries.length + ' people' + (added ? ' · ' + added + ' already here' : '')))
-    const add = action(added === entries.length ? 'Added' : 'Add cast', 'Add ' + cast.name + ' cast to ' + server.name, () => options.request({ action: 'participant', app: 'discord', serverId: server.id, castId: cast.id }), !entries.length || added === entries.length)
+    const add = action(added === entries.length ? '추가됨' : '캐스트 추가', '추가 ' + cast.name + ' cast to ' + server.name, () => options.request({ action: 'participant', app: 'discord', serverId: server.id, castId: cast.id }), !entries.length || added === entries.length)
     card.append(preview, copy, add); castSection.inner.append(card)
   }
-  if (!casts.length) castSection.inner.append(el('p', 'lp-discord-picker-hint', 'Your saved portable casts will appear here.'))
+  if (!casts.length) castSection.inner.append(el('p', 'lp-discord-picker-hint', '저장한 포터블 캐스트가 여기 표시돼요.'))
   body.append(castSection.group)
   const picker = (label: string, key: string, entries: Array<{ id: string; name: string; role?: string; actorId?: string; avatarUrl?: string }>, bankSource: boolean) => {
     const section = disclosure(key, label, entries.length)
     for (const entry of entries) {
       const added = Boolean(server.participants?.some(person => bankSource ? person.bankId === entry.id : person.actorId === entry.id)), row = el('div', 'lp-discord-picker-row'), copy = el('span', 'lp-discord-member-copy')
-      copy.append(el('strong', '', entry.name), el('small', '', entry.role || 'Pocket contact'))
+      copy.append(el('strong', '', entry.name), el('small', '', entry.role || 'Pocket 연락처'))
       const name = bankSource ? `Add ${entry.name} to ${server.name}` : `Add ${entry.name} from Characters to ${server.name}`
-      row.append(options.avatar(entry.name, entry.actorId, entry.avatarUrl), copy, action(added ? 'Added' : 'Add', name, () => options.request({ action: 'participant', app: 'discord', serverId: server.id, ...(bankSource ? { bankEntryId: entry.id } : { accountId: entry.id }) }), added)); section.inner.append(row)
+      row.append(options.avatar(entry.name, entry.actorId, entry.avatarUrl), copy, action(added ? '추가됨' : '추가', name, () => options.request({ action: 'participant', app: 'discord', serverId: server.id, ...(bankSource ? { bankEntryId: entry.id } : { accountId: entry.id }) }), added)); section.inner.append(row)
     }
     return section.group
   }
-  body.append(picker('Characters', 'characters', contacts.map(contact => ({ ...contact, actorId: contact.id })), false), picker('NPC Bank', 'bank', bank, true))
-  const manual = disclosure('manual', 'Create a person', 0), form = el('form', 'lp-discord-person-form'); form.setAttribute('aria-label', 'Add person to ' + server.name)
+  body.append(picker('캐릭터', 'characters', contacts.map(contact => ({ ...contact, actorId: contact.id })), false), picker('NPC Bank', 'bank', bank, true))
+  const manual = disclosure('manual', '사람 만들기', 0), form = el('form', 'lp-discord-person-form'); form.setAttribute('aria-label', '사람 추가 대상: ' + server.name)
   ui.personDrafts ||= {}; const draft = ui.personDrafts[server.id] ||= { name: '', bio: '' }
-  for (const [key, label] of [['name', 'Person name'], ['bio', 'Person bio']] as const) {
+  for (const [key, label] of [['name', '사람 이름'], ['bio', '사람 소개']] as const) {
     const field = el('label', 'lp-social-field'), input = key === 'name' ? el('input', 'lp-input') : el('textarea', 'lp-input')
     input.value = draft[key]; input.maxLength = key === 'name' ? 100 : 280; input.required = key === 'name'; input.disabled = Boolean(ui.pending); input.dataset.socialFocus = server.id + ':' + label
     input.oninput = () => { draft[key] = input.value }; field.append(el('span', '', label), input); form.append(field)
   }
-  const add = action('Add person', 'Add person', () => {}); add.type = 'submit'; form.append(add)
+  const add = action('사람 추가', '사람 추가', () => {}); add.type = 'submit'; form.append(add)
   form.onsubmit = event => { event.preventDefault(); options.request({ action: 'participant', app: 'discord', serverId: server.id, name: draft.name, bio: draft.bio }) }
   manual.inner.append(form); body.append(manual.group); return page
 }

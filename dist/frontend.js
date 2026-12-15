@@ -30853,35 +30853,35 @@ function renderBirthdayCalendar(h, root, back) {
   };
   if (panel === "edit") {
     root.classList.add("na-editor");
-    root.append(header(h.ui.drafts["birthday-id"] ? "Edit birthday" : "New birthday", subBack(h, "calendar")));
+    root.append(header(h.ui.drafts["birthday-id"] ? "생일 편집" : "새 생일", subBack(h, "calendar")));
     const remember = el("label", "bd-remember"), check = el("input");
     check.type = "checkbox";
     check.checked = h.ui.drafts["birthday-year-known"] === "yes";
     check.onchange = () => {
       h.ui.drafts["birthday-year-known"] = check.checked ? "yes" : "no";
     };
-    remember.append(check, el("span", "", "Include birth year"));
-    root.append(scroll(form(h, "Their special day", [input2(h, "birthday-name", "Name"), input2(h, "birthday-date", "Birthday", "date", selected), remember, input2(h, "birthday-note", "Birthday note")], "Save birthday", save)));
+    remember.append(check, el("span", "", "출생 연도 포함"));
+    root.append(scroll(form(h, "그들의 특별한 날", [input2(h, "birthday-name", "이름"), input2(h, "birthday-date", "생일", "date", selected), remember, input2(h, "birthday-note", "생일 메모")], "생일 저장", save)));
     return;
   }
   if (panel === "suggestions") {
-    root.append(header("From your contacts", subBack(h, "calendar")));
-    const body = scroll(textButton("Find birthdays in contact briefs", () => h.action("birthdays", "suggest"), "na-button na-primary")), grid = el("div", "bd-suggestion-grid");
+    root.append(header("내 연락처에서", subBack(h, "calendar")));
+    const body = scroll(textButton("연락처 브리프에서 생일 찾기", () => h.action("birthdays", "suggest"), "na-button na-primary")), grid = el("div", "bd-suggestion-grid");
     for (const b of h.ui.suggestions || []) {
       const tile = el("section");
-      tile.append(avatar(b.name), el("h3", "", b.name), el("strong", "", `${b.month} / ${b.day}`), el("p", "", b.evidence), textButton("Save birthday", () => h.action("birthdays", "save", b, () => {
+      tile.append(avatar(b.name), el("h3", "", b.name), el("strong", "", `${b.month} / ${b.day}`), el("p", "", b.evidence), textButton("생일 저장", () => h.action("birthdays", "save", b, () => {
         h.ui.suggestions = h.ui.suggestions?.filter((s) => s !== b);
         h.render();
       })));
       grid.append(tile);
     }
     if (!grid.childElementCount)
-      grid.append(empty2("Start with the dates you know", "Pocket looks for stated birthdays in saved contact briefs.", "calendar"));
+      grid.append(empty2("아는 날짜부터 시작", "Pocket이 저장된 연락처 브리프에서 명시된 생일을 찾아요.", "calendar"));
     body.append(grid);
     root.append(body);
     return;
   }
-  root.append(header("Birthdays", back, tool("Find birthdays from contacts", "search", () => go(h, "suggestions")), tool("Add birthday", "add", () => add())));
+  root.append(header("생일", back, tool("연락처에서 생일 찾기", "search", () => go(h, "suggestions")), tool("생일 추가", "add", () => add())));
   const body = scroll(), monthHeader = el("div", "bd-month-header"), monthLabel = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(year, month - 1, 1)));
   const shift = (n) => {
     const d = new Date(Date.UTC(year, month - 1 + n, 1));
@@ -30889,12 +30889,12 @@ function renderBirthdayCalendar(h, root, back) {
     h.ui.drafts["birthday-selected"] = d.toISOString().slice(0, 10);
     h.render();
   };
-  monthHeader.append(el("h2", "", monthLabel), tool("Previous month", "back", () => shift(-1)), tool("Next month", "forward", () => shift(1)));
+  monthHeader.append(el("h2", "", monthLabel), tool("이전 달", "back", () => shift(-1)), tool("다음 달", "forward", () => shift(1)));
   body.append(monthHeader);
   const calendar = el("table", "bd-calendar");
   calendar.setAttribute("aria-label", `${monthLabel} birthdays`);
   const thead = el("thead"), heading = el("tr");
-  for (const day of ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]) {
+  for (const day of ["월", "화", "수", "목", "금", "토", "일"]) {
     const th = el("th", "", day);
     th.scope = "col";
     heading.append(th);
@@ -30948,7 +30948,7 @@ function renderBirthdayCalendar(h, root, back) {
   agenda.append(title);
   for (const person of people) {
     const item = el("div", "bd-person"), copy = el("div");
-    copy.append(el("strong", "", person.name), el("small", "", person.year && year >= person.year ? `Turning ${year - person.year}` : "Birthday"));
+    copy.append(el("strong", "", person.name), el("small", "", person.year && year >= person.year ? `Turning ${year - person.year}` : "생일"));
     item.append(avatar(person.name), copy, tool(`Add ${person.name} birthday to Timeline`, "calendar", () => h.action("birthdays", "timeline", { id: person.id })), tool(`Edit ${person.name}`, "edit", () => {
       h.ui.drafts["birthday-id"] = person.id;
       h.ui.drafts["birthday-name"] = person.name;
@@ -30960,11 +30960,11 @@ function renderBirthdayCalendar(h, root, back) {
     agenda.append(item);
   }
   if (!people.length)
-    agenda.append(el("p", "bd-quiet-day", "A quiet day. Room for someone special."), textButton("Add a birthday", () => add(selected), "na-text-button"));
+    agenda.append(el("p", "bd-quiet-day", "A quiet day. Room for someone special."), textButton("생일 추가", () => add(selected), "na-text-button"));
   body.append(agenda);
   if (data.birthdays.length) {
     const upcoming = [...data.birthdays].map((b) => ({ b, date: nextBirthday(b, now) })).filter((b) => b.date).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4), strip = el("div", "bd-upcoming");
-    strip.append(el("h3", "", "Coming up"));
+    strip.append(el("h3", "", "다가오는"));
     for (const { b, date } of upcoming) {
       const pick = textButton("", () => {
         h.ui.drafts["birthday-selected"] = date;
@@ -31008,13 +31008,13 @@ function renderPocketBrowser(h, root, back) {
   };
   const addressBar = el("form", "br-address-bar"), address = el("input");
   address.type = "search";
-  address.setAttribute("aria-label", "Search or enter address");
-  address.placeholder = "Search or enter address";
+  address.setAttribute("aria-label", "검색 또는 주소 입력");
+  address.placeholder = "검색 또는 주소 입력";
   address.value = h.ui.drafts["web-query"] || page?.address || "";
   address.oninput = () => {
     h.ui.drafts["web-query"] = address.value;
   };
-  addressBar.append(icon2(h.ui.private ? "user" : "lock"), address, tool("Go to address", "forward", () => search(address.value)));
+  addressBar.append(icon2(h.ui.private ? "user" : "lock"), address, tool("주소로 이동", "forward", () => search(address.value)));
   addressBar.onsubmit = (e) => {
     e.preventDefault();
     search(address.value);
@@ -31023,29 +31023,29 @@ function renderPocketBrowser(h, root, back) {
   chrome.append(addressBar);
   root.append(chrome);
   const toolbar = el("nav", "br-toolbar");
-  toolbar.setAttribute("aria-label", "Browser controls");
-  const previous = tool("Back in browser", "back", () => {
+  toolbar.setAttribute("aria-label", "브라우저 조작");
+  const previous = tool("브라우저 뒤로", "back", () => {
     if (panel !== "browse") {
       go(h, "browse");
       return;
     }
     webAction(h, "back");
-  }), next = tool("Forward in browser", "forward", () => webAction(h, "forward"));
+  }), next = tool("브라우저 앞으로", "forward", () => webAction(h, "forward"));
   previous.disabled = panel === "browse" && (!tab || tab.index < 0);
   next.disabled = !tab || tab.index >= tab.pages.length - 1;
   const menu = el("details", "br-menu"), summary = el("summary");
-  summary.setAttribute("aria-label", "Browser menu");
+  summary.setAttribute("aria-label", "브라우저 메뉴");
   summary.append(icon2("more"));
   const items = el("div", "br-menu-items");
-  back.append(document.createTextNode("Back to Pocket"));
-  items.append(textButton("New tab", () => {
+  back.append(document.createTextNode("Pocket으로"));
+  items.append(textButton("새 탭", () => {
     h.ui.panels.browser = "browse";
     webAction(h, "tab_new");
-  }), textButton("Bookmarks", () => go(h, "saved")), textButton("History", () => go(h, "history")), textButton("Quizzes", () => go(h, "quizzes")), textButton(h.ui.private ? "Close private session" : "Open private session", switchPrivacy), back);
+  }), textButton("북마크", () => go(h, "saved")), textButton("기록", () => go(h, "history")), textButton("퀴즈", () => go(h, "quizzes")), textButton(h.ui.private ? "프라이빗 세션 닫기" : "프라이빗 세션 열기", switchPrivacy), back);
   menu.append(summary, items);
   const tabs = tool(`Browser tabs, ${web.tabs.length}`, "tabs", () => go(h, "tabs"));
   tabs.append(el("span", "br-tab-count", String(web.tabs.length)));
-  toolbar.append(previous, next, tool("Share page", "share", () => go(h, "share")), tool("Bookmarks", "bookmark", () => go(h, "saved")), tabs, menu);
+  toolbar.append(previous, next, tool("페이지 공유", "share", () => go(h, "share")), tool("북마크", "bookmark", () => go(h, "saved")), tabs, menu);
   if (!page)
     toolbar.querySelector('[aria-label="Share page"]').disabled = true;
   const body = scroll();
@@ -31060,7 +31060,7 @@ function renderPocketBrowser(h, root, back) {
   });
   if (panel === "tabs") {
     const top = el("div", "br-view-title");
-    top.append(el("h2", "", h.ui.private ? "Private tabs" : "Your tabs"), tool("New tab", "add", () => {
+    top.append(el("h2", "", h.ui.private ? "프라이빗 탭" : "내 탭"), tool("새 탭", "add", () => {
       h.ui.panels.browser = "browse";
       webAction(h, "tab_new");
     }));
@@ -31068,19 +31068,19 @@ function renderPocketBrowser(h, root, back) {
     const grid = el("div", "br-tab-overview");
     for (const t of web.tabs) {
       const p = web.pages.find((p) => p.id === t.pages[t.index]), tile = el("section"), head = el("div");
-      head.append(el("strong", "", p?.title || "New tab"), tool(`Close tab ${p?.title || "New tab"}`, "close", () => webAction(h, "tab_close", { id: t.id })));
+      head.append(el("strong", "", p?.title || "새 탭"), tool(`Close tab ${p?.title || "새 탭"}`, "close", () => webAction(h, "tab_close", { id: t.id })));
       const preview = textButton("", () => {
         h.ui.panels.browser = "browse";
         webAction(h, "tab_select", { id: t.id });
       }, "br-tab-preview");
-      preview.append(el("span", "", p?.address || "pocket"), el("h3", "", p?.title || "A fresh page"), el("p", "", p?.summary || "What will you find next?"));
+      preview.append(el("span", "", p?.address || "pocket"), el("h3", "", p?.title || "A fresh page"), el("p", "", p?.summary || "다음엔 뭘 찾을까요?"));
       if (t.id === web.activeTab)
         tile.dataset.selected = "true";
       tile.append(head, preview);
       grid.append(tile);
     }
     if (!grid.childElementCount)
-      grid.append(empty2("A fresh window", "Open a tab to begin.", "tabs"));
+      grid.append(empty2("A fresh window", "탭을 열어 시작하세요.", "tabs"));
     body.append(grid, textButton("+ New tab", () => {
       h.ui.panels.browser = "browse";
       webAction(h, "tab_new");
@@ -31089,17 +31089,17 @@ function renderPocketBrowser(h, root, back) {
   }
   if (panel === "share") {
     body.classList.add("na-editor");
-    body.append(header("Share this page", subBack(h, "browse")));
+    body.append(header("이 페이지 공유", subBack(h, "browse")));
     if (page)
-      body.append(el("h2", "", page.title), el("p", "", page.summary), conversations(h, "web-recipient"), textButton("Share in conversation", () => webAction(h, "share", { id: page.id, conversationId: h.ui.drafts["web-recipient"] }), "na-button na-primary"));
+      body.append(el("h2", "", page.title), el("p", "", page.summary), conversations(h, "web-recipient"), textButton("대화에서 공유", () => webAction(h, "share", { id: page.id, conversationId: h.ui.drafts["web-recipient"] }), "na-button na-primary"));
     return;
   }
   if (panel === "quizzes") {
     body.classList.add("na-editor");
-    body.append(header("Quizzes", subBack(h, "browse")));
+    body.append(header("퀴즈", subBack(h, "browse")));
     const current = web.quizzes.find((q) => q.id === h.ui.selected.quiz);
     if (current) {
-      body.append(textButton("All quizzes", () => {
+      body.append(textButton("모든 퀴즈", () => {
         h.ui.selected.quiz = "";
         h.render();
       }, "na-text-button"));
@@ -31107,20 +31107,20 @@ function renderPocketBrowser(h, root, back) {
       return;
     }
     const picks = el("div", "br-quiz-catalog");
-    picks.append(textButton("The little getaway quiz", () => webAction(h, "quiz_starter"), "br-quiz-cover"));
+    picks.append(textButton("작은 여행 퀴즈", () => webAction(h, "quiz_starter"), "br-quiz-cover"));
     for (const q of web.quizzes)
       picks.append(textButton(q.title, () => {
         h.ui.selected.quiz = q.id;
         h.render();
       }, "br-quiz-cover"));
-    body.append(picks, form(h, "Make a quiz", [input2(h, "quiz-topic", "What should it be about?")], "Make a quiz", (d) => webAction(h, "quiz_create", { topic: d["quiz-topic"] })));
+    body.append(picks, form(h, "퀴즈 만들기", [input2(h, "quiz-topic", "무엇에 관한 걸로 할까요?")], "퀴즈 만들기", (d) => webAction(h, "quiz_create", { topic: d["quiz-topic"] })));
     return;
   }
   if (panel === "saved" || panel === "history") {
-    body.append(header(panel === "saved" ? "Bookmarks" : "History", subBack(h, "browse")));
+    body.append(header(panel === "saved" ? "북마크" : "기록", subBack(h, "browse")));
     const ids = panel === "saved" ? web.bookmarks : [...web.history].reverse();
     if (panel === "history")
-      body.append(textButton("Clear history", () => webAction(h, "history_clear"), "na-text-button"));
+      body.append(textButton("기록 지우기", () => webAction(h, "history_clear"), "na-text-button"));
     const list = el("div", "br-saved-sites");
     for (const id of ids) {
       const p = web.pages.find((p) => p.id === id);
@@ -31131,7 +31131,7 @@ function renderPocketBrowser(h, root, back) {
       list.append(link);
     }
     if (!ids.length)
-      list.append(empty2(panel === "saved" ? "Your favourite corners" : "No history yet", "Pages you keep will be right here."));
+      list.append(empty2(panel === "saved" ? "내 즐겨찾는 공간" : "아직 기록이 없어요", "보관한 페이지가 여기 있어요."));
     body.append(list);
     return;
   }
@@ -31146,9 +31146,9 @@ function renderPocketBrowser(h, root, back) {
   }
   if (!page) {
     const start = el("div", "br-start");
-    start.append(el("h1", "br-wordmark", "pocket"), el("span", "", h.ui.private ? "Private browsing" : "Find something worth getting lost in."));
+    start.append(el("h1", "br-wordmark", "pocket"), el("span", "", h.ui.private ? "프라이빗 브라우징" : "빠져들 만한 걸 찾아보세요."));
     const quick = el("div", "br-shortcuts");
-    for (const [title, name, run] of [["Bookmarks", "bookmark", () => go(h, "saved")], ["Quizzes", "edit", () => go(h, "quizzes")], ["Maps", "map", () => h.openApp?.("maps")], ["History", "refresh", () => go(h, "history")]]) {
+    for (const [title, name, run] of [["북마크", "bookmark", () => go(h, "saved")], ["퀴즈", "edit", () => go(h, "quizzes")], ["지도", "map", () => h.openApp?.("maps")], ["기록", "refresh", () => go(h, "history")]]) {
       const b = tool(title, name, run, "br-shortcut");
       b.append(el("span", "", title));
       quick.append(b);
@@ -31156,7 +31156,7 @@ function renderPocketBrowser(h, root, back) {
     start.append(quick);
     if (web.bookmarks.length) {
       const favourites = el("div", "br-favourites");
-      favourites.append(el("h2", "", "Favourites"));
+      favourites.append(el("h2", "", "즐겨찾기"));
       for (const id of web.bookmarks.slice(0, 6)) {
         const p = web.pages.find((p) => p.id === id);
         if (p)
@@ -31168,11 +31168,11 @@ function renderPocketBrowser(h, root, back) {
     return;
   }
   const article = el("article", "br-webpage"), site = el("header", "br-site-header");
-  site.append(el("strong", "", page.address.split(".")[0].replaceAll("-", " ")), el("span", "", page.kind === "forum" ? "Community" : "Journal"));
+  site.append(el("strong", "", page.address.split(".")[0].replaceAll("-", " ")), el("span", "", page.kind === "forum" ? "커뮤니티" : "저널"));
   article.append(site, el("span", "br-site-category", page.kind.toUpperCase()), el("h1", "", page.title), el("p", "br-deck", page.summary));
   for (const paragraph of page.paragraphs)
     article.append(el("p", "", paragraph));
-  const bookmark = tool(web.bookmarks.includes(page.id) ? "Remove bookmark" : "Save bookmark", "bookmark", () => webAction(h, "bookmark", { id: page.id }));
+  const bookmark = tool(web.bookmarks.includes(page.id) ? "북마크 제거" : "북마크 저장", "bookmark", () => webAction(h, "bookmark", { id: page.id }));
   bookmark.setAttribute("aria-pressed", String(web.bookmarks.includes(page.id)));
   article.append(bookmark);
   body.append(article);
@@ -31196,7 +31196,7 @@ function streetMap(city) {
   <g fill="#859174" font-family="system-ui" font-size="13" letter-spacing="2"><text x="280" y="625">GARDENS</text><text x="625" y="258">PARK</text></g>
   <g fill="#9a978e" font-family="system-ui" font-size="11"><text x="100" y="192">Lantern Lane</text><text x="295" y="373">Market Street</text><text x="90" y="650">Riverside Avenue</text><text x="290" y="918">Old Town Road</text><text x="380" y="56" transform="rotate(90 380 56)">Park Avenue</text></g>
   </svg>`;
-  const label = el("span", "mp-city-label", city || "Your neighbourhood");
+  const label = el("span", "mp-city-label", city || "내 동네");
   art.append(label);
   return art;
 }
@@ -31205,14 +31205,14 @@ function renderPocketMap(h, root, back) {
   const action = (kind, value = {}, done) => h.action("maps", kind, value, done);
   if (panel === "share" || panel === "plan") {
     root.classList.add("na-editor");
-    root.append(header(panel === "share" ? "Share place" : "Plan a visit", subBack(h, "explore")));
+    root.append(header(panel === "share" ? "장소 공유" : "방문 계획", subBack(h, "explore")));
     const body = scroll();
     if (active) {
       body.append(el("h2", "", active.name), el("p", "", active.address));
       if (panel === "share")
-        body.append(conversations(h, "web-recipient"), textButton("Share in conversation", () => action("share", { id: active.id, conversationId: h.ui.drafts["web-recipient"] }, () => go(h, "explore")), "na-button na-primary"));
+        body.append(conversations(h, "web-recipient"), textButton("대화에서 공유", () => action("share", { id: active.id, conversationId: h.ui.drafts["web-recipient"] }, () => go(h, "explore")), "na-button na-primary"));
       else
-        body.append(input2(h, "visit-when", "When would you like to go?"), textButton("Add a plan to Timeline", () => action("place_timeline", { id: active.id, when: h.ui.drafts["visit-when"] }, () => go(h, "explore")), "na-button na-primary"));
+        body.append(input2(h, "visit-when", "언제 가고 싶어요?"), textButton("타임라인에 계획 추가", () => action("place_timeline", { id: active.id, when: h.ui.drafts["visit-when"] }, () => go(h, "explore")), "na-button na-primary"));
     }
     root.append(body);
     return;
@@ -31220,7 +31220,7 @@ function renderPocketMap(h, root, back) {
   const canvas = el("div", "mp-canvas");
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "region");
-  canvas.setAttribute("aria-label", "Neighbourhood map. Drag to pan, use plus and minus to zoom, or arrow keys to move.");
+  canvas.setAttribute("aria-label", "동네 지도. 드래그로 이동, +/-로 확대, 화살표 키로 이동.");
   const world = el("div", "mp-world"), zoom = Math.max(0.8, Math.min(3, Number(h.ui.drafts["map-zoom"]) || 1));
   let x = Number(h.ui.drafts["map-x"]) || 0, y = Number(h.ui.drafts["map-y"]) || 0, z = zoom;
   const transform = () => {
@@ -31286,22 +31286,22 @@ function renderPocketMap(h, root, back) {
     }
   };
   const tools = el("div", "mp-map-tools");
-  tools.append(tool("Zoom in", "add", () => scale(0.25)), textButton("−", () => scale(-0.25), "na-icon-button"), tool("Centre map", "locate", () => {
+  tools.append(tool("확대", "add", () => scale(0.25)), textButton("−", () => scale(-0.25), "na-icon-button"), tool("지도 가운데로", "locate", () => {
     x = 0;
     y = 0;
     z = 1;
     transform();
   }));
-  tools.children[1].setAttribute("aria-label", "Zoom out");
+  tools.children[1].setAttribute("aria-label", "축소");
   const search = el("form", "mp-search"), query = el("input");
   query.type = "search";
-  query.placeholder = "Search places";
-  query.setAttribute("aria-label", "Place or neighbourhood");
+  query.placeholder = "장소 검색";
+  query.setAttribute("aria-label", "장소 또는 동네");
   query.value = h.ui.drafts["map-query"] || "";
   query.oninput = () => {
     h.ui.drafts["map-query"] = query.value;
   };
-  search.append(back, icon2("search"), query, tool("Explore places", "forward", () => {
+  search.append(back, icon2("search"), query, tool("장소 탐색", "forward", () => {
     if (query.value.trim())
       action("search", { query: query.value, category }, () => {
         delete h.ui.selected.place;
@@ -31314,7 +31314,7 @@ function renderPocketMap(h, root, back) {
     search.querySelector('[aria-label="Explore places"]').click();
   };
   const filters = el("div", "mp-filters");
-  for (const [value, label, name] of [["all", "Explore", "map"], ["cafe", "Coffee", "coffee"], ["park", "Parks", "leaf"], ["museum", "Art", "art"], ["music", "Music", "music"]]) {
+  for (const [value, label, name] of [["all", "탐색", "map"], ["cafe", "커피", "coffee"], ["park", "공원", "leaf"], ["museum", "예술", "art"], ["music", "음악", "music"]]) {
     const b = tool(label, name, () => {
       h.ui.drafts["map-category"] = value;
       delete h.ui.selected.place;
@@ -31324,26 +31324,26 @@ function renderPocketMap(h, root, back) {
     b.setAttribute("aria-pressed", String(category === value));
     filters.append(b);
   }
-  const saved = textButton(panel === "saved" ? "All places" : "Saved", () => {
+  const saved = textButton(panel === "saved" ? "모든 장소" : "저장됨", () => {
     h.ui.panels.maps = panel === "saved" ? "explore" : "saved";
     delete h.ui.selected.place;
     h.render();
   }, "mp-filter");
   saved.setAttribute("aria-pressed", String(panel === "saved"));
   filters.append(saved);
-  root.append(search, filters, canvas, tools, el("span", "mp-attribution", "Pocket · fictional places"));
+  root.append(search, filters, canvas, tools, el("span", "mp-attribution", "Pocket · 가상의 장소"));
   if (active) {
     const sheet = el("section", "mp-place-sheet"), head = el("div", "mp-place-title");
-    head.append(el("h2", "", active.name), tool("Close place details", "close", () => {
+    head.append(el("h2", "", active.name), tool("장소 상세 닫기", "close", () => {
       delete h.ui.selected.place;
       h.render();
     }));
     sheet.append(head, el("p", "mp-place-meta", [active.category, active.price, active.hours].filter(Boolean).join(" · ")), el("p", "mp-place-address", active.address), el("p", "mp-place-description", active.description));
     const actions = el("div", "mp-place-actions");
-    for (const [label, name, run] of [["Route", "locate", () => {
+    for (const [label, name, run] of [["경로", "locate", () => {
       h.ui.drafts["map-route"] = h.ui.drafts["map-route"] === "yes" ? "no" : "yes";
       h.render();
-    }], [active.saved ? "Saved" : "Save", "bookmark", () => action("place_save", { id: active.id })], ["Share", "share", () => go(h, "share")], ["Plan", "calendar", () => go(h, "plan")]]) {
+    }], [active.saved ? "저장됨" : "저장", "bookmark", () => action("place_save", { id: active.id })], ["공유", "share", () => go(h, "share")], ["계획", "calendar", () => go(h, "plan")]]) {
       const b = tool(label, name, run, "mp-place-action");
       b.append(el("span", "", label));
       if (name === "locate" || name === "bookmark")
@@ -31355,7 +31355,7 @@ function renderPocketMap(h, root, back) {
   } else {
     const shelf = el("div", "mp-place-shelf");
     if (!places.length)
-      shelf.append(el("div", "mp-empty-search", data.places.length ? "No places in this category." : "Search your scene for cafés, parks and little discoveries."));
+      shelf.append(el("div", "mp-empty-search", data.places.length ? "이 카테고리에 장소가 없어요." : "네 장면에서 카페·공원·소소한 발견을 찾아보세요."));
     for (const p of places) {
       const b = textButton("", () => {
         h.ui.selected.place = p.id;
@@ -31426,12 +31426,12 @@ function renderPocketTwitch(h, root, back) {
   };
   if (panel === "channel" || panel === "start") {
     root.classList.add("na-editor");
-    root.append(header(panel === "start" ? "Go live" : "Your channel", subBack(h, "browse")));
-    const preview = streamArt(h.ui.drafts["stream-category"] || "Just chatting", ""), body = scroll(preview);
+    root.append(header(panel === "start" ? "방송 시작" : "내 채널", subBack(h, "browse")));
+    const preview = streamArt(h.ui.drafts["stream-category"] || "그냥 수다", ""), body = scroll(preview);
     if (panel === "channel")
-      body.append(form(h, "Channel identity", [input2(h, "stream-nick", "Channel nickname", "text", data.twitchNick || h.state.pocketPersona.displayName)], "Save channel name", (d) => action("nick", { nick: d["stream-nick"] }, () => go(h, "browse"))));
+      body.append(form(h, "채널 정체성", [input2(h, "stream-nick", "채널 닉네임", "text", data.twitchNick || h.state.pocketPersona.displayName)], "채널 이름 저장", (d) => action("nick", { nick: d["stream-nick"] }, () => go(h, "browse"))));
     else
-      body.append(form(h, "Stream setup", [input2(h, "stream-title", "Stream title"), input2(h, "stream-category", "Category", "text", "Just chatting")], "Go live", (d) => action("start", { title: d["stream-title"], category: d["stream-category"] }, () => {
+      body.append(form(h, "스트림 설정", [input2(h, "stream-title", "스트림 제목"), input2(h, "stream-category", "카테고리", "text", "그냥 수다")], "방송 시작", (d) => action("start", { title: d["stream-title"], category: d["stream-category"] }, () => {
         delete h.ui.selected.stream;
         go(h, "live");
       })));
@@ -31440,18 +31440,18 @@ function renderPocketTwitch(h, root, back) {
   }
   if (selected && (panel === "donate" || panel === "frame")) {
     root.classList.add("na-editor");
-    root.append(header(panel === "donate" ? "Support the channel" : "Stream frame", subBack(h, "watch")));
+    root.append(header(panel === "donate" ? "채널 후원" : "스트림 프레임", subBack(h, "watch")));
     const body = scroll();
     if (panel === "donate") {
-      const amount = input2(h, "donation", "Donation amount", "number", "5"), chips = el("div", "tw-donation-presets");
+      const amount = input2(h, "donation", "후원 금액", "number", "5"), chips = el("div", "tw-donation-presets");
       for (const n of [5, 10, 25])
         chips.append(textButton(formatMoney(n, data.wallet.currency), () => {
           h.ui.drafts.donation = String(n);
           h.render();
         }));
-      body.append(avatar(selected.streamer), el("h2", "", selected.streamer), el("p", "", `Wallet balance · ${formatMoney(data.wallet.balance, data.wallet.currency)}`), chips, form(h, "Send a donation", [amount, input2(h, "donation-note", "Donation message")], "Send donation", (d) => action("donate", { id: selected.id, amount: d.donation, text: d["donation-note"] }, () => go(h, "watch"))));
+      body.append(avatar(selected.streamer), el("h2", "", selected.streamer), el("p", "", `Wallet balance · ${formatMoney(data.wallet.balance, data.wallet.currency)}`), chips, form(h, "후원 보내기", [amount, input2(h, "donation-note", "후원 메시지")], "후원 보내기", (d) => action("donate", { id: selected.id, amount: d.donation, text: d["donation-note"] }, () => go(h, "watch"))));
     } else
-      body.append(el("p", "", "Create an image for the current scene."), textButton("Generate a stream frame", () => action("frame", { id: selected.id }, () => go(h, "watch")), "na-button na-primary"));
+      body.append(el("p", "", "현재 장면 이미지 생성."), textButton("스트림 프레임 생성", () => action("frame", { id: selected.id }, () => go(h, "watch")), "na-button na-primary"));
     root.append(body);
     return;
   }
@@ -31465,9 +31465,9 @@ function renderPocketTwitch(h, root, back) {
       frame.append(image);
     }
     const overlays = el("div", "tw-player-top");
-    overlays.append(tool("Back to streams", "back", leave), el("span", "tw-live", selected.live ? "LIVE" : "REPLAY"), el("span", "tw-viewers", `${selected.viewers.toLocaleString()} viewers`));
+    overlays.append(tool("스트림으로", "back", leave), el("span", "tw-live", selected.live ? "LIVE" : "REPLAY"), el("span", "tw-viewers", `${selected.viewers.toLocaleString()} viewers`));
     frame.append(overlays);
-    const next = tool("See the next moment", "play", () => action("tick", { id: selected.id }), "tw-next-moment");
+    const next = tool("다음 순간 보기", "play", () => action("tick", { id: selected.id }), "tw-next-moment");
     next.disabled = !selected.live || h.busy;
     frame.append(next);
     root.append(frame);
@@ -31475,24 +31475,24 @@ function renderPocketTwitch(h, root, back) {
     copy.append(el("strong", "", selected.streamer), el("span", "", selected.title), el("small", "", selected.category));
     channel.append(avatar(selected.streamer), copy);
     if (selected.own)
-      channel.append(tool("End my stream", "close", () => action("end", { id: selected.id }, leave)));
+      channel.append(tool("내 스트림 종료", "close", () => action("end", { id: selected.id }, leave)));
     else {
-      const follow = textButton(selected.followed ? "Following" : "Follow", () => action("follow", { id: selected.id }), "tw-follow");
+      const follow = textButton(selected.followed ? "팔로잉" : "팔로우", () => action("follow", { id: selected.id }), "tw-follow");
       follow.setAttribute("aria-pressed", String(Boolean(selected.followed)));
       channel.append(follow);
     }
     root.append(channel);
     const about = el("details", "tw-about");
-    about.append(el("summary", "", "About this moment"), el("p", "", selected.scene), textButton("Generate a stream frame", () => action("frame", { id: selected.id }), "na-text-button"));
+    about.append(el("summary", "", "이 순간에 대해"), el("p", "", selected.scene), textButton("스트림 프레임 생성", () => action("frame", { id: selected.id }), "na-text-button"));
     const imageButton = about.querySelector("button");
     imageButton.disabled = !h.imageGeneration || h.busy;
     root.append(about);
     const chatTitle = el("div", "tw-chat-title");
-    chatTitle.append(el("strong", "", "Stream Chat"), icon2("user"));
+    chatTitle.append(el("strong", "", "스트림 채팅"), icon2("user"));
     root.append(chatTitle);
     const chat = el("div", "tw-live-chat");
     chat.setAttribute("role", "log");
-    chat.setAttribute("aria-label", "Stream chat");
+    chat.setAttribute("aria-label", "스트림 채팅");
     chat.setAttribute("aria-live", "off");
     for (const m of selected.chat) {
       const row = el("p"), name = el("strong", "", m.author);
@@ -31526,13 +31526,13 @@ function renderPocketTwitch(h, root, back) {
       root.append(announcement);
     }
     const composer = el("form", "tw-chat-composer"), text = el("input");
-    text.placeholder = selected.own ? "Say or do something on camera…" : "Send a message";
-    text.setAttribute("aria-label", selected.own ? "On-camera action or words" : "Chat message");
+    text.placeholder = selected.own ? "카메라 앞에서 말하거나 행동하세요…" : "메시지 보내기";
+    text.setAttribute("aria-label", selected.own ? "카메라 앞 행동이나 말" : "채팅 메시지");
     text.value = h.ui.drafts["stream-text"] || "";
     text.oninput = () => {
       h.ui.drafts["stream-text"] = text.value;
     };
-    const send = tool(selected.own ? "Continue my stream" : "Send chat message", "send", () => {
+    const send = tool(selected.own ? "내 스트림 계속" : "채팅 메시지 보내기", "send", () => {
       if (text.value.trim())
         action("tick", { id: selected.id, text: text.value }, () => {
           h.ui.drafts["stream-text"] = "";
@@ -31542,7 +31542,7 @@ function renderPocketTwitch(h, root, back) {
     send.disabled = h.busy || !selected.live;
     composer.append(text, send);
     if (!selected.own)
-      composer.append(tool("Send a donation", "gift", () => go(h, "donate")));
+      composer.append(tool("후원 보내기", "gift", () => go(h, "donate")));
     composer.onsubmit = (e) => {
       e.preventDefault();
       send.click();
@@ -31551,11 +31551,11 @@ function renderPocketTwitch(h, root, back) {
     return;
   }
   const top = el("header", "tw-header"), brand = el("strong", "tw-wordmark", "twitch");
-  top.append(back, brand, tool("Refresh live streams", "refresh", () => action("discover")), tool("Go live", "camera", () => go(h, "start")), tool("Your channel", "user", () => go(h, "channel")));
+  top.append(back, brand, tool("라이브 스트림 새로고침", "refresh", () => action("discover")), tool("방송 시작", "camera", () => go(h, "start")), tool("내 채널", "user", () => go(h, "channel")));
   root.append(top);
   const nav = el("nav", "tw-feed-nav");
-  nav.setAttribute("aria-label", "Twitch feeds");
-  for (const [id, label] of [["browse", "For You"], ["following", "Following"]]) {
+  nav.setAttribute("aria-label", "Twitch 피드");
+  for (const [id, label] of [["browse", "추천"], ["following", "팔로잉"]]) {
     const b = textButton(label, () => go(h, id));
     if (panel === id)
       b.setAttribute("aria-current", "page");
@@ -31563,7 +31563,7 @@ function renderPocketTwitch(h, root, back) {
   }
   root.append(nav);
   const body = scroll(), streams = data.streams.filter((s) => panel !== "following" || s.followed || s.own), title = el("div", "tw-feed-title");
-  title.append(el("h2", "", panel === "following" ? "Following" : "Live channels"), el("span", "", `${streams.filter((s) => s.live).length} live`));
+  title.append(el("h2", "", panel === "following" ? "팔로잉" : "라이브 채널"), el("span", "", `${streams.filter((s) => s.live).length} live`));
   body.append(title);
   const channels = el("div", "tw-feed-grid");
   for (const stream of streams) {
@@ -31588,7 +31588,7 @@ function renderPocketTwitch(h, root, back) {
   }
   if (!streams.length) {
     const welcome = el("section", "tw-first-visit");
-    welcome.append(streamArt("Just chatting", ""), el("h2", "", panel === "following" ? "Your people, all in one place" : "Find your next favourite channel"), el("p", "", panel === "following" ? "Follow a channel to keep it here." : "Discover streams from around your scene."), textButton("Discover live streams", () => action("discover"), "tw-follow"));
+    welcome.append(streamArt("그냥 수다", ""), el("h2", "", panel === "following" ? "내 사람들, 한곳에" : "다음 즐겨찾을 채널 찾기"), el("p", "", panel === "following" ? "채널을 팔로우하면 여기 남아요." : "네 장면 주변의 스트림을 둘러보세요."), textButton("라이브 스트림 둘러보기", () => action("discover"), "tw-follow"));
     channels.append(welcome);
   }
   body.append(channels);
@@ -38063,16 +38063,16 @@ function weatherGlyph(condition) {
 }
 function weatherOutlook(weather, now, offset = 0) {
   const panel = el("section", "lp-weather-week");
-  panel.setAttribute("aria-label", "Seven-day story forecast");
+  panel.setAttribute("aria-label", "7일 스토리 예보");
   const head = el("header", "lp-weather-week-head");
   const heading = el("div", "lp-weather-week-heading");
-  heading.append(el("span", "lp-eyebrow", "Story forecast"), el("h3", "lp-title", "The week ahead"));
+  heading.append(el("span", "lp-eyebrow", "스토리 예보"), el("h3", "lp-title", "다가올 한 주"));
   head.append(heading, el("span", "lp-weather-week-badge", `7 days · °${weather.unit}`));
   panel.append(head);
   const outlook = usableWeatherOutlook(weather, now, offset);
   if (!outlook) {
     const empty = el("div", "lp-weather-empty");
-    empty.append(weatherGlyph(weather.condition), el("span", "", weather.outlook ? "The story date, location or unit changed. Refresh the outlook for this scene." : "Build a seven-day outlook from this scene’s weather."));
+    empty.append(weatherGlyph(weather.condition), el("span", "", weather.outlook ? "스토리 날짜·위치·단위가 바뀌었어요. 이 장면의 전망을 새로고침하세요." : "이 장면의 날씨로 7일 전망을 만들어요."));
     panel.append(empty);
     return panel;
   }
@@ -38083,7 +38083,7 @@ function weatherOutlook(weather, now, offset = 0) {
     if (i === 0)
       row.dataset.today = "true";
     const date = new Date(day.date + "T12:00:00Z");
-    const dayName = el("strong", "lp-weather-day-name", i === 0 ? "Today" : date.toLocaleDateString(undefined, { weekday: "short", timeZone: "UTC" }));
+    const dayName = el("strong", "lp-weather-day-name", i === 0 ? "오늘" : date.toLocaleDateString(undefined, { weekday: "short", timeZone: "UTC" }));
     const body = el("div", "lp-weather-day-copy");
     body.append(el("strong", "lp-weather-day-condition", day.condition), el("small", "lp-copy", day.details));
     const range = el("div", "lp-weather-day-range"), rail = el("span", "lp-weather-range-rail"), fill = el("span");
@@ -42339,7 +42339,7 @@ function launcherWeatherWidget(weather, variant = "card") {
   const card = el("div", "lp-launcher-weather-card");
   card.dataset.variant = variant;
   card.dataset.condition = weatherConditionKind(weather.condition);
-  card.append(el("h3", "", "Weather"));
+  card.append(el("h3", "", "날씨"));
   if (weather.location)
     card.append(el("p", "lp-launcher-weather-location", weather.location));
   const reading = el("div", "lp-launcher-weather-reading");
@@ -43674,11 +43674,11 @@ function socialIcon(name) {
 // src/frontend/apps/tumblr.ts
 function tumblrHub(selected, body, change) {
   const hub = el("section", "lp-tumblr-hub"), tabs = el("div", "lp-tumblr-hub-tabs");
-  hub.setAttribute("aria-label", "Tumblr activity and messages");
+  hub.setAttribute("aria-label", "Tumblr 활동과 메시지");
   tabs.setAttribute("role", "tablist");
-  tabs.setAttribute("aria-label", "Tumblr inbox");
+  tabs.setAttribute("aria-label", "Tumblr 받은함");
   const controls = [];
-  for (const [value, label] of [["activity", "Activity"], ["messages", "Messages"]]) {
+  for (const [value, label] of [["activity", "활동"], ["messages", "메시지"]]) {
     const tab = button(label, "lp-tumblr-hub-pill"), panel = el("section", "lp-tumblr-hub-panel");
     tab.id = requestId("tumblr_tab");
     panel.id = requestId("tumblr_panel");
@@ -43713,8 +43713,8 @@ function tumblrHub(selected, body, change) {
 }
 function tumblrActivity(options) {
   const { posts, owner, followed } = options, list = el("section", "lp-tumblr-activity");
-  list.setAttribute("aria-label", "Tumblr activity");
-  list.append(el("h2", "", "All activity"));
+  list.setAttribute("aria-label", "Tumblr 활동");
+  list.append(el("h2", "", "모든 활동"));
   const byId = new Map(posts.map((post) => [post.id, post])), owned = (post) => Boolean(post && (post.authoredBy === owner || post.account.actorId === owner));
   const relatedToOwner = (post) => {
     let parent = byId.get(post.replyTo || post.reblogOf || "");
@@ -43745,34 +43745,34 @@ function tumblrActivity(options) {
   };
   for (const post of [...posts].reverse().slice(0, 200)) {
     if (!owned(post) && relatedToOwner(post))
-      add(post, post.account, post.reblogOf ? "Reblogged your post" : "Replied to your post", post.text || post.tags.map((tag) => "#" + tag).join(" "));
+      add(post, post.account, post.reblogOf ? "내 게시물을 리블로그함" : "내 게시물에 답함", post.text || post.tags.map((tag) => "#" + tag).join(" "));
     else if (!owned(post) && !post.replyTo && followed.includes(post.account.id))
-      add(post, post.account, "Made a new post", post.text || post.title || post.photo || "");
+      add(post, post.account, "새 게시물 작성", post.text || post.title || post.photo || "");
     if (owned(post))
       for (const actorId of post.likedBy.filter((id) => id !== owner).slice(-20)) {
         const actor = posts.find((item) => item.account.id === actorId || item.account.actorId === actorId)?.account || options.resolveAccount?.(actorId);
         if (actor)
-          add(post, actor, "Liked your post", post.text || post.title || post.photo || "");
+          add(post, actor, "내 게시물을 좋아함", post.text || post.title || post.photo || "");
       }
   }
   if (list.children.length === 1)
-    list.append(el("p", "lp-tumblr-view-empty", "Replies, reblogs, likes, and new posts from blogs you follow will appear here."));
+    list.append(el("p", "lp-tumblr-view-empty", "팔로우하는 블로그의 답글·리블로그·좋아요·새 게시물이 여기 표시돼요."));
   return list;
 }
 function tumblrSearch(options) {
   const { posts, ui } = options, screen = el("section", "lp-tumblr-explore"), hero = el("header", "lp-tumblr-explore-hero");
-  screen.setAttribute("aria-label", "Explore Tumblr");
-  hero.append(el("h2", "", "Explore"));
-  const form = el("form", "lp-tumblr-search-form"), label = el("label"), input = el("input"), submit = button("Search", "lp-tumblr-search-submit");
+  screen.setAttribute("aria-label", "Tumblr 탐색");
+  hero.append(el("h2", "", "탐색"));
+  const form = el("form", "lp-tumblr-search-form"), label = el("label"), input = el("input"), submit = button("검색", "lp-tumblr-search-submit");
   form.setAttribute("role", "search");
-  form.setAttribute("aria-label", "Search Tumblr posts");
+  form.setAttribute("aria-label", "Tumblr 게시물 검색");
   input.type = "search";
-  input.placeholder = "Search Tumblr";
+  input.placeholder = "Tumblr 검색";
   input.value = ui.tumblrSearch || "";
   input.maxLength = 180;
   input.autocomplete = "off";
-  input.dataset.socialFocus = "Tumblr search";
-  label.append(el("span", "lp-social-visually-hidden", "Search Tumblr posts"), socialIcon("search"), input);
+  input.dataset.socialFocus = "Tumblr 검색";
+  label.append(el("span", "lp-social-visually-hidden", "Tumblr 게시물 검색"), socialIcon("search"), input);
   submit.type = "submit";
   form.append(label, submit);
   hero.append(form);
@@ -43794,7 +43794,7 @@ function tumblrSearch(options) {
   const thumbnail = (post, context = "feed") => {
     const node = button("", "lp-tumblr-explore-tile");
     node.dataset.socialFocus = `Tumblr explore ${encodeURIComponent(context)} ${post.id}`;
-    node.setAttribute("aria-label", `Open post by ${post.account.handle}: ${(post.title || post.text || post.photo || "Photo post").slice(0, 70)}${context === "feed" ? "" : ` in #${context}`}`);
+    node.setAttribute("aria-label", `Open post by ${post.account.handle}: ${(post.title || post.text || post.photo || "사진 게시물").slice(0, 70)}${context === "feed" ? "" : ` in #${context}`}`);
     node.onclick = () => options.open(post, node.dataset.socialFocus);
     if (post.imageUrl) {
       const image = el("img");
@@ -43822,9 +43822,9 @@ function tumblrSearch(options) {
       for (const post of matching.values())
         results.append(options.renderPost(post));
       if (!matching.size)
-        results.append(el("p", "lp-tumblr-view-empty", "No posts match this search yet."));
+        results.append(el("p", "lp-tumblr-view-empty", "이 검색에 맞는 게시물이 아직 없어요."));
     } else {
-      results.append(el("h3", "lp-tumblr-search-heading", "Trending in your feed"));
+      results.append(el("h3", "lp-tumblr-search-heading", "피드에서 인기"));
       const tags = new Map;
       for (const post of [...posts].reverse())
         for (const tag of post.tags) {
@@ -43854,7 +43854,7 @@ function tumblrSearch(options) {
           rail.append(thumbnail(post));
         results.append(rail);
         if (!posts.length)
-          results.append(el("p", "lp-tumblr-view-empty", "Your generated posts and tags will show up here."));
+          results.append(el("p", "lp-tumblr-view-empty", "생성된 게시물과 태그가 여기 표시돼요."));
       }
     }
   };
@@ -43914,9 +43914,9 @@ function sheet(anchor, title, body) {
   return handle;
 }
 function emojiChoices(choose) {
-  const body = el("div"), label = el("label", "lp-discord-search-label", "Find an emoji"), search = el("input", "lp-input"), grid = el("div", "lp-discord-emoji-grid");
+  const body = el("div"), label = el("label", "lp-discord-search-label", "이모지 찾기"), search = el("input", "lp-input"), grid = el("div", "lp-discord-emoji-grid");
   search.type = "search";
-  search.placeholder = "Search emoji";
+  search.placeholder = "이모지 검색";
   label.append(search);
   body.append(label, grid);
   const draw = () => {
@@ -43938,7 +43938,7 @@ function emojiPicker(anchor, choose) {
     handle?.dismiss();
     choose(emoji);
   });
-  handle = sheet(anchor, "Add a reaction", choices.body);
+  handle = sheet(anchor, "반응 추가", choices.body);
   choices.focus();
 }
 function gifMedia(gif) {
@@ -43947,13 +43947,13 @@ function gifMedia(gif) {
   image.alt = gif.description || "Tenor GIF";
   image.loading = "lazy";
   image.onerror = () => {
-    image.replaceWith(el("p", "", "This GIF is unavailable."));
+    image.replaceWith(el("p", "", "이 GIF는 사용할 수 없어요."));
   };
   figure.append(image, el("figcaption", "", "GIF · Tenor"));
   return figure;
 }
 function gifSearchContent(searchGifs, choose) {
-  const body = el("div", "lp-gif-picker"), form = el("form"), label = el("label", "lp-discord-search-label", "Search Tenor GIFs"), input = el("input", "lp-input"), submit = button("Search", "lp-button"), status = el("p", "lp-copy"), grid = el("div", "lp-gif-results");
+  const body = el("div", "lp-gif-picker"), form = el("form"), label = el("label", "lp-discord-search-label", "Tenor GIF 검색"), input = el("input", "lp-input"), submit = button("검색", "lp-button"), status = el("p", "lp-copy"), grid = el("div", "lp-gif-results");
   input.type = "search";
   input.required = true;
   input.maxLength = 100;
@@ -43968,13 +43968,13 @@ function gifSearchContent(searchGifs, choose) {
     event.preventDefault();
     const current = ++revision;
     submit.disabled = true;
-    status.textContent = "Searching Tenor…";
+    status.textContent = "Tenor 검색 중…";
     grid.replaceChildren();
     try {
       const gifs = await searchGifs(input.value);
       if (!body.isConnected || current !== revision)
         return;
-      status.textContent = gifs.length ? "Choose a GIF to attach." : "No GIFs found. Try another search.";
+      status.textContent = gifs.length ? "첨부할 GIF를 고르세요." : "GIF를 찾지 못했어요. 다르게 검색해보세요.";
       for (const gif of gifs) {
         const pick = button("", "lp-gif-result");
         pick.setAttribute("aria-label", `Attach ${gif.description} GIF`);
@@ -44019,7 +44019,7 @@ function discordExpressionPicker(anchor, searchGifs, chooseEmoji, chooseGif, opt
   }
   const body = el("section", "lp-discord-expression-picker lp-discord-expression-tray"), head = el("header", "lp-discord-tray-heading"), tabs = el("div", "lp-discord-expression-tabs"), id = requestId("discord_expressions");
   body.id = id;
-  body.setAttribute("aria-label", "Message expressions");
+  body.setAttribute("aria-label", "메시지 표현");
   anchor.setAttribute("aria-expanded", "true");
   anchor.setAttribute("aria-controls", id);
   anchor.removeAttribute("aria-haspopup");
@@ -44031,9 +44031,9 @@ function discordExpressionPicker(anchor, searchGifs, chooseEmoji, chooseGif, opt
       anchor.focus({ preventScroll: true });
   };
   tabs.setAttribute("role", "tablist");
-  tabs.setAttribute("aria-label", "Message expressions");
+  tabs.setAttribute("aria-label", "메시지 표현");
   const dismiss = button("×", "lp-discord-tray-close");
-  dismiss.setAttribute("aria-label", "Close message expressions");
+  dismiss.setAttribute("aria-label", "메시지 표현 닫기");
   dismiss.onclick = () => close();
   head.append(tabs, dismiss);
   const emoji = emojiChoices((value) => {
@@ -44043,19 +44043,19 @@ function discordExpressionPicker(anchor, searchGifs, chooseEmoji, chooseGif, opt
     close(false);
     chooseGif(value);
   }) : undefined;
-  const emotes = options.library ? stickerCollection({ library: options.library, pack: options.pack, query: options.query, remember: options.remember, verb: "Insert", choose: (s) => {
+  const emotes = options.library ? stickerCollection({ library: options.library, pack: options.pack, query: options.query, remember: options.remember, verb: "삽입", choose: (s) => {
     close(false);
     options.chooseEmote?.(s);
   } }) : undefined;
   if (emotes && options.manage) {
-    const manage = button("Browse & manage packs", "lp-discord-manage-packs");
+    const manage = button("팩 둘러보기·관리", "lp-discord-manage-packs");
     manage.onclick = () => {
       close(false);
       options.manage?.();
     };
     emotes.root.append(manage);
   }
-  const choices = [{ name: "Emoji", content: emoji }, { name: "Emotes", content: emotes ? { body: emotes.root, focus: emotes.focus } : undefined }, { name: "GIFs", content: gifs }];
+  const choices = [{ name: "이모지", content: emoji }, { name: "이모트", content: emotes ? { body: emotes.root, focus: emotes.focus } : undefined }, { name: "GIFs", content: gifs }];
   let active = 0;
   const controls = choices.map((choice, index) => {
     const control = button(choice.name);
@@ -44113,7 +44113,7 @@ function discordExpressionPicker(anchor, searchGifs, chooseEmoji, chooseGif, opt
   compose.prepend(body);
   emoji.focus();
 }
-function discordGradientEditor(anchor, colors, save, title = "Profile gradient") {
+function discordGradientEditor(anchor, colors, save, title = "프로필 그라데이션") {
   const body = el("form", "lp-discord-gradient-editor"), preview = el("div", "lp-discord-gradient-preview"), values = [...colors];
   const update = () => {
     preview.style.background = `linear-gradient(135deg,${values[0]},${values[1]})`;
@@ -44121,7 +44121,7 @@ function discordGradientEditor(anchor, colors, save, title = "Profile gradient")
   update();
   body.append(preview);
   for (const index of [0, 1]) {
-    const label = el("label", "", index === 0 ? "First color" : "Second color"), input = el("input");
+    const label = el("label", "", index === 0 ? "첫 번째 색" : "두 번째 색"), input = el("input");
     input.type = "color";
     input.value = values[index];
     input.oninput = () => {
@@ -44131,7 +44131,7 @@ function discordGradientEditor(anchor, colors, save, title = "Profile gradient")
     label.append(input);
     body.append(label);
   }
-  const submit = button("Save gradient", "lp-button");
+  const submit = button("그라데이션 저장", "lp-button");
   submit.type = "submit";
   body.append(submit);
   const handle = sheet(anchor, title, body);
@@ -44149,7 +44149,7 @@ function discordOwnProfile(profile, state, owner, account, world, request) {
   profile.replaceChildren(banner, body);
   const count = body.querySelector(".lp-social-profile-count");
   if (count)
-    count.textContent = "Your Discord profile";
+    count.textContent = "내 Discord 프로필";
   const name = body.querySelector(".lp-social-profile-identity strong");
   if (name)
     name.style.color = discordNameColor(state, account);
@@ -44159,8 +44159,8 @@ function discordOwnProfile(profile, state, owner, account, world, request) {
     about.append(el("h3", "", "ABOUT ME"), bio);
     body.insertBefore(about, body.querySelector(".lp-social-edit-profile"));
   }
-  const gradient = button("Customize gradient", "lp-social-button lp-social-edit-profile");
-  gradient.dataset.socialFocus = "Discord profile gradient";
+  const gradient = button("그라데이션 커스텀", "lp-social-button lp-social-edit-profile");
+  gradient.dataset.socialFocus = "Discord 프로필 그라데이션";
   gradient.setAttribute("aria-haspopup", "dialog");
   gradient.onclick = () => discordGradientEditor(gradient, colors, (colors) => request({ action: "profile", app: "discord", gradient: colors }));
   body.append(gradient);
@@ -44212,7 +44212,7 @@ function discordMessage(host, post) {
       quick.append(pick);
     }
     const more = button("+", "lp-discord-emoji");
-    more.setAttribute("aria-label", "Choose another emoji");
+    more.setAttribute("aria-label", "다른 이모지 선택");
     more.disabled = Boolean(host.pending);
     more.onclick = () => {
       handle?.dismiss();
@@ -44225,14 +44225,14 @@ function discordMessage(host, post) {
       handle?.dismiss();
       host.reply(post);
     };
-    const pin = button(post.pinned ? "Unpin message" : "Pin message", "lp-discord-context-action");
+    const pin = button(post.pinned ? "메시지 고정 해제" : "메시지 고정", "lp-discord-context-action");
     pin.disabled = Boolean(host.pending);
     pin.onclick = () => {
       handle?.dismiss();
       host.request({ action: "pin", app: "discord", postId: post.id, channelId: post.channelId });
     };
     body.append(reply, pin);
-    handle = sheet(menu, "Message actions", body);
+    handle = sheet(menu, "메시지 동작", body);
   };
   if (post.replyTo) {
     const original = host.posts.find((other) => other.id === post.replyTo);
@@ -44259,7 +44259,7 @@ function discordMessage(host, post) {
     const choice = button(`${reaction.emoji} ${reaction.actorIds.length}`, "lp-discord-reaction");
     choice.setAttribute("aria-label", `${reaction.emoji} reaction, ${reaction.actorIds.length} people`);
     choice.setAttribute("aria-pressed", String(reaction.actorIds.includes(owner)));
-    choice.title = reaction.actorIds.map((id) => id === owner ? "You" : world.servers.flatMap((server) => server.participants || []).find((member) => member.id === id)?.name || host.posts.find((post) => post.account.id === id)?.account.name || "Member").join(", ");
+    choice.title = reaction.actorIds.map((id) => id === owner ? "나" : world.servers.flatMap((server) => server.participants || []).find((member) => member.id === id)?.name || host.posts.find((post) => post.account.id === id)?.account.name || "멤버").join(", ");
     choice.disabled = Boolean(host.pending);
     choice.onclick = () => react(reaction.emoji);
     reactions.append(choice);
@@ -44273,7 +44273,7 @@ function discordMessage(host, post) {
     main.append(reactions);
   }
   if (post.pinned)
-    main.append(el("span", "lp-discord-pinned-label", "Pinned"));
+    main.append(el("span", "lp-discord-pinned-label", "고정됨"));
   row.append(avatarButton, main);
   return row;
 }
@@ -44290,8 +44290,8 @@ function discordPins(anchor, posts, jump) {
     body.append(open);
   }
   if (!body.childElementCount)
-    body.append(el("p", "lp-copy", "Keep something worth coming back to. Pin a message from its ⋯ menu."));
-  handle = sheet(anchor, "Pinned messages", body);
+    body.append(el("p", "lp-copy", "다시 볼 만한 걸 남겨두세요. ⋯ 메뉴에서 메시지를 고정해요."));
+  handle = sheet(anchor, "고정된 메시지", body);
 }
 
 // src/frontend/apps/discord-people.ts
@@ -44304,17 +44304,17 @@ function discordServerPicture(options) {
     preview.append(image);
   } else
     preview.append(socialIcon("camera"));
-  const copy = el("div"), change = button(options.url ? "Change picture" : "Upload picture", "lp-discord-soft-button");
-  change.setAttribute("aria-label", "Upload server picture for " + options.name);
+  const copy = el("div"), change = button(options.url ? "사진 변경" : "사진 업로드", "lp-discord-soft-button");
+  change.setAttribute("aria-label", "서버 사진 업로드 대상: " + options.name);
   change.disabled = Boolean(options.ui.pending || options.ui.imageBusy);
   change.onclick = options.upload;
   copy.append(el("strong", "", options.name), change);
   if (options.ui.imageBusy) {
-    const progress = el("span", "lp-discord-picture-progress", options.ui.imageProgress || "Uploading picture…");
+    const progress = el("span", "lp-discord-picture-progress", options.ui.imageProgress || "사진 업로드 중…");
     progress.setAttribute("role", "status");
     copy.append(progress);
     if (options.cancel) {
-      const cancel = button("Cancel upload", "lp-discord-text-button");
+      const cancel = button("업로드 취소", "lp-discord-text-button");
       cancel.onclick = options.cancel;
       copy.append(cancel);
     }
@@ -44324,13 +44324,13 @@ function discordServerPicture(options) {
 }
 function discordPeople(options) {
   const { server, ui, contacts, bank, casts } = options, page = el("section", "lp-discord-people lp-discord-member-manager");
-  page.setAttribute("aria-label", "People in " + server.name);
+  page.setAttribute("aria-label", "소속 사람: " + server.name);
   page.append(discordServerPicture({ name: server.name, url: server.imageUrl, ui, upload: () => options.upload?.(), cancel: options.cancelUpload }));
   const tabs = el("div", "lp-discord-member-tabs");
   tabs.setAttribute("role", "group");
-  tabs.setAttribute("aria-label", "Server people views");
+  tabs.setAttribute("aria-label", "서버 사람 보기");
   const selected = ui.peopleViews?.[server.id] || "members";
-  for (const [view, label] of [["members", "Members"], ["add", "Add people"]]) {
+  for (const [view, label] of [["members", "멤버"], ["add", "사람 추가"]]) {
     const control = button(label + (view === "members" ? " · " + (server.participants?.length || 0) : ""), "lp-discord-member-tab");
     control.setAttribute("aria-label", label + " in " + server.name);
     control.setAttribute("aria-pressed", String(view === selected));
@@ -44371,8 +44371,8 @@ function discordPeople(options) {
   };
   if (selected === "members") {
     const heading = el("div", "lp-discord-members-heading");
-    heading.append(el("h2", "", "Server members"));
-    const generate = action("Generate people", "Generate people for " + server.name, () => options.generate?.());
+    heading.append(el("h2", "", "서버 멤버"));
+    const generate = action("사람 생성", "사람 생성 대상: " + server.name, () => options.generate?.());
     generate.disabled ||= !options.generate;
     heading.append(generate);
     body.append(heading);
@@ -44386,7 +44386,7 @@ function discordPeople(options) {
       const chevron = el("span", "lp-discord-member-chevron", "›");
       chevron.setAttribute("aria-hidden", "true");
       summary.replaceChildren(options.avatar(person.name, person.actorId, person.avatarUrl), copy, chevron);
-      member.inner.append(el("p", "", person.bio || "No bio yet."));
+      member.inner.append(el("p", "", person.bio || "아직 소개가 없어요."));
       item.append(member.group);
       list.append(item);
     }
@@ -44395,38 +44395,38 @@ function discordPeople(options) {
       body.append(el("p", "lp-discord-member-empty", "A quiet server, for now. Add a cast, invite someone, or generate a few new faces."));
     return page;
   }
-  body.append(el("h2", "", "Bring your people"), el("p", "lp-discord-picker-hint", "Add a whole cast in one click, or choose individual people."));
-  const castSection = disclosure("casts", "Portable casts", casts.length, true);
+  body.append(el("h2", "", "네 사람들을 데려오세요"), el("p", "lp-discord-picker-hint", "한 번에 캐스트 전체를 추가하거나, 개별 인물을 고르세요."));
+  const castSection = disclosure("casts", "포터블 캐스트", casts.length, true);
   for (const cast of casts) {
     const entries = bank.filter((entry) => cast.memberIds.includes(entry.id)), added = entries.filter((entry) => server.participants?.some((person) => person.bankId === entry.id)).length;
     const card = el("div", "lp-discord-cast-card"), preview = el("div", "lp-discord-cast-avatars"), copy = el("div", "lp-discord-cast-copy");
     for (const entry of entries.slice(0, 3))
       preview.append(options.avatar(entry.name, undefined, entry.avatarUrl));
     copy.append(el("strong", "", cast.name), el("small", "", entries.length + " people" + (added ? " · " + added + " already here" : "")));
-    const add = action(added === entries.length ? "Added" : "Add cast", "Add " + cast.name + " cast to " + server.name, () => options.request({ action: "participant", app: "discord", serverId: server.id, castId: cast.id }), !entries.length || added === entries.length);
+    const add = action(added === entries.length ? "추가됨" : "캐스트 추가", "추가 " + cast.name + " cast to " + server.name, () => options.request({ action: "participant", app: "discord", serverId: server.id, castId: cast.id }), !entries.length || added === entries.length);
     card.append(preview, copy, add);
     castSection.inner.append(card);
   }
   if (!casts.length)
-    castSection.inner.append(el("p", "lp-discord-picker-hint", "Your saved portable casts will appear here."));
+    castSection.inner.append(el("p", "lp-discord-picker-hint", "저장한 포터블 캐스트가 여기 표시돼요."));
   body.append(castSection.group);
   const picker = (label, key, entries, bankSource) => {
     const section = disclosure(key, label, entries.length);
     for (const entry of entries) {
       const added = Boolean(server.participants?.some((person) => bankSource ? person.bankId === entry.id : person.actorId === entry.id)), row = el("div", "lp-discord-picker-row"), copy = el("span", "lp-discord-member-copy");
-      copy.append(el("strong", "", entry.name), el("small", "", entry.role || "Pocket contact"));
+      copy.append(el("strong", "", entry.name), el("small", "", entry.role || "Pocket 연락처"));
       const name = bankSource ? `Add ${entry.name} to ${server.name}` : `Add ${entry.name} from Characters to ${server.name}`;
-      row.append(options.avatar(entry.name, entry.actorId, entry.avatarUrl), copy, action(added ? "Added" : "Add", name, () => options.request({ action: "participant", app: "discord", serverId: server.id, ...bankSource ? { bankEntryId: entry.id } : { accountId: entry.id } }), added));
+      row.append(options.avatar(entry.name, entry.actorId, entry.avatarUrl), copy, action(added ? "추가됨" : "추가", name, () => options.request({ action: "participant", app: "discord", serverId: server.id, ...bankSource ? { bankEntryId: entry.id } : { accountId: entry.id } }), added));
       section.inner.append(row);
     }
     return section.group;
   };
-  body.append(picker("Characters", "characters", contacts.map((contact) => ({ ...contact, actorId: contact.id })), false), picker("NPC Bank", "bank", bank, true));
-  const manual = disclosure("manual", "Create a person", 0), form = el("form", "lp-discord-person-form");
-  form.setAttribute("aria-label", "Add person to " + server.name);
+  body.append(picker("캐릭터", "characters", contacts.map((contact) => ({ ...contact, actorId: contact.id })), false), picker("NPC Bank", "bank", bank, true));
+  const manual = disclosure("manual", "사람 만들기", 0), form = el("form", "lp-discord-person-form");
+  form.setAttribute("aria-label", "사람 추가 대상: " + server.name);
   ui.personDrafts ||= {};
   const draft = ui.personDrafts[server.id] ||= { name: "", bio: "" };
-  for (const [key, label] of [["name", "Person name"], ["bio", "Person bio"]]) {
+  for (const [key, label] of [["name", "사람 이름"], ["bio", "사람 소개"]]) {
     const field = el("label", "lp-social-field"), input = key === "name" ? el("input", "lp-input") : el("textarea", "lp-input");
     input.value = draft[key];
     input.maxLength = key === "name" ? 100 : 280;
@@ -44439,7 +44439,7 @@ function discordPeople(options) {
     field.append(el("span", "", label), input);
     form.append(field);
   }
-  const add = action("Add person", "Add person", () => {});
+  const add = action("사람 추가", "사람 추가", () => {});
   add.type = "submit";
   form.append(add);
   form.onsubmit = (event) => {
@@ -44464,17 +44464,17 @@ function socialPreviewImage(kind) {
 }
 var SOCIAL_PREVIEW_STORIES = [
   { name: "Fern", handle: "fern.frames", caption: "A quiet corner, before the day gets loud.", image: socialPreviewImage("window") },
-  { name: "Mika", handle: "mika.mornings", caption: "One small ritual. Very good coffee.", image: socialPreviewImage("coffee") },
-  { name: "June", handle: "junebug", caption: "Taking the long way home.", image: socialPreviewImage("garden") }
+  { name: "Mika", handle: "mika.mornings", caption: "작은 의식 하나. 아주 좋은 커피.", image: socialPreviewImage("coffee") },
+  { name: "June", handle: "junebug", caption: "집까지 먼 길로 돌아가는 중.", image: socialPreviewImage("garden") }
 ];
 function socialPreviewPosts(app) {
   if (app === "discord")
     return [];
-  const rows = app === "twitter" ? [{ name: "Mika", handle: "mika_mornings", text: "opening a window counts as going outside. i have decided.", tags: [] }, { name: "The little bookshop", handle: "littlebookshop", text: "A small reminder: you are allowed to buy a book just because the cover makes you happy.", tags: [] }, { name: "Fern", handle: "fernframes", text: "Today’s weather report: excellent light, questionable plans.", imageUrl: socialPreviewImage("window"), photo: "An illustrated arched window, sunlit hills and a small plant.", tags: [] }] : app === "instagram" ? [{ name: "Fern", handle: "fern.frames", text: "soft light, slow morning. a little space to breathe.", imageUrl: socialPreviewImage("window"), photo: "An illustrated sunlit window looking over hills.", tags: ["quietcorners", "morninglight"] }, { name: "Mika", handle: "mika.mornings", text: "the first sip is a personality trait", imageUrl: socialPreviewImage("coffee"), photo: "An illustrated latte on a warm café table.", tags: ["coffeeandcompany"] }, { name: "June", handle: "junebug", text: "somewhere along the long way home \uD83C\uDF3F", imageUrl: socialPreviewImage("garden"), photo: "An illustrated garden path winding through flowers.", tags: ["littlewalks"] }] : [{ name: "June", handle: "junebug", title: "A small collection of good things", text: `windows left open
+  const rows = app === "twitter" ? [{ name: "Mika", handle: "mika_mornings", text: "opening a window counts as going outside. i have decided.", tags: [] }, { name: "작은 책방", handle: "littlebookshop", text: "A small reminder: you are allowed to buy a book just because the cover makes you happy.", tags: [] }, { name: "Fern", handle: "fernframes", text: "오늘의 날씨: 훌륭한 빛, 의심스러운 계획.", imageUrl: socialPreviewImage("window"), photo: "아치형 창문, 햇살 비친 언덕과 작은 화분 일러스트.", tags: [] }] : app === "instagram" ? [{ name: "Fern", handle: "fern.frames", text: "soft light, slow morning. a little space to breathe.", imageUrl: socialPreviewImage("window"), photo: "언덕이 보이는 햇살 창문 일러스트.", tags: ["quietcorners", "morninglight"] }, { name: "Mika", handle: "mika.mornings", text: "the first sip is a personality trait", imageUrl: socialPreviewImage("coffee"), photo: "따뜻한 카페 테이블 위 라떼 일러스트.", tags: ["coffeeandcompany"] }, { name: "June", handle: "junebug", text: "somewhere along the long way home \uD83C\uDF3F", imageUrl: socialPreviewImage("garden"), photo: "꽃 사이로 구불구불한 정원길 일러스트.", tags: ["littlewalks"] }] : [{ name: "June", handle: "junebug", title: "A small collection of good things", text: `windows left open
 books with notes in the margins
 someone remembering how you take your tea
 
-that’s it. that’s the post.`, tags: ["little things", "a very small list"] }, { name: "Mika", handle: "moonlit-mika", text: "we should bring back taking a notebook everywhere and writing down one incredibly dramatic sentence at a time", tags: ["writer problems", "actually i never stopped"] }, { name: "Fern", handle: "fern-and-fiction", text: "a window seat is a state of mind", imageUrl: socialPreviewImage("window"), photo: "An illustrated window seat in warm afternoon light.", tags: ["soft places", "art"] }];
+that’s it. that’s the post.`, tags: ["little things", "a very small list"] }, { name: "Mika", handle: "moonlit-mika", text: "we should bring back taking a notebook everywhere and writing down one incredibly dramatic sentence at a time", tags: ["writer problems", "actually i never stopped"] }, { name: "Fern", handle: "fern-and-fiction", text: "a window seat is a state of mind", imageUrl: socialPreviewImage("window"), photo: "따뜻한 오후 빛의 창가 자리 일러스트.", tags: ["soft places", "art"] }];
   return rows.map((row, index) => ({ ...row, id: `preview:${app}:${index}`, app, account: { id: `preview:${row.handle}`, name: row.name, handle: row.handle }, text: row.text, createdAt: "", likedBy: [] }));
 }
 
@@ -44561,7 +44561,7 @@ function filterSocialMentions(candidates, query, limit = 8) {
 // src/frontend/apps/social.ts
 function renderSocial(host) {
   const { state, app, ui, owner } = host, world = normalizeSocialState(state.social), account = socialOwner(state, owner, app);
-  const { page, content } = host.page(SOCIAL_NAMES[app], app === "discord" ? "Your little communities" : `@${account.handle}`);
+  const { page, content } = host.page(SOCIAL_NAMES[app], app === "discord" ? "내 작은 커뮤니티" : `@${account.handle}`);
   page.classList.add("lp-social-page", `lp-social-page-${app}`);
   page.dataset.socialPlatform = app;
   content.classList.add("lp-social", `lp-social-${app}`);
@@ -44598,13 +44598,13 @@ function renderSocial(host) {
   const postTimestamp = (post) => {
     const clock = activityClock({ presentation: { storyAt: post.createdAt, storyTimezoneOffsetMinutes: state.roleplayTimezoneOffsetMinutes } });
     if (app === "discord")
-      return clock.time || "Story time";
+      return clock.time || "스토리 시간";
     const elapsed = Date.parse(state.roleplayNow) - Date.parse(post.createdAt);
     if ((state.roleplayClockSource === "manual" || state.roleplayClockPrecision === "exact") && Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 86400000) {
       const minutes = Math.floor(elapsed / 60000);
       return minutes < 1 ? "now" : minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h`;
     }
-    return clock.date.split(", ").at(-1) || "Story time";
+    return clock.date.split(", ").at(-1) || "스토리 시간";
   };
   const actionButton = (text, name, fn, className = "lp-social-button") => {
     const node = button(text, className);
@@ -44714,7 +44714,7 @@ function renderSocial(host) {
     return true;
   };
   const internalView = Boolean(ui.settingsOpen || ui.profileEdit || ui.usernameEdit || ui.dmOpen || ui.serverOpen || ui.peopleOpen || ui.channelsOpen || ui.threadId || ui.replyTo || ui.reblogOf || ui.composing || ui.ownOnly || ui.tumblrView);
-  const backName = ui.friendsScreen ? `Back to ${SOCIAL_NAMES[app]} settings` : ui.settingsOpen ? `Close ${SOCIAL_NAMES[app]} settings` : ui.usernameEdit ? `Back to ${SOCIAL_NAMES[app]} profile` : ui.threadId && ui.tumblrView ? `Back to Tumblr ${ui.tumblrView === "search" ? "search" : "activity"}` : ui.dmOpen ? ui.dmAccountId || ui.dmThreadId ? `Back to ${SOCIAL_NAMES[app]} ${app === "tumblr" ? "messages" : "inbox"}` : `Back to ${SOCIAL_NAMES[app]} feed` : app === "discord" ? "Back to Discord channels" : `Back to ${SOCIAL_NAMES[app]} feed`;
+  const backName = ui.friendsScreen ? `Back to ${SOCIAL_NAMES[app]} settings` : ui.settingsOpen ? `Close ${SOCIAL_NAMES[app]} settings` : ui.usernameEdit ? `Back to ${SOCIAL_NAMES[app]} profile` : ui.threadId && ui.tumblrView ? `Back to Tumblr ${ui.tumblrView === "search" ? "search" : "activity"}` : ui.dmOpen ? ui.dmAccountId || ui.dmThreadId ? `Back to ${SOCIAL_NAMES[app]} ${app === "tumblr" ? "messages" : "inbox"}` : `Back to ${SOCIAL_NAMES[app]} feed` : app === "discord" ? "Discord 채널로" : `Back to ${SOCIAL_NAMES[app]} feed`;
   page.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && navigateBack()) {
       event.preventDefault();
@@ -44726,7 +44726,7 @@ function renderSocial(host) {
     identity.append(socialIcon("bird"));
     identity.setAttribute("aria-label", "Twitter");
   }
-  const refresh = actionButton("Refresh feed now", `Refresh ${SOCIAL_NAMES[app]}`, () => {
+  const refresh = actionButton("지금 피드 새로고침", `Refresh ${SOCIAL_NAMES[app]}`, () => {
     ui.settingsOpen = false;
     host.request({ action: "refresh", app, channelId: ui.channelId });
   }, "lp-social-button lp-social-settings-refresh");
@@ -44742,11 +44742,11 @@ function renderSocial(host) {
   gear.setAttribute("aria-expanded", String(Boolean(ui.settingsOpen)));
   gear.setAttribute("aria-controls", settings.id);
   const quickRefresh = iconAction("refresh", `Refresh ${SOCIAL_NAMES[app]}`, () => host.request({ action: "refresh", app, channelId: ui.channelId }), "lp-social-quick-refresh");
-  quickRefresh.title = "Refresh feed";
+  quickRefresh.title = "피드 새로고침";
   quickRefresh.hidden = Boolean(ui.dmOpen || ui.serverOpen || ui.peopleOpen || ui.settingsOpen);
-  refresh.setAttribute("aria-label", "Refresh feed now");
-  refresh.dataset.socialFocus = "Refresh feed now";
-  const inbox = app === "instagram" ? iconAction("reply", "Instagram messages", () => {
+  refresh.setAttribute("aria-label", "지금 피드 새로고침");
+  refresh.dataset.socialFocus = "지금 피드 새로고침";
+  const inbox = app === "instagram" ? iconAction("reply", "Instagram 메시지", () => {
     saveDmDraft();
     ui.dmOpen = true;
     ui.settingsOpen = false;
@@ -44775,9 +44775,9 @@ function renderSocial(host) {
         oldBack.replaceWith(back);
       }
       back.disabled = false;
-      back.setAttribute("aria-label", internalView ? backName : "Return to Pocket home");
-      back.title = internalView ? backName : "Pocket home";
-      back.dataset.socialFocus = "App navigation";
+      back.setAttribute("aria-label", internalView ? backName : "Pocket 홈으로");
+      back.title = internalView ? backName : "Pocket 홈";
+      back.dataset.socialFocus = "앱 내비게이션";
       back.replaceChildren(socialIcon(internalView ? "back" : "home"));
       back.classList.add("lp-social-back");
     }
@@ -44797,10 +44797,10 @@ function renderSocial(host) {
     toolbar.append(actions);
     content.append(toolbar);
   }
-  const operation = el("div", "lp-social-operation"), status = el("p", "lp-social-status", ui.status || (ui.refreshing ? "Finding new posts in your world…" : ""));
+  const operation = el("div", "lp-social-operation"), status = el("p", "lp-social-status", ui.status || (ui.refreshing ? "네 세계의 새 게시물을 찾는 중…" : ""));
   status.setAttribute("role", "status");
   operation.hidden = (app === "instagram" || app === "tumblr") && Boolean(ui.dmOpen && !ui.settingsOpen && !ui.refreshing) || app === "tumblr" && Boolean(ui.tumblrView || ui.ownOnly) && !ui.refreshing;
-  const stop = button("Stop", "lp-social-button lp-social-stop");
+  const stop = button("중지", "lp-social-button lp-social-stop");
   stop.setAttribute("aria-label", `Stop refreshing ${SOCIAL_NAMES[app]}`);
   stop.onclick = host.cancel;
   stop.hidden = !ui.refreshing;
@@ -44811,45 +44811,45 @@ function renderSocial(host) {
     error.setAttribute("role", "alert");
     content.append(error);
   }
-  settings.append(el("h2", "", `${SOCIAL_NAMES[app]} settings`), refresh, el("p", "lp-copy", "Choose when your feed updates. Each app keeps its own schedule."));
+  settings.append(el("h2", "", `${SOCIAL_NAMES[app]} settings`), refresh, el("p", "lp-copy", "피드 갱신 시점을 고르세요. 앱마다 자체 일정을 유지해요."));
   const savedSettings = socialAppSettings(world, owner, app);
-  const scheduleSection = sectionBlock("Feed updates", "Choose when new posts arrive.");
-  const generationSection = sectionBlock("Generation", "Photos and guest authors");
-  const peopleSection = sectionBlock(app === "discord" ? "Server participants" : "People", app === "discord" ? "Each server keeps its own participant bank." : "Friends, characters, and portable casts");
+  const scheduleSection = sectionBlock("피드 갱신", "새 게시물이 언제 올지 고르세요.");
+  const generationSection = sectionBlock("생성", "사진과 게스트 작성자");
+  const peopleSection = sectionBlock(app === "discord" ? "서버 참가자" : "사람", app === "discord" ? "서버마다 자체 참가자 뱅크를 유지해요." : "친구·캐릭터·포터블 캐스트");
   settings.append(scheduleSection.section, generationSection.section, peopleSection.section);
   const modeField = el("label", "lp-field lp-social-field lp-social-setting-field"), mode = el("select", "lp-select");
-  modeField.append(el("span", "", "Feed refresh"), mode);
-  for (const [value, label] of [["manual", "Manual"], ["turn", "After each turn"], ["timer", "Automatic"]]) {
+  modeField.append(el("span", "", "피드 새로고침"), mode);
+  for (const [value, label] of [["manual", "수동"], ["turn", "매 턴 후"], ["timer", "자동"]]) {
     const option = el("option", "", label);
     option.value = value;
     option.selected = savedSettings.refreshMode === value;
     mode.append(option);
   }
   mode.disabled = Boolean(ui.pending);
-  mode.dataset.socialFocus = "Feed refresh";
+  mode.dataset.socialFocus = "피드 새로고침";
   mode.onchange = () => {
-    ui.settingsFocus = "Feed refresh";
+    ui.settingsFocus = "피드 새로고침";
     host.request({ action: "settings", app, refreshMode: mode.value });
   };
   scheduleSection.body.append(modeField);
   if (savedSettings.refreshMode === "timer") {
     const intervalField = el("label", "lp-field lp-social-field lp-social-setting-field"), interval = el("input", "lp-input");
-    intervalField.append(el("span", "", "Refresh interval (minutes)"), interval);
+    intervalField.append(el("span", "", "새로고침 간격 (분)"), interval);
     interval.type = "number";
     interval.min = "1";
     interval.max = "120";
     interval.step = "1";
     interval.value = String(savedSettings.refreshIntervalMinutes);
     interval.disabled = Boolean(ui.pending);
-    interval.dataset.socialFocus = "Refresh interval (minutes)";
+    interval.dataset.socialFocus = "새로고침 간격 (분)";
     interval.onchange = () => {
       const value = Math.min(120, Math.max(1, Math.round(Number(interval.value) || 5)));
-      ui.settingsFocus = "Refresh interval (minutes)";
+      ui.settingsFocus = "새로고침 간격 (분)";
       host.request({ action: "settings", app, refreshIntervalMinutes: value });
     };
     scheduleSection.body.append(intervalField);
   }
-  for (const [key, label] of [["generateImages", "Generate feed photos"], ["randomCards", "Allow installed character cards to post"]]) {
+  for (const [key, label] of [["generateImages", "피드 사진 생성"], ["randomCards", "설치된 캐릭터 카드의 게시 허용"]]) {
     if (app === "discord" && key === "randomCards")
       continue;
     const field = el("label", "lp-card lp-control-row lp-social-settings-toggle"), input = el("input");
@@ -44865,8 +44865,8 @@ function renderSocial(host) {
     generationSection.body.append(field);
   }
   if (app === "discord") {
-    const appearance = sectionBlock("Appearance", "Choose a home for your conversations."), label = el("label", "lp-field"), select = el("select", "lp-select");
-    label.append(el("span", "", "Discord theme"), select);
+    const appearance = sectionBlock("모양", "대화를 둘 곳을 고르세요."), label = el("label", "lp-field"), select = el("select", "lp-select");
+    label.append(el("span", "", "Discord 테마"), select);
     for (const [value, title] of [["gray", "Discord gray"], ["amoled", "AMOLED"], ["gradient", "Custom gradient"]]) {
       const option = el("option", "", title);
       option.value = value;
@@ -44874,17 +44874,17 @@ function renderSocial(host) {
       select.append(option);
     }
     select.disabled = Boolean(ui.pending);
-    select.dataset.socialFocus = "Discord theme";
+    select.dataset.socialFocus = "Discord 테마";
     select.onchange = () => {
-      ui.settingsFocus = "Discord theme";
+      ui.settingsFocus = "Discord 테마";
       host.request({ action: "preferences", app, discordTheme: select.value });
     };
     appearance.body.append(label);
     if (world.preferences?.[owner]?.discordTheme === "gradient") {
-      const customize = actionButton("Edit theme gradient", "Edit Discord theme gradient", () => discordGradientEditor(customize, world.preferences?.[owner]?.discordGradient || ["#302659", "#171d37"], (colors) => {
-        ui.settingsFocus = "Edit Discord theme gradient";
+      const customize = actionButton("테마 그라데이션 편집", "Discord 테마 그라데이션 편집", () => discordGradientEditor(customize, world.preferences?.[owner]?.discordGradient || ["#302659", "#171d37"], (colors) => {
+        ui.settingsFocus = "Discord 테마 그라데이션 편집";
         host.request({ action: "preferences", app, discordTheme: "gradient", gradient: colors });
-      }, "Discord theme gradient"));
+      }, "Discord 테마 그라데이션"));
       appearance.body.append(customize);
     }
     settings.insertBefore(appearance.section, scheduleSection.section);
@@ -44904,13 +44904,13 @@ function renderSocial(host) {
     return body;
   };
   if (host.bankGroups?.length) {
-    const casts = friendGroup("casts", "Portable casts", host.bankGroups.length);
+    const casts = friendGroup("casts", "포터블 캐스트", host.bankGroups.length);
     for (const cast of host.bankGroups)
       casts.append(actionButton(`Add ${cast.name} · ${cast.memberIds.length} people`, `Add portable cast ${cast.name}`, () => host.request({ action: "settings", app, friendEntryIds: [...new Set([...savedSettings.friendEntryIds, ...cast.memberIds])].slice(0, 24) }), "lp-social-cast-choice"));
   }
   const contacts = state.contacts.filter((contact) => contact.id !== owner);
   if (contacts.length) {
-    const characters = friendGroup("characters", "Characters", contacts.length);
+    const characters = friendGroup("characters", "캐릭터", contacts.length);
     for (const contact of contacts) {
       const id = `actor:${contact.id}`, field = el("label", "lp-social-friend-row"), input = el("input");
       input.type = "checkbox";
@@ -44928,7 +44928,7 @@ function renderSocial(host) {
   }
   const bank = friendGroup("bank", "NPC Bank", host.npcBank?.length || 0, (host.npcBank?.length || 0) <= 6);
   if (!host.npcBank?.length)
-    bank.append(el("p", "lp-copy", "Save people in NPC Bank to invite them into this app."));
+    bank.append(el("p", "lp-copy", "이 앱에 초대하려면 NPC Bank에 사람을 저장하세요."));
   for (const entry of host.npcBank || []) {
     const field = el("label", "lp-social-friend-row"), input = el("input");
     input.type = "checkbox";
@@ -44963,9 +44963,9 @@ function renderSocial(host) {
         host.render();
       }, "lp-button lp-button-quiet"));
     if (!world.servers.some((server) => server.memberActorIds.includes(owner)))
-      peopleSection.body.append(el("p", "lp-copy", "Create a server to choose its participants."));
+      peopleSection.body.append(el("p", "lp-copy", "참가자를 고르려면 서버를 만드세요."));
   } else {
-    const peopleButton = actionButton("Friends & casts", "Choose friends and portable casts", () => {
+    const peopleButton = actionButton("친구 & 캐스트", "친구와 포터블 캐스트 선택", () => {
       ui.friendsScreen = true;
       ui.scrollTop = 0;
       host.render();
@@ -44979,10 +44979,10 @@ function renderSocial(host) {
     ui.serverId = server?.id;
     const panel = el("section", "lp-discord-channel-panel");
     panel.id = requestId("social_channels");
-    panel.setAttribute("aria-label", "Server channels");
+    panel.setAttribute("aria-label", "서버 채널");
     discordPanel = panel;
     const rail = el("nav", "lp-discord-server-rail");
-    rail.setAttribute("aria-label", "Discord servers");
+    rail.setAttribute("aria-label", "Discord 서버");
     discordRail = rail;
     for (const item of servers) {
       const control = actionButton(item.name.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase(), `Open server ${item.name}`, () => {
@@ -45007,7 +45007,7 @@ function renderSocial(host) {
       }
       rail.append(control);
     }
-    rail.append(iconAction("plus", "Create a Discord server", () => {
+    rail.append(iconAction("plus", "Discord 서버 만들기", () => {
       ui.ownOnly = false;
       ui.usernameEdit = false;
       ui.profileEdit = false;
@@ -45017,7 +45017,7 @@ function renderSocial(host) {
       ui.focusServerCreate = true;
       host.render();
     }, "lp-discord-server lp-discord-add-server"));
-    const profileButton = actionButton("", "Discord profile", () => {
+    const profileButton = actionButton("", "Discord 프로필", () => {
       resetNavigation();
       ui.ownOnly = true;
       ui.serverOpen = false;
@@ -45027,7 +45027,7 @@ function renderSocial(host) {
       host.render();
     }, "lp-discord-server lp-discord-profile-launch");
     profileButton.append(accountAvatar(account.name, account.actorId));
-    profileButton.title = "Your Discord profile";
+    profileButton.title = "내 Discord 프로필";
     profileButton.setAttribute("aria-pressed", String(Boolean(ui.ownOnly)));
     rail.append(profileButton);
     const selected = server?.channels.find((channel) => channel.id === ui.channelId) || server?.channels[0];
@@ -45042,19 +45042,19 @@ function renderSocial(host) {
       host.render();
       mount?.querySelector('[data-social-focus="Channels"]')?.focus({ preventScroll: true });
     };
-    channelsToggle = iconAction(ui.peopleOpen ? "back" : "channels", ui.peopleOpen ? "Back to server channels" : ui.channelsOpen ? "Hide channels" : "Show channels", () => {
+    channelsToggle = iconAction(ui.peopleOpen ? "back" : "channels", ui.peopleOpen ? "서버 채널로" : ui.channelsOpen ? "채널 숨기기" : "채널 보기", () => {
       ui.channelsOpen = !ui.channelsOpen;
       ui.peopleOpen = false;
       ui.serverOpen = false;
       renderChannelNavigation();
     });
     channelsToggle.disabled = false;
-    channelsToggle.dataset.socialFocus = "Channels";
+    channelsToggle.dataset.socialFocus = "채널";
     channelsToggle.setAttribute("aria-expanded", String(Boolean(ui.channelsOpen)));
     channelsToggle.setAttribute("aria-controls", panel.id);
     const pins = button("", "lp-social-button lp-social-icon-button lp-discord-pins-open");
     pins.append(socialIcon("pin"));
-    pins.setAttribute("aria-label", "Pinned messages");
+    pins.setAttribute("aria-label", "고정된 메시지");
     pins.setAttribute("aria-haspopup", "dialog");
     pins.onclick = () => discordPins(pins, world.posts.filter((post) => post.app === "discord" && post.channelId === ui.channelId), (id) => {
       const target = [...page.querySelectorAll("[data-social-post]")].find((node) => node.dataset.socialPost === id);
@@ -45062,7 +45062,7 @@ function renderSocial(host) {
       target?.focus({ preventScroll: true });
     });
     pins.hidden = Boolean(ui.peopleOpen || ui.serverOpen);
-    channelHeading.append(channelsToggle, el("strong", "", ui.peopleOpen && server ? server.name : selected ? `# ${selected.name}` : "Your servers"), pins);
+    channelHeading.append(channelsToggle, el("strong", "", ui.peopleOpen && server ? server.name : selected ? `# ${selected.name}` : "내 서버"), pins);
     panel.hidden = Boolean(!ui.channelsOpen || ui.serverOpen || ui.peopleOpen);
     if (server) {
       const menu = el("div", "lp-discord-server-menu"), menuBody = el("div", "lp-discord-server-menu-body"), menuId = requestId("discord_server_menu"), menuOpen = Boolean(ui.serverMenus?.[server.id]);
@@ -45078,7 +45078,7 @@ function renderSocial(host) {
       menuToggle.setAttribute("aria-label", server.name + " server menu");
       menuToggle.setAttribute("aria-expanded", String(menuOpen));
       menuToggle.setAttribute("aria-controls", menuId);
-      menuToggle.dataset.socialFocus = "Server menu";
+      menuToggle.dataset.socialFocus = "서버 메뉴";
       const setMenu = (open) => {
         ui.serverMenus ||= {};
         ui.serverMenus[server.id] = open;
@@ -45096,7 +45096,7 @@ function renderSocial(host) {
       };
       menuBody.id = menuId;
       menuBody.hidden = !menuOpen;
-      menuBody.append(discordServerPicture({ name: server.name, url: server.imageUrl, ui, upload: () => host.uploadServerPicture?.(server.id), cancel: host.cancelPhoto }), actionButton("People", `People in ${server.name}`, () => {
+      menuBody.append(discordServerPicture({ name: server.name, url: server.imageUrl, ui, upload: () => host.uploadServerPicture?.(server.id), cancel: host.cancelPhoto }), actionButton("사람", `People in ${server.name}`, () => {
         ui.serverMenus ||= {};
         ui.serverMenus[server.id] = false;
         ui.peopleOpen = true;
@@ -45132,21 +45132,21 @@ function renderSocial(host) {
         panel.append(el("p", "lp-copy", selected?.topic || server.description));
     }
     if (!server)
-      panel.append(el("p", "lp-copy", "No servers yet. Use + in the server rail to create your first community."));
+      panel.append(el("p", "lp-copy", "아직 서버가 없어요. 서버 레일의 +로 첫 커뮤니티를 만드세요."));
     const create = el("section", "lp-discord-server-create");
-    create.setAttribute("aria-label", "Create a Discord server");
+    create.setAttribute("aria-label", "Discord 서버 만들기");
     discordCreation = create;
     create.hidden = !ui.serverOpen;
     if (!nav)
-      create.append(actionButton("Back to channels", "Back to Discord channels", () => {
+      create.append(actionButton("채널로", "Discord 채널로", () => {
         ui.serverOpen = false;
         ui.focusChannels = true;
         host.render();
       }));
-    create.append(el("h2", "", "Create your server"), el("p", "lp-copy", "Give your community a name and a few places to talk."));
+    create.append(el("h2", "", "서버 만들기"), el("p", "lp-copy", "커뮤니티에 이름과 이야기할 공간 몇 개를 주세요."));
     const form = el("form", "lp-social-compose");
-    form.setAttribute("aria-label", "Create Discord server form");
-    for (const [key, label, placeholder] of [["serverName", "Server name", "The midnight club"], ["serverTopic", "What is it about?", "A place for…"], ["serverChannels", "Channels, separated by commas", "general, off-topic, pictures"]]) {
+    form.setAttribute("aria-label", "Discord 서버 만들기 양식");
+    for (const [key, label, placeholder] of [["serverName", "서버 이름", "The midnight club"], ["serverTopic", "무엇에 관한 건가요?", "A place for…"], ["serverChannels", "채널, 쉼표로 구분", "general, off-topic, pictures"]]) {
       const field = el("label", "lp-social-field"), input = el("input", "lp-input");
       field.append(el("span", "", label), input);
       input.value = ui[key] || "";
@@ -45162,7 +45162,7 @@ function renderSocial(host) {
         serverNameInput = input;
       form.append(field);
     }
-    const submit = button("Create server", "lp-social-button");
+    const submit = button("서버 만들기", "lp-social-button");
     submit.type = "submit";
     submit.disabled = Boolean(ui.pending || ui.imageBusy);
     form.onsubmit = (event) => {
@@ -45191,7 +45191,7 @@ function renderSocial(host) {
     filters.hidden = Boolean(ui.ownOnly);
     filters.setAttribute("role", "group");
     filters.setAttribute("aria-label", `${SOCIAL_NAMES[app]} feed`);
-    for (const [second, label] of [[false, app === "tumblr" ? "Dashboard" : app === "twitter" ? "For you" : "Feed"], [true, app === "tumblr" ? "Your blog" : app === "twitter" ? "Following" : "Your posts"]]) {
+    for (const [second, label] of [[false, app === "tumblr" ? "대시보드" : app === "twitter" ? "추천" : "피드"], [true, app === "tumblr" ? "내 블로그" : app === "twitter" ? "팔로잉" : "내 게시물"]]) {
       const selected = app === "twitter" ? ui.twitterFeed === "following" === second : Boolean(ui.ownOnly) === second;
       const control = actionButton(label, label, () => {
         if (app === "twitter") {
@@ -45215,28 +45215,28 @@ function renderSocial(host) {
   const following = socialFollowing(world, owner, app);
   const mentionCandidates = socialMentionCandidates(state, owner, app, host.npcBank || [], actualPlatformPosts);
   if (app === "tumblr") {
-    const palette = el("details", "lp-tumblr-palettes"), summary = el("summary", "", "Palette");
+    const palette = el("details", "lp-tumblr-palettes"), summary = el("summary", "", "팔레트");
     palette.open = Boolean(ui.paletteOpen);
     summary.onclick = () => {
       ui.paletteOpen = !palette.open;
     };
     const options = el("div", "lp-tumblr-palette-options");
     options.setAttribute("role", "group");
-    options.setAttribute("aria-label", "Tumblr palette");
-    const names = { "goth-rave": "Goth Rave", "true-blue": "True Blue", "dark-mode": "Dark Mode", pride: "Pride" };
+    options.setAttribute("aria-label", "Tumblr 팔레트");
+    const names = { "goth-rave": "Goth Rave", "true-blue": "True Blue", "dark-mode": "다크 모드", pride: "Pride" };
     for (const theme of TUMBLR_THEMES) {
       const choice = actionButton(names[theme], names[theme], () => host.request({ action: "preferences", app, theme }));
       choice.dataset.palette = theme;
       choice.setAttribute("aria-pressed", String(socialTumblrTheme(world, owner) === theme));
       options.append(choice);
     }
-    const appearance = sectionBlock("Appearance", "Choose your Tumblr palette.");
+    const appearance = sectionBlock("모양", "Tumblr 팔레트를 고르세요.");
     appearance.body.append(options);
     settings.append(appearance.section);
   }
   if (showingPreviews && !ui.ownOnly) {
     const notice = el("div", "lp-social-preview-notice");
-    notice.append(el("span", "", "Sample posts · a local preview, outside your roleplay"), actionButton("Hide", "Hide sample posts", () => {
+    notice.append(el("span", "", "샘플 게시물 · 롤플레이 밖의 로컬 미리보기"), actionButton("숨기기", "샘플 게시물 숨기기", () => {
       ui.hidePreviews = true;
       ui.threadId = undefined;
       host.render();
@@ -45244,13 +45244,13 @@ function renderSocial(host) {
     content.append(notice);
     if (app === "instagram") {
       const stories = el("section", "lp-instagram-stories");
-      stories.setAttribute("aria-label", "Sample Instagram stories");
+      stories.setAttribute("aria-label", "샘플 Instagram 스토리");
       for (const story of SOCIAL_PREVIEW_STORIES) {
         const open = actionButton("", `Preview story by ${story.name}`, () => {
           const preview = el("div", "lp-social-story-viewer"), image = el("img");
           image.src = story.image;
           image.alt = story.caption;
-          preview.append(el("span", "lp-social-preview-label", "Sample story · not part of your roleplay"), image, el("strong", "", `@${story.handle}`), el("p", "", story.caption));
+          preview.append(el("span", "lp-social-preview-label", "샘플 스토리 · 롤플레이에 포함되지 않음"), image, el("strong", "", `@${story.handle}`), el("p", "", story.caption));
           showPocketSheet(open, `Preview story by ${story.name}`, preview);
           preview.closest("dialog")?.addEventListener("keydown", (event) => {
             if (event.key === "Escape")
@@ -45270,7 +45270,7 @@ function renderSocial(host) {
     if (app === "twitter" || app === "tumblr") {
       const banner = el("div", "lp-social-profile-banner");
       banner.setAttribute("role", "img");
-      banner.setAttribute("aria-label", "Profile banner · phone wallpaper");
+      banner.setAttribute("aria-label", "프로필 배너 · 폰 배경화면");
       profile.append(banner);
     }
     const profileHead = el("div", "lp-social-profile-head"), profileIdentity = el("div", "lp-social-profile-identity");
@@ -45290,7 +45290,7 @@ function renderSocial(host) {
     profile.append(profileHead);
     if (app === "tumblr")
       profile.append(el("h2", "lp-tumblr-blog-title", `${account.name}’s corner of the internet`));
-    profile.append(el("p", "lp-social-bio", socialBio(state, owner) || "A little space for a bio."), actionButton("Edit bio", "Edit bio", () => {
+    profile.append(el("p", "lp-social-bio", socialBio(state, owner) || "A little space for a bio."), actionButton("소개 편집", "소개 편집", () => {
       ui.profileEdit = !ui.profileEdit;
       ui.usernameEdit = false;
       ui.bioDraft ??= socialBio(state, owner);
@@ -45298,7 +45298,7 @@ function renderSocial(host) {
     }, "lp-social-button lp-social-edit-profile"));
     if (ui.profileEdit) {
       const form = el("form", "lp-social-bio-form"), label = el("label", "lp-social-field"), bio = el("textarea", "lp-input");
-      label.append(el("span", "", "Bio"), bio);
+      label.append(el("span", "", "소개"), bio);
       bio.value = ui.bioDraft ?? socialBio(state, owner);
       bio.maxLength = 280;
       bio.rows = 3;
@@ -45306,8 +45306,8 @@ function renderSocial(host) {
       bio.oninput = () => {
         ui.bioDraft = bio.value;
       };
-      bio.dataset.socialFocus = "Bio";
-      const save = button("Save bio", "lp-social-primary");
+      bio.dataset.socialFocus = "소개";
+      const save = button("소개 저장", "lp-social-primary");
       save.type = "submit";
       save.disabled = Boolean(ui.pending);
       form.onsubmit = (event) => {
@@ -45317,7 +45317,7 @@ function renderSocial(host) {
       form.append(label, save);
       profile.append(form);
     }
-    const changeUsername = actionButton("Change username", "Change username", () => {
+    const changeUsername = actionButton("사용자명 변경", "사용자명 변경", () => {
       ui.usernameEdit = !ui.usernameEdit;
       ui.profileEdit = false;
       ui.usernameDraft ??= account.handle;
@@ -45332,7 +45332,7 @@ function renderSocial(host) {
     usernameForm.id = usernameFormId;
     usernameForm.hidden = !ui.usernameEdit;
     usernameForm.setAttribute("aria-label", `Change ${SOCIAL_NAMES[app]} username`);
-    const usernameLabel = el("label", "lp-social-field"), username = el("input", "lp-input"), hint = el("p", "lp-social-username-hint", `Your username on ${SOCIAL_NAMES[app]}. ${app === "twitter" ? "Letters, numbers and underscores" : app === "tumblr" ? "Letters, numbers and hyphens" : "Letters, numbers, underscores and periods"}; ${app === "discord" ? "2–32" : `up to ${SOCIAL_USERNAME_LIMITS[app]}`} characters.`);
+    const usernameLabel = el("label", "lp-social-field"), username = el("input", "lp-input"), hint = el("p", "lp-social-username-hint", `Your username on ${SOCIAL_NAMES[app]}. ${app === "twitter" ? "문자, 숫자, 밑줄" : app === "tumblr" ? "문자, 숫자, 하이픈" : "문자, 숫자, 밑줄, 마침표"}; ${app === "discord" ? "2–32" : `up to ${SOCIAL_USERNAME_LIMITS[app]}`} characters.`);
     hint.id = requestId("social_username_hint");
     username.setAttribute("aria-describedby", hint.id);
     username.value = ui.usernameDraft ?? account.handle;
@@ -45343,15 +45343,15 @@ function renderSocial(host) {
     username.autocapitalize = "none";
     username.spellcheck = false;
     username.disabled = Boolean(ui.pending);
-    username.dataset.socialFocus = "Username";
-    const saveUsername = button("Save username", "lp-social-primary");
+    username.dataset.socialFocus = "사용자명";
+    const saveUsername = button("사용자명 저장", "lp-social-primary");
     saveUsername.type = "submit";
     saveUsername.disabled = Boolean(ui.pending) || !validSocialUsername(app, username.value.trim().replace(/^@/, "").toLowerCase());
     username.oninput = () => {
       ui.usernameDraft = username.value;
       saveUsername.disabled = Boolean(ui.pending) || !validSocialUsername(app, username.value.trim().replace(/^@/, "").toLowerCase());
     };
-    usernameLabel.append(el("span", "", "Username"), username);
+    usernameLabel.append(el("span", "", "사용자명"), username);
     usernameForm.append(usernameLabel, hint, saveUsername);
     usernameForm.onsubmit = (event) => {
       event.preventDefault();
@@ -45361,7 +45361,7 @@ function renderSocial(host) {
     profile.append(usernameForm);
     if (app === "discord")
       discordOwnProfile(profile, state, owner, account, world, (input) => {
-        ui.discussionFocus = "Discord profile gradient";
+        ui.discussionFocus = "Discord 프로필 그라데이션";
         ui.focusDiscussion = true;
         host.request(input);
       });
@@ -45373,20 +45373,20 @@ function renderSocial(host) {
   };
   const threadPost = platformPosts.find((post) => post.id === ui.threadId), thread = threadPost ? rootOf(threadPost) : undefined;
   if (thread && !nav)
-    content.append(actionButton("Back to feed", "Back to social feed", () => {
+    content.append(actionButton("피드로", "소셜 피드로", () => {
       navigateBack();
     }));
   if (thread) {
     page.dataset.socialDiscussion = "true";
-    const heading = el("h2", "lp-social-discussion-heading", app === "twitter" ? "Post" : app === "instagram" ? "Comments" : "Notes");
+    const heading = el("h2", "lp-social-discussion-heading", app === "twitter" ? "게시" : app === "instagram" ? "댓글" : "노트");
     content.append(heading);
   }
   let notesTabs;
   if (thread && app === "tumblr") {
     const tabs = el("div", "lp-tumblr-notes-tabs");
     tabs.setAttribute("role", "group");
-    tabs.setAttribute("aria-label", "Tumblr notes");
-    for (const [mode, label] of [["comments", "Comments"], ["reblogs", "Reblogs"]]) {
+    tabs.setAttribute("aria-label", "Tumblr 노트");
+    for (const [mode, label] of [["comments", "댓글"], ["reblogs", "리블로그"]]) {
       const tab = actionButton(label, label, () => {
         ui.notesView = mode;
         ui.scrollTop = 0;
@@ -45400,16 +45400,16 @@ function renderSocial(host) {
   const reply = platformPosts.find((post) => post.id === ui.replyTo), reblog = platformPosts.find((post) => post.id === ui.reblogOf);
   const compose = el("form", "lp-social-compose");
   compose.setAttribute("aria-label", `${SOCIAL_NAMES[app]} composer`);
-  const composerTitle = el("div", "lp-social-compose-title", reply ? `${app === "tumblr" ? "Commenting on" : "Replying to"} @${reply.account.handle}` : reblog ? `${app === "twitter" ? "Quoting" : "Reblogging"} @${reblog.account.handle}` : `Posting as ${account.name}`);
+  const composerTitle = el("div", "lp-social-compose-title", reply ? `${app === "tumblr" ? "댓글 작성 대상" : "답글 작성 대상"} @${reply.account.handle}` : reblog ? `${app === "twitter" ? "인용 중" : "리블로그 중"} @${reblog.account.handle}` : `Posting as ${account.name}`);
   if (reblog) {
     const original = reply || reblog, context = el("blockquote", "lp-social-compose-context");
-    context.setAttribute("aria-label", `${reply ? "Reply to" : app === "twitter" ? "Quote Tweet" : "Reblog"} @${original.account.handle}`);
-    context.append(el("strong", "", `@${original.account.handle}`), el("p", "", original.text || original.photo || original.title || "Photo post"));
+    context.setAttribute("aria-label", `${reply ? "답글 대상" : app === "twitter" ? "인용 트윗" : "리블로그"} @${original.account.handle}`);
+    context.append(el("strong", "", `@${original.account.handle}`), el("p", "", original.text || original.photo || original.title || "사진 게시물"));
     compose.append(context);
   }
   compose.append(composerTitle);
   if (reblog)
-    compose.append(actionButton("Cancel", "Cancel social reply or reblog", () => {
+    compose.append(actionButton("취소", "소셜 답글/리블로그 취소", () => {
       ui.replyTo = undefined;
       ui.reblogOf = undefined;
       host.render();
@@ -45417,7 +45417,7 @@ function renderSocial(host) {
   if (reply) {
     compose.classList.add("lp-social-reply-compose", `lp-${app}-reply-compose`);
     compose.prepend(accountAvatar(account.name, account.actorId));
-    composerTitle.append(actionButton("Cancel", "Cancel reply", () => {
+    composerTitle.append(actionButton("취소", "답글 취소", () => {
       ui.replyTo = undefined;
       ui.composing = false;
       host.render();
@@ -45425,33 +45425,33 @@ function renderSocial(host) {
   }
   if (app === "tumblr" && !reply) {
     const titleLabel = el("label", "lp-social-field lp-social-post-title-field"), title = el("input", "lp-input");
-    titleLabel.append(el("span", "", "Title (optional)"), title);
-    title.placeholder = "Title";
+    titleLabel.append(el("span", "", "제목 (선택)"), title);
+    title.placeholder = "제목";
     title.value = ui.title || "";
     title.maxLength = 160;
     title.disabled = Boolean(ui.pending);
     title.oninput = () => {
       ui.title = title.value;
     };
-    title.dataset.socialFocus = "Post title";
+    title.dataset.socialFocus = "게시물 제목";
     compose.append(titleLabel);
   }
   const textLabel = el("label", "lp-social-field lp-social-post-text-field"), text = el("textarea", "lp-input"), mentionAnchor = el("div", "lp-social-mention-anchor"), mentionPopover = el("div", "lp-social-mention-popover");
-  textLabel.append(el("span", "", reply ? app === "tumblr" ? "Your comment" : "Your reply" : app === "instagram" ? "Caption" : app === "discord" ? "Message" : "Your post"), text);
+  textLabel.append(el("span", "", reply ? app === "tumblr" ? "내 댓글" : "내 답글" : app === "instagram" ? "캡션" : app === "discord" ? "메시지" : "내 게시물"), text);
   text.value = ui.draft || "";
   text.rows = reply ? app === "twitter" ? 2 : 1 : app === "tumblr" ? 4 : 2;
   text.maxLength = app === "twitter" ? 280 : 6000;
-  text.placeholder = reply ? app === "tumblr" ? "Add a comment" : "Post your reply" : reblog && app === "twitter" ? "Add a comment" : app === "twitter" ? "What’s happening in your world?" : app === "tumblr" ? "Go on. Make a little post." : app === "discord" ? "Say something to the channel…" : "A little moment, a little caption…";
-  text.dataset.socialFocus = "Social composer";
+  text.placeholder = reply ? app === "tumblr" ? "댓글 달기" : "답글 게시" : reblog && app === "twitter" ? "댓글 달기" : app === "twitter" ? "네 세계에 무슨 일이 있나요?" : app === "tumblr" ? "어서, 가볍게 게시물 하나 올려봐요." : app === "discord" ? "채널에 뭔가 말하세요…" : "A little moment, a little caption…";
+  text.dataset.socialFocus = "소셜 작성기";
   text.disabled = Boolean(ui.pending);
   mentionPopover.id = requestId("social_mentions");
   mentionPopover.hidden = true;
   mentionPopover.setAttribute("role", "listbox");
-  mentionPopover.setAttribute("aria-label", "Mention someone");
+  mentionPopover.setAttribute("aria-label", "누군가 멘션");
   text.setAttribute("aria-controls", mentionPopover.id);
   text.setAttribute("aria-autocomplete", "list");
   text.setAttribute("aria-expanded", "false");
-  const footer = el("div", "lp-social-compose-footer"), count = el("span", "lp-social-count", `${text.value.length}/${text.maxLength}`), submit = button(app === "discord" ? "Send" : reply ? app === "tumblr" ? "Comment" : app === "instagram" ? "Post" : "Reply" : reblog ? app === "twitter" ? "Quote" : "Reblog" : "Post", "lp-social-primary");
+  const footer = el("div", "lp-social-compose-footer"), count = el("span", "lp-social-count", `${text.value.length}/${text.maxLength}`), submit = button(app === "discord" ? "보내기" : reply ? app === "tumblr" ? "댓글" : app === "instagram" ? "게시" : "답글" : reblog ? app === "twitter" ? "인용" : "리블로그" : "게시", "lp-social-primary");
   submit.type = "submit";
   let updateEmotePreview = () => {};
   let updatePhotoTools = () => {};
@@ -45494,7 +45494,7 @@ function renderSocial(host) {
     }
     activeMentionIndex = Math.max(0, Math.min(activeMentionIndex, activeMentionMatches.length - 1));
     for (const [index, person] of activeMentionMatches.entries()) {
-      const option = button("", "lp-social-mention-option"), optionId = `${mentionPopover.id}_${index}`, identity = el("span", "lp-social-mention-identity"), source = el("span", "lp-social-mention-source", person.mentionSource === "following" ? "Following" : person.mentionSource === "friend" ? "Friend" : "NPC Bank");
+      const option = button("", "lp-social-mention-option"), optionId = `${mentionPopover.id}_${index}`, identity = el("span", "lp-social-mention-identity"), source = el("span", "lp-social-mention-source", person.mentionSource === "following" ? "팔로잉" : person.mentionSource === "friend" ? "친구" : "NPC Bank");
       option.id = optionId;
       option.setAttribute("role", "option");
       option.setAttribute("aria-selected", String(index === activeMentionIndex));
@@ -45561,13 +45561,13 @@ function renderSocial(host) {
   mentionAnchor.append(textLabel, mentionPopover);
   compose.append(mentionAnchor);
   if (app !== "discord" && !reply) {
-    const media = el("details", "lp-social-media"), summary = el("summary", "", ui.imageId ? "Photo attached" : "Add a photo or description");
+    const media = el("details", "lp-social-media"), summary = el("summary", "", ui.imageId ? "사진 첨부됨" : "사진이나 설명 추가");
     media.open = Boolean(ui.mediaOpen || ui.photosOpen || ui.photo || ui.imageId);
     summary.onclick = () => {
       ui.mediaOpen = !media.open;
     };
     const field = el("label", "lp-social-field"), photo = el("textarea", "lp-input");
-    field.append(el("span", "", "Photo description (optional)"), photo);
+    field.append(el("span", "", "사진 설명 (선택)"), photo);
     photo.value = ui.photo || "";
     photo.maxLength = 1000;
     photo.rows = 2;
@@ -45576,29 +45576,29 @@ function renderSocial(host) {
       ui.photo = photo.value;
       updateSubmit();
     };
-    photo.dataset.socialFocus = "Photo description";
+    photo.dataset.socialFocus = "사진 설명";
     media.append(summary, field);
     const promptLabel = el("label", "lp-social-field"), prompt = el("textarea", "lp-input");
-    promptLabel.append(el("span", "", "Photo prompt"), prompt);
+    promptLabel.append(el("span", "", "사진 프롬프트"), prompt);
     prompt.value = ui.photoPrompt || "";
     prompt.rows = 2;
     prompt.maxLength = 2000;
-    prompt.placeholder = "Describe the photo you want to make…";
-    prompt.dataset.socialFocus = "Photo prompt";
+    prompt.placeholder = "만들고 싶은 사진을 설명하세요…";
+    prompt.dataset.socialFocus = "사진 프롬프트";
     prompt.oninput = () => {
       ui.photoPrompt = prompt.value;
       updatePhotoTools();
     };
-    const tools = el("div", "lp-social-photo-tools"), generate = actionButton("Generate photo", "Generate photo", () => host.generatePhoto?.(prompt.value.trim() || ui.photo?.trim() || ui.draft?.trim() || ""));
+    const tools = el("div", "lp-social-photo-tools"), generate = actionButton("사진 생성", "사진 생성", () => host.generatePhoto?.(prompt.value.trim() || ui.photo?.trim() || ui.draft?.trim() || ""));
     updatePhotoTools = () => {
       generate.disabled = Boolean(ui.pending || ui.imageBusy) || !host.generatePhoto || !(prompt.value.trim() || ui.photo?.trim() || ui.draft?.trim());
     };
     updatePhotoTools();
-    const upload = actionButton("Upload photo", "Upload photo", () => host.uploadPhoto?.());
+    const upload = actionButton("사진 업로드", "사진 업로드", () => host.uploadPhoto?.());
     upload.disabled ||= !host.uploadPhoto || Boolean(ui.imageBusy);
     tools.append(generate, upload);
     if (ui.imageBusy) {
-      const cancel = button("Cancel photo operation", "lp-social-button");
+      const cancel = button("사진 작업 취소", "lp-social-button");
       cancel.onclick = () => host.cancelPhoto?.();
       tools.append(cancel);
     }
@@ -45611,10 +45611,10 @@ function renderSocial(host) {
     if (ui.imagePreview) {
       const preview = el("img", "lp-social-attachment-preview");
       preview.src = ui.imagePreview;
-      preview.alt = "Attached photo preview";
+      preview.alt = "첨부 사진 미리보기";
       media.append(preview);
     }
-    const gallery = actionButton("Choose from Gallery", "Choose social photo from Gallery", () => {
+    const gallery = actionButton("갤러리에서 선택", "갤러리에서 소셜 사진 선택", () => {
       ui.photosOpen = true;
       host.photos();
     });
@@ -45623,7 +45623,7 @@ function renderSocial(host) {
     if (ui.photosOpen) {
       const photos = el("div", "lp-social-photo-picker");
       photos.setAttribute("role", "group");
-      photos.setAttribute("aria-label", "Gallery photos for this post");
+      photos.setAttribute("aria-label", "이 게시물용 갤러리 사진");
       for (const image of host.gallery.data) {
         const choose = actionButton("", `Attach ${image.filename || image.id}`, () => {
           ui.imageId = image.id;
@@ -45641,11 +45641,11 @@ function renderSocial(host) {
         photos.append(choose);
       }
       if (!host.gallery.data.length)
-        photos.append(el("p", "lp-copy", "No Gallery photos loaded. You can describe the photo, or take one in Camera first."));
+        photos.append(el("p", "lp-copy", "불러온 갤러리 사진이 없어요. 사진을 설명하거나, 먼저 카메라로 찍으세요."));
       media.append(photos);
     }
     if (ui.imageId) {
-      const remove = actionButton("Remove photo", "Remove attached social photo", () => {
+      const remove = actionButton("사진 제거", "첨부 소셜 사진 제거", () => {
         ui.imageId = undefined;
         ui.imagePreview = undefined;
         ui.imageProgress = undefined;
@@ -45659,21 +45659,21 @@ function renderSocial(host) {
     else
       compose.append(media);
     const tagLabel = el("label", "lp-social-field lp-social-post-tags-field"), tags = el("input", "lp-input");
-    tagLabel.append(el("span", "", "Tags, separated by commas"), tags);
-    tags.placeholder = app === "tumblr" ? "# Add tags" : "Add hashtags";
+    tagLabel.append(el("span", "", "태그, 쉼표로 구분"), tags);
+    tags.placeholder = app === "tumblr" ? "# Add tags" : "해시태그 추가";
     tags.value = ui.tags || "";
     tags.maxLength = 400;
     tags.disabled = Boolean(ui.pending);
     tags.oninput = () => {
       ui.tags = tags.value;
     };
-    tags.dataset.socialFocus = "Post tags";
+    tags.dataset.socialFocus = "게시물 태그";
     if (app === "instagram" || app === "tumblr")
       compose.append(tagLabel);
   }
   if (app === "discord" || app === "twitter" && host.searchGifs) {
     const gifs = button(app === "discord" ? "" : "GIF", app === "discord" ? "lp-discord-expression-button" : "lp-discord-gif-button");
-    gifs.setAttribute("aria-label", app === "discord" ? "Emoji and GIFs" : "Attach a GIF");
+    gifs.setAttribute("aria-label", app === "discord" ? "이모지와 GIF" : "GIF 첨부");
     if (app === "discord")
       gifs.setAttribute("aria-expanded", "false");
     else
@@ -45718,7 +45718,7 @@ function renderSocial(host) {
       gifs.onclick = () => gifPicker(gifs, host.searchGifs, chooseGif);
     footer.append(gifs);
     if (ui.gif) {
-      const preview = el("div", "lp-social-gif-draft"), remove = actionButton("Remove GIF", "Remove attached GIF", () => {
+      const preview = el("div", "lp-social-gif-draft"), remove = actionButton("GIF 제거", "첨부 GIF 제거", () => {
         ui.gif = undefined;
         host.render();
       });
@@ -45751,7 +45751,7 @@ function renderSocial(host) {
   footer.append(count, submit);
   compose.append(footer);
   if (app === "discord") {
-    submit.setAttribute("aria-label", "Send");
+    submit.setAttribute("aria-label", "보내기");
     submit.replaceChildren(socialIcon("send"));
     const bar = el("div", "lp-discord-composer-bar");
     bar.append(mentionAnchor, footer);
@@ -45762,12 +45762,12 @@ function renderSocial(host) {
     if (!submit.disabled)
       host.request({ action: reblog ? "reblog" : "post", app, text: ui.draft, title: ui.title, photo: ui.photo, tags: (ui.tags || "").split(",").map((tag) => tag.trim()).filter(Boolean), imageId: ui.imageId, gif: ui.gif, replyTo: reply?.id, postId: reblog?.id, channelId: ui.channelId });
   };
-  const composeShell = el("section", "lp-social-compose-disclosure"), composeSummary = actionButton(app === "instagram" ? "Create a photo post" : app === "tumblr" ? "Create a post" : "What’s happening?", `Write a ${SOCIAL_NAMES[app]} post`, () => {
+  const composeShell = el("section", "lp-social-compose-disclosure"), composeSummary = actionButton(app === "instagram" ? "사진 게시물 만들기" : app === "tumblr" ? "게시물 만들기" : "무슨 일이에요?", `Write a ${SOCIAL_NAMES[app]} post`, () => {
     ui.composing = true;
     ui.focusComposer = true;
     host.render();
   }, "lp-social-new-post");
-  composeSummary.dataset.socialFocus = "Start social post";
+  composeSummary.dataset.socialFocus = "소셜 게시 시작";
   composeShell.append(composeSummary);
   if (app === "twitter" && !thread && !ui.ownOnly)
     content.append(composeShell);
@@ -45776,7 +45776,7 @@ function renderSocial(host) {
   const visible = thread ? platformPosts.filter((post) => rootOf(post).id === thread.id && (app !== "tumblr" || post.id === thread.id || ((ui.notesView || "comments") === "reblogs" ? Boolean(post.reblogOf) : !post.reblogOf))) : app === "discord" ? platformPosts : [...platformPosts].reverse().filter((post) => !post.replyTo && (!ui.ownOnly || post.account.actorId === owner) && (app !== "twitter" || ui.ownOnly || ui.twitterFeed !== "following" || following.includes(post.account.id)));
   const quoteBlock = (post) => {
     const quote = el("blockquote", "lp-social-quote");
-    quote.append(el("strong", "", `@${post.account.handle}`), el("p", "", post.text || post.photo || post.gif?.description || "Photo post"));
+    quote.append(el("strong", "", `@${post.account.handle}`), el("p", "", post.text || post.photo || post.gif?.description || "사진 게시물"));
     return quote;
   };
   const renderPost = (post) => {
@@ -45800,7 +45800,7 @@ function renderSocial(host) {
     const identity = el("div", "lp-social-post-identity");
     identity.append(el("strong", "", app === "tumblr" ? post.account.handle : post.account.name), el("span", "", `@${post.account.handle}`));
     heading.append(avatar, identity);
-    const time = el("time", "", preview ? "Sample" : postTimestamp(post));
+    const time = el("time", "", preview ? "샘플" : postTimestamp(post));
     time.dateTime = post.createdAt;
     time.title = post.createdAt;
     heading.append(time);
@@ -45829,7 +45829,7 @@ function renderSocial(host) {
       image.alt = post.photo || `Photo shared by ${post.account.name}`;
       image.loading = "lazy";
       image.onerror = () => {
-        image.replaceWith(el("p", "lp-social-photo-description", post.photo || "This photo is unavailable."));
+        image.replaceWith(el("p", "lp-social-photo-description", post.photo || "이 사진은 사용할 수 없어요."));
       };
       body.append(image);
     } else if (post.photo && (app === "instagram" || app === "tumblr")) {
@@ -45869,16 +45869,16 @@ function renderSocial(host) {
     if (!preview && !thread && app === "instagram" && socialCanMessage(world, owner, app, post.account))
       heading.append(iconAction("reply", `Message ${post.account.name}`, () => openDm(post.account.id, state.social?.dmThreads?.find((thread) => thread.owner === owner && thread.account.id === post.account.id)?.id), "lp-instagram-message-account"));
     if (!preview && !thread && post.account.actorId !== owner) {
-      const follow = actionButton(following.includes(post.account.id) ? "Following" : "Follow", `${following.includes(post.account.id) ? "Unfollow" : "Follow"} ${post.account.name}`, () => host.request({ action: "follow", app, accountId: post.account.id }), "lp-social-follow");
+      const follow = actionButton(following.includes(post.account.id) ? "팔로잉" : "팔로우", `${following.includes(post.account.id) ? "언팔로우" : "팔로우"} ${post.account.name}`, () => host.request({ action: "follow", app, accountId: post.account.id }), "lp-social-follow");
       follow.setAttribute("aria-pressed", String(following.includes(post.account.id)));
       if (app === "twitter") {
-        follow.textContent = following.includes(post.account.id) ? "Following" : "· Follow";
+        follow.textContent = following.includes(post.account.id) ? "팔로잉" : "· Follow";
         identity.append(follow);
       } else
         heading.append(follow);
     }
     if (preview) {
-      actions.append(el("span", "lp-social-preview-label", "Sample post · open to preview the discussion"));
+      actions.append(el("span", "lp-social-preview-label", "샘플 게시물 · 열어서 대화 미리보기"));
       body.append(actions);
       card.append(body);
       return card;
@@ -45889,7 +45889,7 @@ function renderSocial(host) {
     like.setAttribute("aria-pressed", String(post.likedBy.includes(owner)));
     actions.append(like);
     const replies = platformPosts.filter((item) => item.replyTo === post.id).length;
-    const replyAction = iconAction("reply", `${app === "tumblr" ? "Comment on" : "Reply to"} ${label}`, () => {
+    const replyAction = iconAction("reply", `${app === "tumblr" ? "댓글 대상" : "답글 대상"} ${label}`, () => {
       ui.replyTo = app === "tumblr" ? rootOf(post).id : post.id;
       ui.reblogOf = undefined;
       ui.threadId = rootOf(post).id;
@@ -45900,7 +45900,7 @@ function renderSocial(host) {
       host.render();
     });
     if (app === "tumblr")
-      replyAction.append(el("span", "", "Comment"));
+      replyAction.append(el("span", "", "댓글"));
     actions.append(replyAction);
     if (replies && !thread)
       actions.append(iconAction("thread", `Read replies to ${label}`, () => {
@@ -45909,7 +45909,7 @@ function renderSocial(host) {
         host.render();
       }));
     if (app === "tumblr" || app === "twitter")
-      actions.append(iconAction(app === "tumblr" ? "reblog" : "quote", `${app === "tumblr" ? "Reblog" : "Quote"} ${label}`, () => {
+      actions.append(iconAction(app === "tumblr" ? "reblog" : "quote", `${app === "tumblr" ? "리블로그" : "인용"} ${label}`, () => {
         ui.reblogOf = post.id;
         ui.replyTo = undefined;
         ui.threadId = undefined;
@@ -45932,19 +45932,19 @@ function renderSocial(host) {
     const preview = post.id.startsWith("preview:"), label = `${post.account.name}’s post ${post.id}`;
     const comment = el("article", `lp-social-comment lp-${app}-comment`);
     comment.dataset.socialPost = post.id;
-    comment.setAttribute("aria-label", `${app === "twitter" ? "Reply" : post.reblogOf ? "Reblog" : "Comment"} by ${post.account.name}`);
+    comment.setAttribute("aria-label", `${app === "twitter" ? "답글" : post.reblogOf ? "리블로그" : "댓글"} by ${post.account.name}`);
     if (preview)
       comment.dataset.socialPreview = "true";
     const avatar = accountAvatar(post.account.name, post.account.actorId, post.account.avatarUrl), body = el("div", "lp-social-comment-body"), heading = el("header", "lp-social-comment-heading");
     heading.append(el("strong", "", app === "tumblr" ? post.account.handle : post.account.name));
     if (app === "twitter")
       heading.append(el("span", "", `@${post.account.handle}`));
-    const time = el("time", "", preview ? "Sample" : postTimestamp(post));
+    const time = el("time", "", preview ? "샘플" : postTimestamp(post));
     time.dateTime = post.createdAt;
     heading.append(time);
     body.append(heading);
     if (post.reblogOf)
-      body.append(el("span", "lp-social-reblog-label", "Reblogged with tags"));
+      body.append(el("span", "lp-social-reblog-label", "태그와 함께 리블로그됨"));
     const parent = platformPosts.find((item) => item.id === post.replyTo);
     if (app === "twitter" && parent && parent.id !== thread?.id)
       body.append(el("span", "lp-social-reply-target", `Replying to @${parent.account.handle}`));
@@ -45959,7 +45959,7 @@ function renderSocial(host) {
       like.setAttribute("aria-pressed", String(liked));
       if (post.likedBy.length)
         like.append(el("span", "", String(post.likedBy.length)));
-      const replyAction = actionButton("Reply", `${app === "tumblr" ? "Comment on" : "Reply to"} ${label}`, () => {
+      const replyAction = actionButton("답글", `${app === "tumblr" ? "댓글 대상" : "답글 대상"} ${label}`, () => {
         ui.replyTo = app === "tumblr" ? thread.id : post.id;
         ui.reblogOf = undefined;
         ui.composing = true;
@@ -45992,7 +45992,7 @@ function renderSocial(host) {
   if (thread && reply && app !== "twitter")
     feed.append(compose);
   if (thread && !reply && !thread.id.startsWith("preview:"))
-    feed.append(actionButton(app === "twitter" ? "Post your reply" : "Add a comment…", app === "twitter" ? "Write a reply" : "Write a comment", () => {
+    feed.append(actionButton(app === "twitter" ? "답글 게시" : "댓글 달기…", app === "twitter" ? "답글을 쓰세요" : "댓글을 쓰세요", () => {
       ui.replyTo = thread.id;
       ui.composing = true;
       ui.focusComposer = true;
@@ -46000,7 +46000,7 @@ function renderSocial(host) {
     }, `lp-social-comment-prompt lp-${app}-comment-prompt`));
   if (!visible.length) {
     const empty = el("div", "lp-social-empty");
-    empty.append(el("strong", "", app === "discord" && !ui.channelId ? "Find your people." : ui.ownOnly ? "Your corner of the internet." : "A whole world, waiting."), el("p", "", app === "discord" && !ui.channelId ? "Create a server, then Refresh a channel to meet its voices." : ui.ownOnly ? "Your posts will appear here." : "Tap Refresh for posts from your cast and people beyond it."));
+    empty.append(el("strong", "", app === "discord" && !ui.channelId ? "네 사람들을 찾으세요." : ui.ownOnly ? "인터넷 속 나만의 공간." : "A whole world, waiting."), el("p", "", app === "discord" && !ui.channelId ? "서버를 만든 뒤 채널을 새로고침해 목소리를 만나세요." : ui.ownOnly ? "내 게시물이 여기 표시돼요." : "새로고침을 눌러 네 캐스트와 그 너머 사람들의 게시물을 받으세요."));
     feed.append(empty);
   }
   if (reblog && app === "twitter") {
@@ -46016,9 +46016,9 @@ function renderSocial(host) {
   if (app !== "discord" && !reply && (ui.composing || reblog)) {
     page.dataset.socialView = "compose";
     compose.classList.add(`lp-${app}-new-compose`);
-    const editorBar = el("header", "lp-social-editor-bar"), heading = el("h2", "lp-social-editor-title", reblog ? app === "twitter" ? "Quote post" : "Reblog" : "New post");
+    const editorBar = el("header", "lp-social-editor-bar"), heading = el("h2", "lp-social-editor-title", reblog ? app === "twitter" ? "인용 게시물" : "리블로그" : "새 게시물");
     if (app === "instagram" && !reblog)
-      submit.textContent = "Share";
+      submit.textContent = "공유";
     editorBar.append(heading, submit);
     compose.prepend(editorBar);
     editorBar.after(composerTitle);
@@ -46029,10 +46029,10 @@ function renderSocial(host) {
     quickRefresh.hidden = true;
     if (inbox)
       inbox.hidden = true;
-    operation.hidden = !ui.refreshing && (!ui.status || ui.status === "Saved.");
-    text.placeholder = app === "tumblr" ? "Add something, if you’d like" : reblog && app === "twitter" ? "Add a comment" : app === "twitter" ? "What’s happening?" : "Write a caption…";
+    operation.hidden = !ui.refreshing && (!ui.status || ui.status === "저장됨.");
+    text.placeholder = app === "tumblr" ? "원하면 뭔가 적어보세요" : reblog && app === "twitter" ? "댓글 달기" : app === "twitter" ? "무슨 일이에요?" : "캡션을 쓰세요…";
     if (app === "instagram") {
-      const hint = el("p", "lp-social-photo-hint", "Choose a photo, then add your caption.");
+      const hint = el("p", "lp-social-photo-hint", "사진을 고르고 캡션을 추가하세요.");
       compose.querySelector(".lp-social-media")?.before(hint);
     }
     if (ui.error) {
@@ -46050,8 +46050,8 @@ function renderSocial(host) {
   content.append(settings);
   if (ui.friendsScreen && app !== "discord") {
     const people = el("section", "lp-social-settings lp-settings-section lp-social-friends-screen");
-    people.setAttribute("aria-label", "Friends and portable casts");
-    people.append(el("h2", "", "Friends & casts"), el("p", "lp-copy", "Choose familiar characters, NPC Bank people, or a portable cast."));
+    people.setAttribute("aria-label", "친구와 포터블 캐스트");
+    people.append(el("h2", "", "친구 & 캐스트"), el("p", "lp-copy", "익숙한 캐릭터, NPC Bank 인물, 또는 포터블 캐스트를 고르세요."));
     people.append(friends);
     settings.hidden = true;
     content.replaceChildren(people, settings);
@@ -46124,7 +46124,7 @@ function renderSocial(host) {
     if (inbox)
       inbox.hidden = true;
     if (!nav)
-      dms.append(actionButton(target ? "Back to inbox" : "Back to feed", target ? `Back to ${SOCIAL_NAMES[app]} ${app === "tumblr" ? "messages" : "inbox"}` : `Back to ${SOCIAL_NAMES[app]} feed`, () => {
+      dms.append(actionButton(target ? "받은함으로" : "피드로", target ? `Back to ${SOCIAL_NAMES[app]} ${app === "tumblr" ? "messages" : "inbox"}` : `Back to ${SOCIAL_NAMES[app]} feed`, () => {
         navigateBack();
       }));
     identity.classList.add(...dmClass("message-title").split(" "));
@@ -46138,14 +46138,14 @@ function renderSocial(host) {
       log.setAttribute("aria-label", `Conversation with ${target.name}`);
       if (!thread?.messages.length) {
         const intro = el("div", dmClass("dm-intro"));
-        intro.append(accountAvatar(target.name, target.actorId, target.avatarUrl), el("strong", "", target.name), el("span", "", `@${target.handle}`), el("p", "", "Send a message to start the conversation."));
+        intro.append(accountAvatar(target.name, target.actorId, target.avatarUrl), el("strong", "", target.name), el("span", "", `@${target.handle}`), el("p", "", "대화를 시작하려면 메시지를 보내세요."));
         log.append(intro);
       }
       for (const message of thread?.messages || []) {
         const row = el("div", `${dmClass("dm-row")} lp-${app}-dm-row-${message.sender}`), group = el("div", dmClass("dm-message")), bubble = el("p", `${dmClass("dm-bubble")} lp-${app}-dm-${message.sender}`, message.text), time = el("time", dmClass("dm-time"));
         time.dateTime = message.createdAt;
         const clock = activityClock({ presentation: { storyAt: message.createdAt, storyTimezoneOffsetMinutes: state.roleplayTimezoneOffsetMinutes } });
-        time.textContent = clock.time || "Story time";
+        time.textContent = clock.time || "스토리 시간";
         time.title = clock.date;
         group.append(bubble, time);
         if (message.sender === "account")
@@ -46167,15 +46167,15 @@ function renderSocial(host) {
       const form = el("form", dmClass("dm-compose"));
       form.setAttribute("aria-label", `${SOCIAL_NAMES[app]} message composer`);
       const label = el("label", "lp-social-field"), text = el("textarea", "lp-input");
-      label.append(el("span", "lp-social-visually-hidden", "Message"), text);
+      label.append(el("span", "lp-social-visually-hidden", "메시지"), text);
       text.value = ui.dmDraft || "";
       text.rows = 1;
       text.maxLength = 2000;
-      text.placeholder = "Message…";
+      text.placeholder = "메시지…";
       text.disabled = Boolean(ui.dmBusy || ui.pending);
       text.dataset.socialFocus = `${SOCIAL_NAMES[app]} DM composer`;
-      const send = button("Send", "lp-social-primary");
-      send.setAttribute("aria-label", "Send message");
+      const send = button("보내기", "lp-social-primary");
+      send.setAttribute("aria-label", "메시지 보내기");
       send.type = "submit";
       const update = () => {
         send.disabled = Boolean(ui.dmBusy || ui.pending) || !host.dmSend || !text.value.trim();
@@ -46207,17 +46207,17 @@ function renderSocial(host) {
           log.scrollTop = ui.dmStickToBottom?.[target.id] === false ? ui.dmScrollTop?.[target.id] || 0 : log.scrollHeight;
       });
     } else {
-      identity.textContent = app === "tumblr" ? account.handle : "Messages";
+      identity.textContent = app === "tumblr" ? account.handle : "메시지";
       if (app === "tumblr")
         identity.classList.add("lp-tumblr-hub-title");
-      dms.append(el("h2", dmClass("inbox-heading"), "Your messages"));
+      dms.append(el("h2", dmClass("inbox-heading"), "내 메시지"));
       if (ui.dmError) {
         const error = el("p", "lp-social-error", ui.dmError);
         error.setAttribute("role", "alert");
         dms.append(error);
       }
       const list = el("div", dmClass("inbox-list"));
-      list.setAttribute("aria-label", "Private conversations");
+      list.setAttribute("aria-label", "비공개 대화");
       for (const account of accounts.values()) {
         const existing = threads.find((thread) => thread.account.id === account.id), open = actionButton("", `Message ${account.name}`, () => openDm(account.id, existing?.id), dmClass("inbox-account")), copy = el("span");
         copy.append(el("strong", "", account.name), el("span", "", existing?.messages.at(-1)?.text || `Say hello to @${account.handle}`));
@@ -46276,7 +46276,7 @@ function renderSocial(host) {
     });
     profile.setAttribute("aria-pressed", String(Boolean(ui.ownOnly)));
     if (app === "tumblr") {
-      const search = iconAction("search", "Search Tumblr posts", () => {
+      const search = iconAction("search", "Tumblr 게시물 검색", () => {
         resetNavigation();
         ui.ownOnly = false;
         ui.tumblrView = "search";
@@ -46284,7 +46284,7 @@ function renderSocial(host) {
         ui.scrollTop = 0;
         host.render();
       });
-      const activity = iconAction("activity", "Tumblr activity and messages", () => {
+      const activity = iconAction("activity", "Tumblr 활동과 메시지", () => {
         resetNavigation();
         ui.ownOnly = false;
         ui.tumblrView = "activity";
@@ -51673,7 +51673,7 @@ ${body}`;
     const selected = state.notes.find((item) => item.id === this.selectedNoteId);
     if (this.selectedNoteId === "__new__" || selected)
       return this.renderNoteEditor(selected || null);
-    const { page, content } = this.page("Notes", `${state.notes.length} journal entries`, { label: "New", callback: () => this.openPocket({ app: "notes", noteId: "__new__" }) });
+    const { page, content } = this.page("노트", `${state.notes.length} journal entries`, { label: "새로", callback: () => this.openPocket({ app: "notes", noteId: "__new__" }) });
     const sorted = [...state.notes].sort((a, b) => Number(b.pinned) - Number(a.pinned) || Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
     for (const note of sorted) {
       const card = button("", "lp-card lp-note-card");
@@ -51681,35 +51681,35 @@ ${body}`;
       card.dataset.pinned = String(note.pinned);
       const head = el("div", "lp-row-between");
       head.append(el("h3", "lp-title", note.title), el("span", "lp-copy", formatDate(note.updatedAt)));
-      const preview = el("p", "lp-copy lp-note-preview", note.body || "Empty note");
+      const preview = el("p", "lp-copy lp-note-preview", note.body || "빈 노트");
       card.append(head, preview);
       card.appendChild(el("span", "lp-eyebrow", [note.pinned ? "◆ Pinned" : "", note.author, note.mood].filter(Boolean).join(" · ")));
       card.addEventListener("click", () => this.openPocket({ app: "notes", noteId: note.id }));
       content.appendChild(card);
     }
     if (!state.notes.length)
-      content.appendChild(this.empty("notes", "The journal is blank", "You or the character can write the first entry."));
+      content.appendChild(this.empty("notes", "저널이 비어 있어요", "너나 캐릭터가 첫 항목을 쓸 수 있어요."));
     return page;
   }
   renderNoteEditor(note) {
-    const { page, content } = this.page(note ? "Edit Note" : "New Note", note?.mood || "Character journal", { label: "Save", callback: () => save() });
+    const { page, content } = this.page(note ? "노트 편집" : "새 노트", note?.mood || "캐릭터 저널", { label: "저장", callback: () => save() });
     const title = el("input", "lp-input");
-    title.placeholder = "Title";
+    title.placeholder = "제목";
     title.value = note?.title || "";
     const mood = el("input", "lp-input");
-    mood.placeholder = "Mood or tag";
+    mood.placeholder = "기분 또는 태그";
     mood.value = note?.mood || "";
     const body = el("textarea", "lp-textarea");
     content.classList.add("lp-note-editor");
     title.classList.add("lp-note-title");
     body.classList.add("lp-note-body");
-    title.setAttribute("aria-label", "Title");
-    mood.setAttribute("aria-label", "Mood or tag");
-    body.setAttribute("aria-label", "Journal entry");
-    body.placeholder = "Write a memory, thought, or journal entry…";
+    title.setAttribute("aria-label", "제목");
+    mood.setAttribute("aria-label", "기분 또는 태그");
+    body.setAttribute("aria-label", "저널 항목");
+    body.placeholder = "기억·생각·저널을 적으세요…";
     body.value = note?.body || "";
     const pinRow = el("label", "lp-row-between lp-card");
-    pinRow.append(el("span", "lp-title", "Pin for model memory"));
+    pinRow.append(el("span", "lp-title", "모델 메모리에 고정"));
     const pinned = el("input");
     pinned.type = "checkbox";
     pinned.checked = note?.pinned || false;
@@ -51720,7 +51720,7 @@ ${body}`;
     };
     content.append(title, mood, body, pinRow);
     if (note) {
-      const remove = button("Delete note", "lp-button lp-button-danger");
+      const remove = button("노트 삭제", "lp-button lp-button-danger");
       remove.addEventListener("click", () => {
         this.send("lumiphone:delete", { kind: "note", id: note.id });
         this.back();
@@ -51743,7 +51743,7 @@ ${body}`;
   }
   renderWeather(editing = false) {
     const weather = this.state.weather;
-    const { page, content } = this.page("Weather", weather.location, { label: editing ? "Save" : "Edit", callback: () => {
+    const { page, content } = this.page("날씨", weather.location, { label: editing ? "저장" : "편집", callback: () => {
       if (editing)
         save();
       else {
@@ -51762,9 +51762,9 @@ ${body}`;
     hero.append(top, weatherGlyph(weather.condition), temp, bottom);
     hero.dataset.condition = weatherConditionKind(weather.condition);
     const fields = el("div", "lp-fields");
-    const location = this.field("Location", weather.location);
-    const condition = this.field("Condition", weather.condition);
-    const temperature = this.field("Temperature", String(weather.temperature), "number");
+    const location = this.field("위치", weather.location);
+    const condition = this.field("상태", weather.condition);
+    const temperature = this.field("온도", String(weather.temperature), "number");
     const unit = el("select", "lp-select");
     for (const value of ["C", "F"]) {
       const option = el("option", "", `°${value}`);
@@ -51772,18 +51772,18 @@ ${body}`;
       option.selected = weather.unit === value;
       unit.appendChild(option);
     }
-    const unitLabel = el("label", "lp-label", "Unit");
+    const unitLabel = el("label", "lp-label", "단위");
     unitLabel.appendChild(unit);
-    const high = this.field("High", String(weather.high), "number");
-    const low = this.field("Low", String(weather.low), "number");
+    const high = this.field("최고", String(weather.high), "number");
+    const low = this.field("최저", String(weather.low), "number");
     fields.append(location.label, condition.label, temperature.label, unitLabel, high.label, low.label);
     const details = el("textarea", "lp-textarea");
-    details.placeholder = "Atmosphere and roleplay weather details…";
+    details.placeholder = "분위기와 롤플레이 날씨 세부…";
     details.value = weather.details;
     if (editing)
-      content.append(hero, fields, fieldBlock("Atmosphere", details));
+      content.append(hero, fields, fieldBlock("분위기", details));
     else
-      content.append(hero, el("p", "lp-weather-note", weather.details || "Enjoy the day."), weatherOutlook(weather, this.state.roleplayNow, this.state.roleplayTimezoneOffsetMinutes), this.appReviewControl("weather-week", weather.outlook ? "Refresh story outlook" : "Build story outlook", "lumiphone:weather_week"));
+      content.append(hero, el("p", "lp-weather-note", weather.details || "좋은 하루 보내세요."), weatherOutlook(weather, this.state.roleplayNow, this.state.roleplayTimezoneOffsetMinutes), this.appReviewControl("weather-week", weather.outlook ? "스토리 전망 새로고침" : "스토리 전망 만들기", "lumiphone:weather_week"));
     const save = () => {
       this.send("lumiphone:action", { action: "weather", payload: {
         location: inputValue(location.input),
@@ -51803,33 +51803,33 @@ ${body}`;
     const selected = state.events.find((item) => item.id === this.selectedEventId);
     if (this.selectedEventId === "__new__" || selected)
       return this.renderEventEditor(selected || null);
-    const { page, content } = this.page("Timeline", formatDate(state.roleplayNow, true), { label: "Add", callback: () => this.openPocket({ app: "calendar", eventId: "__new__" }) });
+    const { page, content } = this.page("타임라인", formatDate(state.roleplayNow, true), { label: "추가", callback: () => this.openPocket({ app: "calendar", eventId: "__new__" }) });
     const nowCard = el("div", "lp-card");
     const nowField = el("input", "lp-input");
-    nowField.setAttribute("aria-label", isFreeformChat(state.chatId) ? "Session time" : "Roleplay time");
+    nowField.setAttribute("aria-label", isFreeformChat(state.chatId) ? "세션 시간" : "롤플레이 시간");
     nowField.type = "datetime-local";
     nowField.value = dateTimeLocal(state.roleplayNow);
-    const setNow = button(isFreeformChat(state.chatId) ? "Set session time" : "Set roleplay now", "lp-button");
+    const setNow = button(isFreeformChat(state.chatId) ? "세션 시간 설정" : "롤플레이 현재로 설정", "lp-button");
     setNow.addEventListener("click", () => {
       const parsed = new Date(nowField.value);
       if (!Number.isNaN(parsed.getTime()))
         this.send("lumiphone:save_roleplay_time", { roleplayNow: parsed.toISOString(), timezoneOffsetMinutes: new Date().getTimezoneOffset() });
     });
-    const clockSource = state.roleplayClockSource === "manual" ? "Manual" : state.roleplayClockSource === "narrative" ? "Narrative" : "Legacy / fallback";
+    const clockSource = state.roleplayClockSource === "manual" ? "수동" : state.roleplayClockSource === "narrative" ? "서사" : "레거시 / 폴백";
     const clockPrecision = state.roleplayClockPrecision && state.roleplayClockPrecision !== "unknown" ? ` · ${state.roleplayClockPrecision}` : "";
     const clockLabel = state.roleplayClockLabel ? ` · ${state.roleplayClockLabel}` : "";
-    nowCard.append(el("div", "lp-eyebrow", isFreeformChat(state.chatId) ? "Session clock" : "Roleplay clock"), nowField, el("p", "lp-copy", `${clockSource}${clockPrecision}${clockLabel}`), setNow);
-    content.appendChild(disclosure((isFreeformChat(state.chatId) ? "Session clock " : "Story clock ") + "· " + formatTime(state.roleplayNow), nowCard));
+    nowCard.append(el("div", "lp-eyebrow", isFreeformChat(state.chatId) ? "세션 시계" : "롤플레이 시계"), nowField, el("p", "lp-copy", `${clockSource}${clockPrecision}${clockLabel}`), setNow);
+    content.appendChild(disclosure((isFreeformChat(state.chatId) ? "세션 시계 " : "스토리 시계 ") + "· " + formatTime(state.roleplayNow), nowCard));
     const overview = el("div", "lp-timeline-overview");
     overview.append(el("strong", "", String(state.events.filter((event) => !event.completed).length)), el("span", "lp-copy", "open beats"), el("strong", "", String(state.events.filter((event) => event.completed).length)), el("span", "lp-copy", "resolved"));
     content.append(overview);
     if (!isFreeformChat(state.chatId))
-      content.append(this.appReviewControl("timeline-review", "Review recent story", "lumiphone:timeline_review"));
+      content.append(this.appReviewControl("timeline-review", "최근 스토리 검토", "lumiphone:timeline_review"));
     const timeline = el("div", "lp-timeline");
     const events = [...state.events].sort((a, b) => Number(a.completed) - Number(b.completed) || (a.completed ? Date.parse(b.start) - Date.parse(a.start) : Date.parse(a.start) - Date.parse(b.start)));
     let section = "";
     for (const event of events) {
-      const nextSection = event.completed ? "Resolved" : isFreeformChat(state.chatId) ? "In this session" : "In the story";
+      const nextSection = event.completed ? "확정됨" : isFreeformChat(state.chatId) ? "이 세션에서" : "스토리 속";
       if (section !== nextSection) {
         section = nextSection;
         timeline.append(el("h3", "lp-timeline-section", section));
@@ -51855,11 +51855,11 @@ ${body}`;
     return page;
   }
   renderEventEditor(event) {
-    const { page, content } = this.page(event ? "Edit Event" : "New Event", isFreeformChat(this.state?.chatId) ? "Session timeline" : "Roleplay timeline", { label: "Save", callback: () => save() });
+    const { page, content } = this.page(event ? "Edit Event" : "New Event", isFreeformChat(this.state?.chatId) ? "Session timeline" : "Roleplay timeline", { label: "저장", callback: () => save() });
     page.dataset.pocketEventEditor = "true";
     const schedulerSeed = !event || this.pendingEventSuggestion?.suggestion.updateEventId === event.id ? this.pendingEventSuggestion : null;
     const suggestion = schedulerSeed?.suggestion || null;
-    const title = this.field("Title", suggestion?.title || event?.title || "");
+    const title = this.field("제목", suggestion?.title || event?.title || "");
     const lane = this.field("Timeline lane", event?.lane || (suggestion ? "Plans" : "Main timeline"));
     const whenKindLabel = el("label", "lp-label", "Time precision");
     const whenKind = el("select", "lp-select");
