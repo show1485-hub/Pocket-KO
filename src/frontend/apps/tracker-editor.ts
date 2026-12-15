@@ -68,15 +68,15 @@ export function trackerEditor(host: TrackerViewHost, current: PhoneTracker | nul
   modeHelp.setAttribute('aria-live', 'polite')
   mode.field.append(modeHelp)
   const modelPrompt = el('textarea', 'lp-textarea'); modelPrompt.maxLength = 2000; modelPrompt.value = source.modelPrompt || ''; modelPrompt.placeholder = '단서를 발견하면 1 증가. 미스터리가 풀리면 초기화.'
-  const promptField = fieldBlock('지시', modelPrompt, 'Tell the model when and how to update this tracker. Leave blank to use the default story rules.')
-  const jev = sectionBlock('트래커 저지', 'Estimates this value from recent story messages. Uncertain answers keep the current value.')
+  const promptField = fieldBlock('지시', modelPrompt, '이 트래커를 언제 어떻게 업데이트할지 모델에게 알려주세요. 비워두면 기본 이야기 규칙을 써요.')
+  const jev = sectionBlock('트래커 저지', '최근 이야기 메시지에서 이 값을 추정해요. 불확실한 답은 현재 값을 유지해요.')
   const question = el('textarea', 'lp-textarea'); question.maxLength = 240; question.value = source.jev?.question || `What is the current ${source.label.toLowerCase()}?`; question.placeholder = '이 대상에 대해 구체적 질문 하나를 하세요.'
   const confidence = el('input', 'lp-input'); confidence.type = 'number'; confidence.min = '0'; confidence.max = '1'; confidence.step = '.05'; confidence.value = String(source.jev?.minConfidence ?? .65)
   const levels = el('textarea', 'lp-textarea'); levels.value = (source.jev?.levels.length ? source.jev.levels : [{ value: source.min, label: source.bands[0]?.label || '낮음' }, { value: (source.min + source.max) / 2, label: source.bands[Math.floor(source.bands.length / 2)]?.label || '보통' }, { value: source.max, label: source.bands.at(-1)?.label || '높음' }]).map(level => `${level.value} | ${level.label}`).join('\n')
   const levelField = fieldBlock('채점 기준', levels, '2–10 levels, low to high: value | description. Describe what each level looks like in the story.')
   jev.body.append(fieldBlock('질문', question), levelField, fieldBlock('최소 신뢰도', confidence, '0–1. TypeSafe uses provider confidence; LLM confidence is an estimate.'))
   const visible = el('input'); visible.type = 'checkbox'; visible.checked = source.visibleToModel
-  const visibleField = controlRow('모델 맥락에 포함', visible, 'Story updates allow the model to change this tracker. Other modes keep it read-only.')
+  const visibleField = controlRow('모델 맥락에 포함', visible, 'Story 업데이트는 모델이 이 트래커를 바꾸게 허용해요. 다른 모드는 읽기 전용으로 유지해요.')
   const valueField = fieldBlock('시작 값', value)
   const stateFields = el('div', 'lp-tracker-config-fields'); stateFields.append(fieldBlock('허용 상태', states, '한 줄에 상태 하나.'), state.field)
   const basic = sectionBlock('기본 요소')

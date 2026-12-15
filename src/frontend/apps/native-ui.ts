@@ -33,18 +33,18 @@ export function form(h:NativeHost,title:string,fields:HTMLElement[],submitLabel:
   form.append(...fields,submit);form.onsubmit=event=>{event.preventDefault();if(h.busy)return;send(Object.fromEntries(new FormData(form).entries()) as Record<string,string>)};root.append(form);return root
 }
 export function conversations(h:NativeHost,key='recipient'):HTMLLabelElement {
-  return select(h,key,'Send to',[['','Choose a conversation'],...h.state.conversations.filter(c=>!c.archived&&conversationVisibleOnDevice(h.state,c,h.state.pocketPersonaActorId)).map(c=>[c.id,c.title] as [string,string])])
+  return select(h,key,'보낼 대상',[['','대화 선택'],...h.state.conversations.filter(c=>!c.archived&&conversationVisibleOnDevice(h.state,c,h.state.pocketPersonaActorId)).map(c=>[c.id,c.title] as [string,string])])
 }
 const refresh=(h:NativeHost,action:string,data:Record<string,any>={})=>h.action(h.app,action,data)
 export function webData(h:NativeHost):PocketBrowser {return h.ui.private&&h.app==='browser'?h.ui.privateBrowser||{pages:[],places:[],tabs:[],activeTab:'',history:[],bookmarks:[],quizzes:[]}:nativeFor(h.state).browser}
 export function webAction(h:NativeHost,action:string,data:Record<string,any>={}):void {refresh(h,action,{...data,private:h.app==='browser'&&h.ui.private})}
-export function shareWeb(h:NativeHost,root:HTMLElement,id:string):void {const recipient=conversations(h,'web-recipient');root.append(recipient,act('Share in conversation',()=>webAction(h,'share',{id,conversationId:h.ui.drafts['web-recipient']})))}
+export function shareWeb(h:NativeHost,root:HTMLElement,id:string):void {const recipient=conversations(h,'web-recipient');root.append(recipient,act('대화에서 공유',()=>webAction(h,'share',{id,conversationId:h.ui.drafts['web-recipient']})))}
 export function quiz(h:NativeHost,root:HTMLElement,value:PocketQuiz):void {
   const result=quizResult(value),intro=card(value.title,value.summary);root.append(intro)
   const form=el('form','lp-native-form'),answers=h.ui.quizAnswers[value.id]||(h.ui.quizAnswers[value.id]=value.answers?[...value.answers]:[])
   value.questions.forEach((q,i)=>{const group=el('fieldset','lp-quiz-question');group.append(el('legend','',`${i+1}. ${q.text}`));q.choices.forEach((choice,j)=>{const row=el('label','lp-native-choice'),control=el('input');control.type='radio';control.name=`quiz-${value.id}-${i}`;control.value=String(j);control.checked=answers[i]===j;control.onchange=()=>{answers[i]=j};row.append(control,el('span','',choice.text));group.append(row)});form.append(group)})
-  const finish=button('See my result','lp-button lp-button-primary');finish.type='submit';finish.disabled=h.busy;form.append(finish);form.onsubmit=e=>{e.preventDefault();webAction(h,'quiz_answer',{id:value.id,answers:[...answers]})};root.append(form)
+  const finish=button('내 결과 보기','lp-button lp-button-primary');finish.type='submit';finish.disabled=h.busy;form.append(finish);form.onsubmit=e=>{e.preventDefault();webAction(h,'quiz_answer',{id:value.id,answers:[...answers]})};root.append(form)
   if(result){const resultCard=card(result.title,result.text);resultCard.classList.add('lp-quiz-result');shareWeb(h,resultCard,value.id);root.append(resultCard)}
-  const contacts=select(h,'quiz-contact','Try it with a contact',[['','Choose a contact'],...h.state.contacts.filter(c=>!hiddenDatingContact(h.state,c.id)).map(c=>[c.id,c.name] as [string,string])]);root.append(contacts,act('Ask them to take the quiz',()=>webAction(h,'quiz_partner',{id:value.id,contactId:h.ui.drafts['quiz-contact']})))
+  const contacts=select(h,'quiz-contact','연락처와 함께 해보기',[['','연락처 선택'],...h.state.contacts.filter(c=>!hiddenDatingContact(h.state,c.id)).map(c=>[c.id,c.name] as [string,string])]);root.append(contacts,act('퀴즈를 풀어달라고 하기',()=>webAction(h,'quiz_partner',{id:value.id,contactId:h.ui.drafts['quiz-contact']})))
   if(value.partner){const partnerResult=quizResult(value,value.partner.answers);root.append(card(`${value.partner.name} · ${partnerResult?.title||'Result'}`,partnerResult?.text||''))}
 }

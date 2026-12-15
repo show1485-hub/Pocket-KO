@@ -79,7 +79,7 @@ function contactEditor(host: ContactsViewHost, contact: PocketContact | null, dr
   const phoneProfile = contact?.phoneProfile || draft?.phoneProfile || { personality: '', appearance: '', textingStyle: '' }
   const personality = el('textarea', 'lp-textarea'); personality.placeholder = '성격 — 대화를 형성하는 안정적 특성'; personality.maxLength = 600; personality.value = phoneProfile.personality
   const appearance = el('textarea', 'lp-textarea'); appearance.placeholder = '최소 외형 — 알아볼 디테일 몇 개만'; appearance.maxLength = 360; appearance.value = phoneProfile.appearance
-  const textingStyle = el('textarea', 'lp-textarea'); textingStyle.placeholder = 'Texting quirks — casing, punctuation, slang/register, emoji/kaomoji habits, fragmentation…'; textingStyle.maxLength = 600; textingStyle.value = phoneProfile.textingStyle
+  const textingStyle = el('textarea', 'lp-textarea'); textingStyle.placeholder = '문자 습관 — 대소문자, 문장부호, 슬랭/말투, 이모지·카오모지 습관, 문장 쪼개기…'; textingStyle.maxLength = 600; textingStyle.value = phoneProfile.textingStyle
   const sceneNote = el('textarea', 'lp-textarea'); sceneNote.placeholder = '현재 장면 메모 — 일시 상태·목적·여기 있는 이유'; sceneNote.maxLength = 600; sceneNote.value = contact?.sceneNote || ''
   const accent = el('input', 'lp-color-input'); accent.type = 'color'; accent.value = /^#[0-9a-f]{6}$/i.test(contact?.accent || draft?.accent || '') ? (contact?.accent || draft!.accent) : '#8b7dff'
   const colorRow = controlRow('연락처 색', accent)
@@ -168,7 +168,7 @@ function contactEditor(host: ContactsViewHost, contact: PocketContact | null, dr
     fieldBlock('압축 프로필', description, '안정적 정체성·역할·관계 요약.'),
     fieldBlock('성격', personality, '대화를 형성하는 안정적 사회·기질 특성.'),
     fieldBlock('최소 외형', appearance, '문자에서 가끔 언급할 만한 알아볼 디테일만.'),
-    fieldBlock('문자 습관', textingStyle, 'Casing, punctuation, slang/register, dialect when established, emoji or kaomoji habits, abbreviations, and message rhythm.'),
+    fieldBlock('문자 습관', textingStyle, '대소문자, 문장부호, 슬랭/말투, 확립된 경우 방언, 이모지·카오모지 습관, 약어, 메시지 리듬.'),
     fieldBlock('현재 장면 메모', sceneNote, '일시 상태·목적·여기 있는 이유.'),
     colorRow, colorModeLabel, relationshipLabel, talkRow, fragmentRow,
     sceneRow, pinRow, relevantRow, remoteRow, ambientHereRow,
@@ -275,11 +275,11 @@ export function renderContactsView(host: ContactsViewHost): HTMLDivElement {
     }
     presence.append(presenceControls)
     if (host.state.chatId.startsWith('_freeform_')) {
-      presence.append(el('p', 'lp-copy', 'Ambient chats are session-bound in Freeform. Use Settings → Freeform to enroll or silence this whole session.'))
+      presence.append(el('p', 'lp-copy', '앰비언트 채팅은 Freeform에서 세션에 묶여요. 이 세션 전체를 등록하거나 끄려면 Settings → Freeform을 쓰세요.'))
     } else {
       const ambient = el('input'); ambient.type = 'checkbox'; ambient.checked = contact.messagingPolicy.ambientEnabled === true
       ambient.addEventListener('change', () => host.send('lumiphone:set_ambient_contact', { contactId: contact.id, enabled: ambient.checked }))
-      presence.append(controlRow('앰비언트 채팅', ambient), el('p', 'lp-copy', 'Let this profile independently start DMs and scheduled notifications for this Pocket conversation. Other contacts stay out unless you enable them too.'))
+      presence.append(controlRow('앰비언트 채팅', ambient), el('p', 'lp-copy', '이 프로필이 이 Pocket 대화에서 독립적으로 DM과 예약 알림을 시작하게 해요. 다른 연락처는 따로 켜지 않는 한 참여하지 않아요.'))
     }
     presence.append(el('p', 'lp-copy', '지금 위치를 바로잡으세요. 이후 스토리 업데이트로 바뀔 수 있어요.'))
     const message = button('메시지')

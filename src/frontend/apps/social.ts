@@ -162,7 +162,7 @@ export function renderSocial(host: SocialViewHost): HTMLDivElement {
   if (app === 'discord') {
     const appearance = sectionBlock('모양', '대화를 둘 곳을 고르세요.'), label = el('label', 'lp-field'), select = el('select', 'lp-select')
     label.append(el('span', '', 'Discord 테마'), select)
-    for (const [value, title] of [['gray', 'Discord gray'], ['amoled', 'AMOLED'], ['gradient', 'Custom gradient']] as const) { const option = el('option', '', title); option.value = value; option.selected = (world.preferences?.[owner]?.discordTheme || 'gray') === value; select.append(option) }
+    for (const [value, title] of [['gray', 'Discord 회색'], ['amoled', 'AMOLED'], ['gradient', '커스텀 그라데이션']] as const) { const option = el('option', '', title); option.value = value; option.selected = (world.preferences?.[owner]?.discordTheme || 'gray') === value; select.append(option) }
     select.disabled = Boolean(ui.pending); select.dataset.socialFocus = 'Discord 테마'; select.onchange = () => { ui.settingsFocus = 'Discord 테마'; host.request({ action: 'preferences', app, discordTheme: select.value as 'gray'|'amoled'|'gradient' }) }; appearance.body.append(label)
     if (world.preferences?.[owner]?.discordTheme === 'gradient') { const customize = actionButton('테마 그라데이션 편집', 'Discord 테마 그라데이션 편집', () => discordGradientEditor(customize, world.preferences?.[owner]?.discordGradient || ['#302659','#171d37'], colors => { ui.settingsFocus = 'Discord 테마 그라데이션 편집'; host.request({ action: 'preferences', app, discordTheme: 'gradient', gradient: colors }) }, 'Discord 테마 그라데이션')); appearance.body.append(customize) }
     settings.insertBefore(appearance.section, scheduleSection.section)
@@ -255,7 +255,7 @@ export function renderSocial(host: SocialViewHost): HTMLDivElement {
     if (!nav) create.append(actionButton('채널로', 'Discord 채널로', () => { ui.serverOpen = false; ui.focusChannels = true; host.render() }))
     create.append(el('h2', '', '서버 만들기'), el('p', 'lp-copy', '커뮤니티에 이름과 이야기할 공간 몇 개를 주세요.'))
     const form = el('form', 'lp-social-compose'); form.setAttribute('aria-label', 'Discord 서버 만들기 양식')
-    for (const [key, label, placeholder] of [['serverName', '서버 이름', 'The midnight club'], ['serverTopic', '무엇에 관한 건가요?', 'A place for…'], ['serverChannels', '채널, 쉼표로 구분', 'general, off-topic, pictures']] as const) {
+    for (const [key, label, placeholder] of [['serverName', '서버 이름', '미드나잇 클럽'], ['serverTopic', '무엇에 관한 건가요?', 'A place for…'], ['serverChannels', '채널, 쉼표로 구분', 'general, off-topic, pictures']] as const) {
       const field = el('label', 'lp-social-field'), input = el('input', 'lp-input'); field.append(el('span', '', label), input); input.value = ui[key] || ''; input.placeholder = placeholder; input.maxLength = key === 'serverName' ? 80 : 240; input.required = key !== 'serverTopic'; input.disabled = Boolean(ui.pending); input.oninput = () => { ui[key] = input.value }; input.dataset.socialFocus = key; if (key === 'serverName') serverNameInput = input; form.append(field)
     }
     const submit = button('서버 만들기', 'lp-social-button'); submit.type = 'submit'; submit.disabled = Boolean(ui.pending || ui.imageBusy)
@@ -283,7 +283,7 @@ export function renderSocial(host: SocialViewHost): HTMLDivElement {
   if (app === 'tumblr') {
     const palette = el('details', 'lp-tumblr-palettes'), summary = el('summary', '', '팔레트'); palette.open = Boolean(ui.paletteOpen); summary.onclick = () => { ui.paletteOpen = !palette.open }
     const options = el('div', 'lp-tumblr-palette-options'); options.setAttribute('role', 'group'); options.setAttribute('aria-label', 'Tumblr 팔레트')
-    const names = { 'goth-rave': 'Goth Rave', 'true-blue': 'True Blue', 'dark-mode': '다크 모드', pride: 'Pride' }
+    const names = { 'goth-rave': '고스 레이브', 'true-blue': '트루 블루', 'dark-mode': '다크 모드', pride: 'Pride' }
     for (const theme of TUMBLR_THEMES) { const choice = actionButton(names[theme], names[theme], () => host.request({ action: 'preferences', app, theme })); choice.dataset.palette = theme; choice.setAttribute('aria-pressed', String(socialTumblrTheme(world, owner) === theme)); options.append(choice) }
     const appearance = sectionBlock('모양', 'Tumblr 팔레트를 고르세요.'); appearance.body.append(options); settings.append(appearance.section)
   }

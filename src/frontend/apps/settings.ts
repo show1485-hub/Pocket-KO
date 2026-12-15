@@ -181,7 +181,7 @@ function appearance(host: SettingsViewHost): HTMLDivElement {
     const option = el('option', '', label); option.value = value; option.selected = (settings.inlineAppearance || 'cards') === value; inline.append(option)
   }
   inline.addEventListener('change', () => commit(next => { next.inlineAppearance = inline.value === 'phone' ? 'phone' : 'cards' }))
-  content.append(fieldBlock('산문 속 폰 이벤트', inline), el('p', 'lp-copy', 'Choose compact scene cards or a miniature phone. This does not change who can write your character.'))
+  content.append(fieldBlock('산문 속 폰 이벤트', inline), el('p', 'lp-copy', '간결한 장면 카드나 미니 전화 중에서 고르세요. 당신 캐릭터를 쓸 수 있는 주체는 바뀌지 않아요.'))
   const themeRow = el('div', 'lp-theme-grid')
   for (const [name, wallpaper] of [['midnight', 'moonrise'], ['porcelain', 'coastal'], ['rose', 'sunset'], ['forest', 'forest'], ['pink', 'pink-hearts'], ['custom', '']] as const) {
     const dot = button('', 'lp-theme-preview'); dot.title = name === 'rose' ? '선셋' : name; dot.dataset.theme = name; dot.setAttribute('aria-label', ({ midnight: '블랙·바이올렛 팔레트', porcelain: '라이트 뉴트럴 팔레트', rose: '부드러운 오렌지 강조의 선셋 팔레트', forest: '블랙·민트 팔레트', pink: '버블껌 핑크 팔레트', custom: '커스텀 팔레트' })[name])
@@ -213,7 +213,7 @@ function appearance(host: SettingsViewHost): HTMLDivElement {
     ...(settings.independentUiScale?[]:[presets]),
     independent,
     ...(settings.independentUiScale ? [slider('모바일 인터페이스 크기',settings.mobileUiScale,.7,1.3,.05,value=>`${Math.round(value*100)}%`,value=>commit(next=>{next.mobileUiScale=value})),slider('데스크톱 인터페이스 크기',settings.desktopUiScale,.7,1.3,.05,value=>`${Math.round(value*100)}%`,value=>commit(next=>{next.desktopUiScale=value}))] : []),
-    ...(settings.independentUiScale?[]:[slider('인터페이스 크기', settings.uiScale, .7, 1.3, .05, (value) => `${Math.round(value * 100)}%`, (value) => commit((next) => { next.uiScale = value }), 'Scales Pocket primitives and density on desktop and mobile. It never shrinks the mobile viewport.')]),
+    ...(settings.independentUiScale?[]:[slider('인터페이스 크기', settings.uiScale, .7, 1.3, .05, (value) => `${Math.round(value * 100)}%`, (value) => commit((next) => { next.uiScale = value }), '데스크톱과 모바일에서 Pocket 요소와 밀도를 조정해요. 모바일 뷰포트를 줄이지는 않아요.')]),
     slider('데스크톱 폰 오프셋', settings.desktopPhoneOffset, 0, 160, 4, value => `${value}px`, value => commit(next => { next.desktopPhoneOffset = value }, { resize: true }), '데스크톱 폰과 도킹 가장자리 사이에 여백을 추가해요.'),
     slider('데스크톱 폰 크기', settings.handsetScale, .8, 1.25, .05, (value) => `${Math.round(value * 100)}%`, (value) => commit((next) => { next.handsetScale = value }, { resize: true }), '데스크톱의 물리 9:18.4 핸드셋에만 적용돼요.'),
   )
@@ -229,8 +229,8 @@ function appearance(host: SettingsViewHost): HTMLDivElement {
   dockSide.value = settings.desktopDockSide
   dockSide.addEventListener('change', () => commit(next => { next.desktopDockSide = dockSide.value === 'right' ? 'right' : 'left' }))
   content.append(fieldBlock('데스크톱 폰 위치', dockSide), el('p', 'lp-copy', '데스크톱 핸드셋이 채팅의 어느 쪽에 열릴지 선택해요. 모바일은 전체화면 유지.'))
-  const scrolling = toggle('네이티브 터치 스크롤', resolvePocketTouchScrollMode(settings.nativeTouchScrollMode) === 'native', (value) => commit((next) => { next.nativeTouchScrollMode = value ? 'native' : 'guarded' }), 'On by default on iPhone. Turn off to restore the scroll guard. Requires the Lumiverse Spindle touch scroll API; this choice can be saved before the mobile widget opens.')
-  const custom = el('section', 'lp-card lp-settings-section'); custom.append(el('div', 'lp-eyebrow', '고급 커스텀 CSS'), el('p', 'lp-copy', 'Scoped separately to this Pocket surface and its inline artifacts. Stable hooks include data-pocket-app, data-pocket-thread, data-message-id, data-settings-category, and data-setting.'))
+  const scrolling = toggle('네이티브 터치 스크롤', resolvePocketTouchScrollMode(settings.nativeTouchScrollMode) === 'native', (value) => commit((next) => { next.nativeTouchScrollMode = value ? 'native' : 'guarded' }), 'iPhone에서 기본 켜짐이에요. 끄면 스크롤 가드가 복원돼요. Lumiverse Spindle 터치 스크롤 API가 필요해요; 이 선택은 모바일 위젯이 열리기 전에 저장할 수 있어요.')
+  const custom = el('section', 'lp-card lp-settings-section'); custom.append(el('div', 'lp-eyebrow', '고급 커스텀 CSS'), el('p', 'lp-copy', '이 Pocket 화면과 인라인 아티팩트에 별도로 적용돼요. 안정적인 훅으로 data-pocket-app, data-pocket-thread, data-message-id, data-settings-category, data-setting이 있어요.'))
   const css = el('textarea', 'lp-textarea lp-code-input'); css.value = settings.customCss; css.placeholder = '.lp-bubble { border-radius: 12px; }'; css.addEventListener('input', () => commit((next) => { next.customCss = css.value }, { persist: false }))
   const apply = button('커스텀 CSS 적용', 'lp-button'); apply.addEventListener('click', () => commit((next) => { next.customCss = css.value }))
   custom.append(css, apply)
@@ -359,8 +359,8 @@ function persona(host: SettingsViewHost): HTMLDivElement {
     if (!Array.from(base.options).some(o=>o.value===baseId)) base.append(new Option(session.personaName,baseId))
     base.value=baseId; base.dataset.appearanceScope='base'
     base.onchange=()=>host.send('lumiphone:freeform_appearance',{basePersonaId:base.value,independent:session.independentStyling===true})
-    content.append(fieldBlock('기본 페르소나 스타일',base,'Shared styling follows this Persona ID. Editing it updates every phone following the same base.'))
-    const independent=toggle('세션 스타일 독립',session.independentStyling===true,value=>host.send('lumiphone:freeform_appearance',{basePersonaId:base.value,independent:value}),'Decouple this session’s theme, wallpapers, and CSS from the base Persona. Turn off to follow the base again.')
+    content.append(fieldBlock('기본 페르소나 스타일',base,'공유 스타일은 이 Persona ID를 따라요. 편집하면 같은 기본을 따르는 모든 전화가 업데이트돼요.'))
+    const independent=toggle('세션 스타일 독립',session.independentStyling===true,value=>host.send('lumiphone:freeform_appearance',{basePersonaId:base.value,independent:value}),'이 세션의 테마·배경화면·CSS를 기본 Persona에서 분리해요. 끄면 다시 기본을 따라요.')
     independent.querySelector('button')!.dataset.appearanceScope='independent';content.append(independent)
   }
   const current = host.draft.personaAppearance[active.id] || {
@@ -398,23 +398,23 @@ function messages(host: SettingsViewHost): HTMLDivElement {
   let settings = clone(host.draft); const commit = (mutate: (next: DevicePreferences) => void) => { const next = clone(settings); mutate(next); settings = normalizePreferences(next); host.update(settings) }
   const { page, content } = host.page('Messages', '생성·맥락 브릿지')
   const voice = el('section', 'lp-card lp-settings-section')
-  voice.append(el('div', 'lp-eyebrow', '미디어'), toggle('캐릭터 음성 메시지 허용', settings.voiceMessages !== false, value => commit(next => { next.voiceMessages = value }), 'Characters may send a voice message with a readable transcript. Tap Play to hear it with your chosen TTS.'))
+  voice.append(el('div', 'lp-eyebrow', '미디어'), toggle('캐릭터 음성 메시지 허용', settings.voiceMessages !== false, value => commit(next => { next.voiceMessages = value }), '캐릭터가 읽을 수 있는 스크립트와 함께 음성 메시지를 보낼 수 있어요. Play를 눌러 선택한 TTS로 들어보세요.'))
   voice.append(ttsSettings(() => settings, commit, host.onCleanup))
-  voice.append(toggle('캐릭터 사진 생성 허용', settings.characterPictures === true, value => commit(next => { next.characterPictures = value }), 'Characters may generate and send photos in direct and group chats. Uses your Camera image generation connection.'))
+  voice.append(toggle('캐릭터 사진 생성 허용', settings.characterPictures === true, value => commit(next => { next.characterPictures = value }), '캐릭터가 1:1·그룹 채팅에서 사진을 생성해 보낼 수 있어요. 당신의 Camera 이미지 생성 연결을 써요.'))
   content.append(voice)
-  const replies = el('section', 'lp-card lp-settings-section'); replies.append(el('div', 'lp-eyebrow', '답장 동작'), toggle('사용자 DM 후 답장 결정', settings.autoReplyAfterSend, (value) => commit((next) => { next.autoReplyAfterSend = value })), el('p', 'lp-copy', 'When someone is on the way, 20 seconds without typing or a new phone message continues the main roleplay. Continue to arrival starts it immediately; idle time does not mark them Here.'))
-  const cadence = el('select', 'lp-select'); for (const [value, label] of [['instant', '즉시'], ['quick', '빠르게'], ['natural', '자연스럽게'], ['relaxed', '느긋하게']] as const) { const option = el('option', '', label); option.value = value; option.selected = settings.replyCadence === value; cadence.appendChild(option) }; cadence.addEventListener('change', () => commit((next) => { next.replyCadence = cadence.value as DevicePreferences['replyCadence'] })); replies.append(fieldBlock('보내는 메시지 유예', cadence), el('p', 'lp-copy', 'Messages sent during this window form one burst and receive one reply decision. Typing or focusing the composer holds the decision.'))
-  const ambient = el('select', 'lp-select'); for (const [value, label] of [['off', '끔'], ['sparse', '희소'], ['normal', '보통']] as const) { const option = el('option', '', label); option.value = value; option.selected = settings.ambientMessaging === value; ambient.appendChild(option) }; ambient.addEventListener('change', () => commit((next) => { next.ambientMessaging = ambient.value as DevicePreferences['ambientMessaging'] })); replies.append(fieldBlock('앰비언트 메시지', ambient), el('p', 'lp-copy', 'Controls how eager enrolled ambient chats are. In normal roleplay, opt a specific profile in from Contacts under Here/Away; in Freeform, opt the whole session in under Settings → Freeform. Sparse is conservative with longer cooldowns; Normal allows ordinary check-ins, follow-ups, questions, memes, and chatter.'))
+  const replies = el('section', 'lp-card lp-settings-section'); replies.append(el('div', 'lp-eyebrow', '답장 동작'), toggle('사용자 DM 후 답장 결정', settings.autoReplyAfterSend, (value) => commit((next) => { next.autoReplyAfterSend = value })), el('p', 'lp-copy', '누군가 오는 중일 때, 입력이나 새 전화 메시지 없이 20초가 지나면 메인 롤플레이가 이어져요. ‘Continue to arrival’은 즉시 시작해요; 유휴 시간은 그들을 Here로 표시하지 않아요.'))
+  const cadence = el('select', 'lp-select'); for (const [value, label] of [['instant', '즉시'], ['quick', '빠르게'], ['natural', '자연스럽게'], ['relaxed', '느긋하게']] as const) { const option = el('option', '', label); option.value = value; option.selected = settings.replyCadence === value; cadence.appendChild(option) }; cadence.addEventListener('change', () => commit((next) => { next.replyCadence = cadence.value as DevicePreferences['replyCadence'] })); replies.append(fieldBlock('보내는 메시지 유예', cadence), el('p', 'lp-copy', '이 시간 동안 보낸 메시지는 하나의 묶음이 되어 하나의 답장 결정을 받아요. 입력하거나 입력창에 포커스하면 결정이 보류돼요.'))
+  const ambient = el('select', 'lp-select'); for (const [value, label] of [['off', '끔'], ['sparse', '희소'], ['normal', '보통']] as const) { const option = el('option', '', label); option.value = value; option.selected = settings.ambientMessaging === value; ambient.appendChild(option) }; ambient.addEventListener('change', () => commit((next) => { next.ambientMessaging = ambient.value as DevicePreferences['ambientMessaging'] })); replies.append(fieldBlock('앰비언트 메시지', ambient), el('p', 'lp-copy', '등록된 앰비언트 채팅이 얼마나 적극적인지 조절해요. 일반 롤플레이에서는 Contacts의 Here/Away에서 특정 프로필을 참여시키고, Freeform에서는 Settings → Freeform에서 세션 전체를 참여시키세요. Sparse는 쿨다운이 길어 보수적이고; Normal은 일반적인 안부·후속·질문·밈·잡담을 허용해요.'))
   const ambientInterval = el('input', 'lp-input'); ambientInterval.type = 'number'; ambientInterval.min = '1'; ambientInterval.max = '240'; ambientInterval.step = '1'; ambientInterval.value = String(settings.ambientScheduleMinutes); ambientInterval.setAttribute('aria-label', '앰비언트 확인 간격 (분)'); ambientInterval.disabled = settings.ambientMessaging === 'off' || !settings.ambientScheduleEnabled; ambientInterval.addEventListener('change', () => { const value = Math.min(240, Math.max(1, Math.round(Number(ambientInterval.value) || 30))); ambientInterval.value = String(value); commit((next) => { next.ambientScheduleMinutes = value }) })
-  const ambientScheduler = toggle('예약된 앰비언트 확인', settings.ambientScheduleEnabled, (value) => { commit((next) => { next.ambientScheduleEnabled = value }); ambientInterval.disabled = ambient.value === 'off' || !value }, 'Master clock for enrolled ambient profiles and Freeform sessions. Enrolled scopes keep their own timers even when their Pocket thread is not open. Each due check reaches the model once; it may still decide nobody should text.'); ambient.addEventListener('change', () => { ambientInterval.disabled = ambient.value === 'off' || !settings.ambientScheduleEnabled }); replies.append(ambientScheduler, fieldBlock('앰비언트 확인 간격 (실제 분)', ambientInterval))
-  replies.append(toggle('턴 후 동기화 상태 표시', settings.showReconciliationStatus, (value) => commit((next) => { next.showReconciliationStatus = value }), 'Cosmetic only. Pocket still reconciles world state after eligible roleplay turns when this is hidden.'))
+  const ambientScheduler = toggle('예약된 앰비언트 확인', settings.ambientScheduleEnabled, (value) => { commit((next) => { next.ambientScheduleEnabled = value }); ambientInterval.disabled = ambient.value === 'off' || !value }, '등록된 앰비언트 프로필과 Freeform 세션의 마스터 시계예요. 등록된 범위는 Pocket 스레드가 열려 있지 않아도 자체 타이머를 유지해요. 각 예정된 확인은 모델에 한 번 도달해요; 그래도 아무도 문자하지 않기로 결정할 수 있어요.'); ambient.addEventListener('change', () => { ambientInterval.disabled = ambient.value === 'off' || !settings.ambientScheduleEnabled }); replies.append(ambientScheduler, fieldBlock('앰비언트 확인 간격 (실제 분)', ambientInterval))
+  replies.append(toggle('턴 후 동기화 상태 표시', settings.showReconciliationStatus, (value) => commit((next) => { next.showReconciliationStatus = value }), '외형만 바꿔요. 이걸 숨겨도 Pocket은 적격 롤플레이 턴 후 세계 상태를 계속 조정해요.'))
   const context = el('section', 'lp-card lp-settings-section'); context.append(el('div', 'lp-eyebrow', '롤플레이 맥락'))
   const mode = el('select', 'lp-select'); for (const [value, label] of [['off', '끔'], ['recent', 'Recent RP'], ['story', '스토리 맥락'], ['smart', 'Smart']] as const) { const option = el('option', '', label); option.value = value; option.selected = settings.roleplayContextMode === value; mode.appendChild(option) }; mode.addEventListener('change', () => commit((next) => { next.roleplayContextMode = mode.value as DevicePreferences['roleplayContextMode'] }))
   const explanations: Record<string, string> = {
     off: '꺼짐 — 폰 답장은 압축 액터 정체성과 Pocket 스레드만 사용해요.',
     recent: 'Recent RP — 확정된 Lumiverse 기록의 제한된 끝부분을 포함해요.',
-    story: 'Story — includes Pocket timeline, trackers, weather, and pinned notes without transcript lines.',
-    smart: 'Smart — combines Story with Recent RP when the conversation or current scene makes it relevant.',
+    story: 'Story — 대화 기록 줄 없이 Pocket 타임라인·트래커·날씨·고정 노트를 포함해요.',
+    smart: 'Smart — 대화나 현재 장면이 관련될 때 Story와 Recent RP를 결합해요.',
   }
   const explanation = el('p', 'lp-copy', explanations[settings.roleplayContextMode]); mode.addEventListener('change', () => { explanation.textContent = explanations[mode.value] })
   const previewSelect = el('select', 'lp-select')
@@ -471,15 +471,15 @@ function generation(host: SettingsViewHost): HTMLDivElement {
     if (!tokenLimit.checkValidity()) { tokenLimit.reportValidity(); return }
     commit(next => { next.generationConnectionMaxTokens = { ...next.generationConnectionMaxTokens }; if (tokenLimit.value.trim()) next.generationConnectionMaxTokens[activeConnectionId] = Number(tokenLimit.value); else delete next.generationConnectionMaxTokens[activeConnectionId] })
   }
-  const tokenHelp = el('p', 'lp-copy', 'Saved for this connection. Includes hidden thinking tokens, even when reasoning is Off. Blank keeps Pocket’s task defaults.'); tokenHelp.id = 'lp-generation-token-help'; tokenLimit.setAttribute('aria-describedby', tokenHelp.id)
+  const tokenHelp = el('p', 'lp-copy', '이 연결에 저장돼요. 추론이 Off여도 숨겨진 사고 토큰을 포함해요. 비워두면 Pocket의 작업 기본값을 유지해요.'); tokenHelp.id = 'lp-generation-token-help'; tokenLimit.setAttribute('aria-describedby', tokenHelp.id)
   card.append(fieldBlock('출력 토큰 한도', tokenLimit), tokenHelp)
   const reasoning = el('select', 'lp-select')
   for (const [value, label] of POCKET_REASONING_OPTIONS) { const option = el('option', '', label); option.value = value; reasoning.append(option) }
   reasoning.value = settings.reasoningEffort || 'off'
   reasoning.addEventListener('change', () => commit(next => { next.reasoningEffort = reasoning.value as DevicePreferences['reasoningEffort'] }))
-  card.append(fieldBlock('추론 강도', reasoning, 'Applies to Pocket text generation, including Messages and Lumistry chats. Off or Low helps keep short replies within their output budget. Provider support varies. Lumistry profile authoring has separate controls.'))
+  card.append(fieldBlock('추론 강도', reasoning, 'Messages와 Lumistry 채팅을 포함한 Pocket 텍스트 생성에 적용돼요. Off나 Low는 짧은 답장을 출력 예산 안에 유지하는 데 도움돼요. 제공자 지원은 다를 수 있어요. Lumistry 프로필 작성은 별도 제어가 있어요.'))
   const samplers = el('div', 'lp-settings-section')
-  samplers.append(el('p', 'lp-copy', 'Overrides apply to Pocket text generation in either mode. Default keeps existing generation settings. Provider support varies.'))
+  samplers.append(el('p', 'lp-copy', '재정의는 두 모드 모두에서 Pocket 텍스트 생성에 적용돼요. Default는 기존 생성 설정을 유지해요. 제공자 지원은 다를 수 있어요.'))
   const refreshers: Array<() => void> = []
   const hints: Record<string, number> = { temperature: 1, top_p: 0.95, top_k: 0, min_p: 0, frequency_penalty: 0, presence_penalty: 0, repetition_penalty: 0 }
   for (const [key, label, min, max, step] of SAMPLER_FIELDS) {
@@ -514,7 +514,7 @@ function camera(host: SettingsViewHost): HTMLDivElement {
     const next = clone(settings); next.useSwarmProfile = value; settings = next; host.update(next, { persist: false }); host.send('lumiphone:save_preferences', { preferences: next })
   }))
   const characterPositive = toggle('캐릭터 positive 베이스 포함', settings.includeStudioCharacterPositive, (value) => commit(next => { next.includeStudioCharacterPositive = value }))
-  const characterPositiveHelp = el('p', 'lp-copy', 'Pocket only. Adds the bound Studio character positive prompt to character-bearing Pocket photos without changing Studio’s own auto-print setting.')
+  const characterPositiveHelp = el('p', 'lp-copy', 'Pocket 전용. Studio 자체 auto-print 설정을 바꾸지 않고, 바인딩된 Studio 캐릭터 포지티브 프롬프트를 캐릭터가 있는 Pocket 사진에 추가해요.')
   const status = el('p', 'lp-copy', host.swarmProfile?.status === 'connected' ? `Connected · ${host.swarmProfile.checkpoint || 'profile macros resolved'}` : host.swarmProfile?.status === 'error' ? `Error · ${host.swarmProfile.error}` : host.swarmProfile?.status === 'disabled' ? 'Swarm 프로필 동기화가 꺼져 있어요.' : '이 캐릭터/페르소나에서 Swarm Studio 매크로를 찾지 못했어요.'); status.dataset.pocketSwarmStatus = 'true'; status.dataset.status = host.swarmProfile?.status || 'not-detected'
   const refresh = button('프로필 새로고침', 'lp-button'); refresh.addEventListener('click', () => host.send('lumiphone:get_swarm_profile'))
   const diagnostics = el('details', 'lp-swarm-diagnostics'); diagnostics.appendChild(el('summary', '', '매크로 진단'))
@@ -522,7 +522,7 @@ function camera(host: SettingsViewHost): HTMLDivElement {
   const diagnosticLog = button('생성 진단', 'lp-button lp-button-quiet'); diagnosticLog.addEventListener('click', () => host.navigate('image-diagnostics'))
   swarm.append(characterPositive, characterPositiveHelp, status, refresh, diagnostics, diagnosticLog)
   const defaults = el('section', 'lp-card lp-settings-section')
-  defaults.append(el('div', 'lp-eyebrow', '카메라 기본값'), el('p', 'lp-copy', 'Leave connection and checkpoint blank to use Lumiverse’s native presets, workflow and LoRA stack. Saved overrides apply to every Pocket photo unless changed in Camera.'))
+  defaults.append(el('div', 'lp-eyebrow', '카메라 기본값'), el('p', 'lp-copy', '연결과 체크포인트를 비워두면 Lumiverse의 네이티브 프리셋·워크플로·LoRA 스택을 써요. 저장된 재정의는 Camera에서 바꾸지 않는 한 모든 Pocket 사진에 적용돼요.'))
   const native = button('Lumiverse 이미지 설정', 'lp-button lp-button-quiet')
   native.addEventListener('click', () => host.send('lumiphone:open_native_image_settings'))
   defaults.append(native, toggle('사진 설명 향상', settings.sceneEnhancer, value => commit(next => { next.sceneEnhancer = value })))
@@ -576,10 +576,10 @@ function jevSettings(host: SettingsViewHost): HTMLDivElement {
   })
   const clearKey = button('API 키 제거', 'lp-button lp-button-quiet'); clearKey.addEventListener('click', () => host.send('lumiphone:jev_save_key', { apiKey: '' }))
   native.append(fieldBlock('TypeSafe 모델', model, '기본값: jev-latest.'), fieldBlock('TypeSafe API 키', key, '호스트에 사용자별로 저장되고, Pocket 내보내기에선 제외돼요.'), keyStatus, saveKey, clearKey)
-  const llm = el('p', 'lp-copy', 'Uses the connection and model selected in Pocket’s Connection tab, including sidecar models such as nano or OpenRouter. LLM confidence is an estimate; TypeSafe supplies its own confidence.')
+  const llm = el('p', 'lp-copy', 'Pocket의 Connection 탭에서 선택한 연결과 모델을 써요. nano나 OpenRouter 같은 사이드카 모델도 포함해요. LLM 신뢰도는 추정치예요; TypeSafe는 자체 신뢰도를 제공해요.')
   const sync = () => { native.hidden = provider.value !== 'typesafe'; llm.hidden = provider.value !== 'llm'; native.style.display = native.hidden ? 'none' : ''; llm.style.display = llm.hidden ? 'none' : '' }
   provider.addEventListener('change', sync); sync()
-  card.append(el('p', 'lp-copy', 'Judging sends the last six story messages and selected tracker targets to your chosen provider. Low-confidence or failed results keep current values.'), fieldBlock('프로바이더', provider), controlRow('트래커 저지 사용', enabled), controlRow('스토리 턴 후 평가', automatic), llm, native)
+  card.append(el('p', 'lp-copy', '판정은 최근 6개 이야기 메시지와 선택한 트래커 대상을 선택한 제공자에 보내요. 신뢰도가 낮거나 실패한 결과는 현재 값을 유지해요.'), fieldBlock('프로바이더', provider), controlRow('트래커 저지 사용', enabled), controlRow('스토리 턴 후 평가', automatic), llm, native)
   const apply = button('저지 설정 저장'); apply.addEventListener('click', () => {
     if (provider.value === 'typesafe' && !/^jev-[a-zA-Z0-9._-]+$/.test(model.value.trim())) { host.showError('TypeSafe Jev 모델 ID를 입력하세요, 예: jev-latest.'); return }
     const next = clone(host.draft); next.jev = normalizeJevSettings({ provider: provider.value, enabled: enabled.checked, autoAfterTurn: automatic.checked, model: model.value }); host.update(next)
@@ -603,7 +603,7 @@ function permissions(host: SettingsViewHost): HTMLDivElement {
 }
 
 function data(host: SettingsViewHost): HTMLDivElement {
-  const { page, content } = host.page('데이터 & 백업', '이 롤플레이와 이 기기'); const card = el('section', 'lp-card lp-settings-section'); card.append(el('p', 'lp-copy', 'Exports include this roleplay phone and device preferences. Imports are validated into the current chat/character scope.'))
+  const { page, content } = host.page('데이터 & 백업', '이 롤플레이와 이 기기'); const card = el('section', 'lp-card lp-settings-section'); card.append(el('p', 'lp-copy', '내보내기에는 이 롤플레이 전화와 기기 설정이 포함돼요. 가져오기는 현재 채팅/캐릭터 범위로 검증돼요.'))
   const exportButton = button('현재 폰 내보내기'); exportButton.addEventListener('click', () => host.send('lumiphone:export_data'))
   const importButton = button('현재 폰으로 가져오기'); const file = el('input'); file.type = 'file'; file.accept = 'application/json,.json'; file.hidden = true; importButton.addEventListener('click', () => file.click()); file.addEventListener('change', async () => { const selected = file.files?.[0]; if (!selected) return; try { host.send('lumiphone:import_data', { data: JSON.parse(await selected.text()) }) } catch { host.showError('유효한 Pocket JSON 파일이 아니에요.') } finally { file.value = '' } })
   const resetCurrent = button('이 롤플레이 폰 초기화', 'lp-button lp-button-danger'); resetCurrent.addEventListener('click', () => { if (window.confirm('이 채팅과 캐릭터에 대해서만 폰을 초기화할까요?')) host.send('lumiphone:reset_current') })
@@ -619,10 +619,10 @@ function freeformSettings(host: SettingsViewHost): HTMLDivElement {
   const { page, content } = host.page('Freeform', session.personaName)
 
   const stateCard = el('section', 'lp-card lp-settings-section')
-  stateCard.append(el('div', 'lp-eyebrow', '상태 통합'), el('p', 'lp-copy', 'Freeform has no host story-turn sync, so Pocket periodically folds committed phone conversations into durable Journal, Timeline, and model-writable tracker state. Ordinary chatter is ignored.'))
+  stateCard.append(el('div', 'lp-eyebrow', '상태 통합'), el('p', 'lp-copy', 'Freeform에는 호스트 이야기-턴 동기화가 없어서, Pocket이 주기적으로 확정된 전화 대화를 지속적인 Journal·Timeline·모델이 쓸 수 있는 트래커 상태로 접어넣어요. 일반 잡담은 무시돼요.'))
   stateCard.append(toggle('Freeform 상태 자동 통합', settings.freeformAutoConsolidate, value => commit(next => { next.freeformAutoConsolidate = value }), 'Freeform에서만 작동해요. 일반 롤플레이는 기존 턴 후 정합성 유지.'))
-  stateCard.append(slider('통합 주기', settings.freeformConsolidateTurns, 1, 20, 1, value => `${value} completed turn${value === 1 ? '' : 's'}`, value => commit(next => { next.freeformConsolidateTurns = value }), 'Counts completed generated reply requests, not raw bubbles, so a group burst still counts as one turn.'))
-  stateCard.append(toggle('Freeform 나갈 때 통합', settings.freeformConsolidateOnClose, value => commit(next => { next.freeformConsolidateOnClose = value }), 'Flushes pending committed messages when the Pocket surface closes or leaves this Freeform session.'))
+  stateCard.append(slider('통합 주기', settings.freeformConsolidateTurns, 1, 20, 1, value => `${value} completed turn${value === 1 ? '' : 's'}`, value => commit(next => { next.freeformConsolidateTurns = value }), '원시 말풍선이 아니라 완료된 생성 답장 요청을 세요. 그래서 그룹 연속 메시지도 한 턴으로 쳐요.'))
+  stateCard.append(toggle('Freeform 나갈 때 통합', settings.freeformConsolidateOnClose, value => commit(next => { next.freeformConsolidateOnClose = value }), 'Pocket 화면이 닫히거나 이 Freeform 세션을 떠날 때 대기 중인 확정 메시지를 비워요.'))
   const checkpoint = host.state.freeformConsolidation
   const pending = checkpoint?.pendingTurns || 0
   const status = checkpoint?.status === 'working' ? '지금 통합 중…'
@@ -637,7 +637,7 @@ function freeformSettings(host: SettingsViewHost): HTMLDivElement {
 
   const contextCard = el('section', 'lp-card lp-settings-section')
   contextCard.append(el('div', 'lp-eyebrow', '롤플레이 배경'))
-  contextCard.append(slider('Freeform 롤플레이 맥락', settings.freeformRoleplayMessages, 0, 40, 1, value => value ? `${value} messages` : '끔', value => commit(next => { next.freeformRoleplayMessages = value }), 'Let this Freeform session read recent messages from your currently active Lumiverse roleplay chat. Off keeps Freeform independent. Requires Chats and Chat Mutation access; background context only, without changing that chat.'))
+  contextCard.append(slider('Freeform 롤플레이 맥락', settings.freeformRoleplayMessages, 0, 40, 1, value => value ? `${value} messages` : '끔', value => commit(next => { next.freeformRoleplayMessages = value }), '이 Freeform 세션이 현재 활성 Lumiverse 롤플레이 채팅의 최근 메시지를 읽게 해요. Off면 Freeform이 독립적으로 유지돼요. Chats와 Chat Mutation 접근이 필요해요; 그 채팅을 바꾸지 않고 배경 컨텍스트로만 써요.'))
 
   const sessionCard = el('section', 'lp-card lp-settings-section')
   sessionCard.append(el('div', 'lp-eyebrow', '세션'))
@@ -645,11 +645,11 @@ function freeformSettings(host: SettingsViewHost): HTMLDivElement {
   const rename = button('세션 이름 저장', 'lp-button')
   rename.onclick = () => { if (!name.value.trim()) { host.showError('세션 이름을 입력하세요.'); return }; host.renameFreeform?.(name.value.trim()) }
   const change = button('세션 잠금·전환', 'lp-button lp-button-quiet'); change.onclick = () => host.chooseFreeform?.()
-  const ambientSession = toggle('이 세션의 앰비언트 채팅', session.ambientEnabled === true, value => { session.ambientEnabled = value; host.send('lumiphone:freeform_ambient', { enabled: value }) }, 'Enroll this Freeform session in ambient DMs and real-time scheduled notifications. The session keeps its bound Persona even while another Pocket thread is open.')
+  const ambientSession = toggle('이 세션의 앰비언트 채팅', session.ambientEnabled === true, value => { session.ambientEnabled = value; host.send('lumiphone:freeform_ambient', { enabled: value }) }, '이 Freeform 세션을 앰비언트 DM과 실시간 예약 알림에 등록해요. 다른 Pocket 스레드가 열려 있어도 세션은 바인딩된 Persona를 유지해요.')
   sessionCard.append(fieldBlock('세션 이름', name), rename, change, ambientSession)
 
   const start = el('section', 'lp-card lp-settings-section')
-  start.append(el('h3', 'lp-title', '스토리로 가져가기'), el('p', 'lp-copy', 'Create or open a chat in Lumiverse, then copy this Pocket into that chat. Your Freeform session and the chat keep separate histories from here on. You will choose whether to keep or replace that chat’s base Pocket.'))
+  start.append(el('h3', 'lp-title', '스토리로 가져가기'), el('p', 'lp-copy', 'Lumiverse에서 채팅을 만들거나 열고, 이 Pocket을 그 채팅에 복사하세요. 이후 Freeform 세션과 그 채팅은 별도 기록을 유지해요. 그 채팅의 기본 Pocket을 유지할지 교체할지 고르게 돼요.'))
   const copy = button('이 세션에서 채팅 시작', 'lp-button'); copy.onclick = () => host.copyFreeformToChat?.(); start.append(copy)
   content.append(stateCard, contextCard, sessionCard, start); return page
 }
@@ -664,7 +664,7 @@ function imageDiagnostics(host: SettingsViewHost): HTMLDivElement {
   }
   const clear = button('지우기', 'lp-button lp-button-quiet'); clear.onclick = () => host.clearImageDiagnostics?.()
   controls.append(refresh, copyAll, clear); content.append(controls)
-  content.append(el('p', 'lp-copy', 'Runtime-only diagnostics. Pocket records bridge resolution, the exact sanitized provider payload it sent, completion results, and provider errors. Tokens, cookies, API keys, and huge image blobs are redacted.'))
+  content.append(el('p', 'lp-copy', '런타임 전용 진단이에요. Pocket은 브리지 해석, 보낸 정제된 제공자 페이로드 그대로, 완료 결과, 제공자 오류를 기록해요. 토큰·쿠키·API 키·거대한 이미지 blob은 가려져요.'))
   if (host.imageDiagnostics == null) {
     content.append(el('p', 'lp-copy', '이미지 진단 불러오는 중…'))
     return page
@@ -696,8 +696,8 @@ function contextSettings(host: SettingsViewHost): HTMLDivElement {
   const {page, content} = host.page('소스 & 시나리오', '롤플레이와 Freeform에서 사용')
   let settings = clone(host.draft)
   const commit = (key: 'preferFullProfiles' | 'enableLorebooks', value: boolean) => { settings = {...settings, [key]: value}; host.update(settings) }
-  content.append(toggle('전체 캐릭터 프로필 우선', settings.preferFullProfiles, value => commit('preferFullProfiles', value), 'Use the linked character definition rather than only the compact phone brief. Larger profiles use more context. Each contact can override this default.'))
-  content.append(toggle('로어북 사용', settings.enableLorebooks, value => commit('enableLorebooks', value), 'Requires World Books access. Roleplay uses host-activated lore. Freeform scans constant and literal-keyword entries from global books and books attached to its Persona and participants; host regex/vector and timed activation are unavailable there.'))
+  content.append(toggle('전체 캐릭터 프로필 우선', settings.preferFullProfiles, value => commit('preferFullProfiles', value), '간결한 전화 브리프만이 아니라 연결된 캐릭터 정의를 써요. 큰 프로필은 컨텍스트를 더 써요. 각 연락처가 이 기본값을 재정의할 수 있어요.'))
+  content.append(toggle('로어북 사용', settings.enableLorebooks, value => commit('enableLorebooks', value), 'World Books 접근이 필요해요. 롤플레이는 호스트가 활성화한 설정을 써요. Freeform은 전역 책과 그 Persona·참가자에 연결된 책에서 상시·리터럴 키워드 항목을 스캔해요; 거기선 호스트 정규식/벡터와 시간 기반 활성화를 쓸 수 없어요.'))
 
   const access = button('로어북 접근 관리', 'lp-button lp-button-quiet'); access.onclick = () => host.requestPermissions(); content.append(access)
   const logs=button('로어북 검색 로그','lp-button'); logs.onclick=()=>host.navigate('lore-log'); content.append(logs)
