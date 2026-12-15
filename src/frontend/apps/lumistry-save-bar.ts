@@ -15,9 +15,9 @@ export function settingsPayload(h:DatingHost,d:DatingState,group:ApplyGroup,save
 export function attachSettingsSaveBar(h:DatingHost,box:HTMLElement,d:DatingState,group:ApplyGroup,label:string,discard:()=>void):void {
  const saved=JSON.stringify(settingsPayload(h,d,group,true)),baseline=h.ui.settingsBaselines?.[group]||JSON.stringify(settingsSectionState(d,group));
  const conflict=baseline!==JSON.stringify(settingsSectionState(d,group));
- const bar=el('div','lumistry-save-bar'),status=el('span','lp-copy'),save=button(label,'lp-button lp-button-primary'),reset=button('Discard changes','lp-button');
+ const bar=el('div','lumistry-save-bar'),status=el('span','lp-copy'),save=button(label,'lp-button lp-button-primary'),reset=button('변경 버리기','lp-button');
  status.setAttribute('role','status');status.setAttribute('aria-live','polite');save.type=reset.type='button';
  save.addEventListener('click',()=>{if(!save.disabled)h.action('setup_direct',{group,baseline,value:settingsPayload(h,d,group)});});reset.addEventListener('click',()=>{if(!reset.disabled)discard();});
- const sync=()=>{const dirty=JSON.stringify(settingsPayload(h,d,group))!==saved;bar.hidden=!dirty&&!conflict;status.textContent=conflict?'Saved values changed elsewhere. Your draft is kept; discard to reload.':h.ui.busy?'Saving…':dirty?'Unsaved changes':'';save.disabled=!!h.ui.busy||!dirty||conflict;reset.disabled=!!h.ui.busy;};
+ const sync=()=>{const dirty=JSON.stringify(settingsPayload(h,d,group))!==saved;bar.hidden=!dirty&&!conflict;status.textContent=conflict?'저장값이 다른 곳에서 바뀌었어요. 초안은 유지돼요; 버리면 다시 불러와요.':h.ui.busy?'저장 중…':dirty?'저장 안 된 변경':'';save.disabled=!!h.ui.busy||!dirty||conflict;reset.disabled=!!h.ui.busy;};
  for(const control of box.querySelectorAll('input,textarea,select'))for(const type of ['input','change'])control.addEventListener(type,sync);box.addEventListener('input',sync);box.addEventListener('change',sync);box.addEventListener('click',sync);bar.append(status,save,reset);box.append(bar);sync();
 }
